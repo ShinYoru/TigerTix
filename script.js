@@ -68,8 +68,71 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (!searchWidget || !searchBtn || !searchInput) return;
 
-  // 1. DYNAMICALLY INDEX MOVIES FROM THE DOM
+  // 1. DYNAMICALLY INDEX MOVIES FROM THE DOM OR SHARED CATALOG
   var movies = [];
+
+  var FALLBACK_MOVIES = [
+    {
+      title: '2 Valid IDs',
+      badge: 'PG',
+      meta: 'Drama \u2022 1hr 33m',
+      tabType: 'now',
+      tabId: 'tab-now',
+      posterSrc: 'images/2-valid-ids.jpeg',
+      actionText: 'Book Now',
+      bookingUrl: 'booking.html?movie=2+Valid+IDs'
+    },
+    {
+      title: 'The Odyssey',
+      badge: 'PG',
+      meta: 'Fantasy \u2022 1hr 52m',
+      tabType: 'now',
+      tabId: 'tab-now',
+      posterSrc: 'images/the-odyssey.jpg',
+      actionText: 'Book Now',
+      bookingUrl: 'booking.html?movie=The+Odyssey'
+    },
+    {
+      title: 'Toy Story 5',
+      badge: 'PG',
+      meta: 'Adventure \u2022 1hr 42m',
+      tabType: 'now',
+      tabId: 'tab-now',
+      posterSrc: 'images/toystory-5.jpg',
+      actionText: 'Book Now',
+      bookingUrl: 'booking.html?movie=Toy+Story+5'
+    },
+    {
+      title: 'Wicked: For Good',
+      badge: 'PG',
+      meta: 'Fantasy \u2022 2hr 18m',
+      tabType: 'soon',
+      tabId: 'tab-soon',
+      posterSrc: 'images/wicked.jpeg',
+      actionText: 'View Details',
+      bookingUrl: 'booking.html?movie=Wicked%3A%20For%20Good&mode=coming-soon'
+    },
+    {
+      title: 'Moana',
+      badge: 'PG',
+      meta: 'Animation \u2022 1hr 55m',
+      tabType: 'soon',
+      tabId: 'tab-soon',
+      posterSrc: 'images/moana.jpeg',
+      actionText: 'View Details',
+      bookingUrl: 'booking.html?movie=Moana&mode=coming-soon'
+    },
+    {
+      title: 'Spider-Man: Brand New Day',
+      badge: 'PG',
+      meta: 'Action \u2022 2hr 55m',
+      tabType: 'soon',
+      tabId: 'tab-soon',
+      posterSrc: 'images/spiderman.jpeg',
+      actionText: 'View Details',
+      bookingUrl: 'booking.html?movie=Spider-Man%3A%20Brand%20New%20Day&mode=coming-soon'
+    }
+  ];
 
   function indexMovies() {
     movies = [];
@@ -93,6 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var metaText = metaEl ? metaEl.textContent.trim() : '';
       var posterSrc = imgEl ? imgEl.getAttribute('src') : null;
       var actionText = actionEl ? actionEl.textContent.trim() : (tabType === 'now' ? 'Book Now' : 'Remind Me');
+      var bookingUrl = actionEl ? actionEl.getAttribute('href') : null;
 
       return {
         id: 'movie-' + movies.length,
@@ -103,7 +167,8 @@ document.addEventListener('DOMContentLoaded', function () {
         tabId: tabId,
         card: card,
         posterSrc: posterSrc,
-        actionText: actionText
+        actionText: actionText,
+        bookingUrl: bookingUrl
       };
     }
 
@@ -150,7 +215,27 @@ document.addEventListener('DOMContentLoaded', function () {
           tabId: null,
           card: item,
           posterSrc: posterSrc,
-          actionText: 'View Showtimes'
+          actionText: 'View Showtimes',
+          bookingUrl: null
+        });
+      });
+    }
+
+    // If on a page without movie cards (e.g. cinema.html before picking cinema, experience.html, contact.html)
+    // fallback to the shared movie catalog so search dropdown always works identically to the landing page
+    if (movies.length === 0) {
+      FALLBACK_MOVIES.forEach(function (m) {
+        movies.push({
+          id: 'movie-' + movies.length,
+          title: m.title,
+          badge: m.badge,
+          meta: m.meta,
+          tabType: m.tabType,
+          tabId: m.tabId,
+          card: null,
+          posterSrc: m.posterSrc,
+          actionText: m.actionText,
+          bookingUrl: m.bookingUrl
         });
       });
     }
@@ -367,10 +452,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 6. FILTER CARDS IN PAGE GRIDS
   function filterGridCards(q) {
+    if (!panelNow && !panelSoon) return;
     var nowMatches = 0;
     var soonMatches = 0;
 
     movies.forEach(function (m) {
+      if (!m.card) return;
       var matches = m.title.toLowerCase().indexOf(q) !== -1 ||
                     m.meta.toLowerCase().indexOf(q) !== -1;
 
@@ -389,7 +476,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function resetGridFilters() {
     movies.forEach(function (m) {
-      m.card.classList.remove('is-search-hidden');
+      if (m.card) {
+        m.card.classList.remove('is-search-hidden');
+      }
     });
 
     var existingNowEmpty = panelNow ? panelNow.querySelector('.grid-search-empty') : null;
@@ -432,33 +521,44 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 7. SELECT MOVIE (SCROLL & PULSE HIGHLIGHT)
+  // 7. SELECT MOVIE (SCROLL & PULSE HIGHLIGHT OR NAVIGATE)
   function selectMovie(movie) {
-    // Switch to corresponding tab
-    var tabRadio = document.getElementById(movie.tabId);
-    if (tabRadio) {
-      tabRadio.checked = true;
-    }
-
     closeDropdown();
 
-    // Ensure the card is visible
-    movie.card.classList.remove('is-search-hidden');
+    // If movie card exists on current page (e.g. index.html)
+    if (movie.card) {
+      // Switch to corresponding tab
+      var tabRadio = document.getElementById(movie.tabId);
+      if (tabRadio) {
+        tabRadio.checked = true;
+      }
 
-    // Smooth scroll into view
-    setTimeout(function () {
-      movie.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Ensure the card is visible
+      movie.card.classList.remove('is-search-hidden');
 
-      // Trigger gold pulse highlight animation
-      movie.card.classList.remove('search-highlighted');
-      // Trigger reflow
-      void movie.card.offsetWidth;
-      movie.card.classList.add('search-highlighted');
-
+      // Smooth scroll into view
       setTimeout(function () {
+        movie.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        // Trigger gold pulse highlight animation
         movie.card.classList.remove('search-highlighted');
-      }, 2500);
-    }, 120);
+        // Trigger reflow
+        void movie.card.offsetWidth;
+        movie.card.classList.add('search-highlighted');
+
+        setTimeout(function () {
+          movie.card.classList.remove('search-highlighted');
+        }, 2500);
+      }, 120);
+    } else {
+      // When selected on other pages (cinema.html, experience.html, contact.html),
+      // navigate directly to booking/details for that movie, or back to index.html with highlight
+      if (movie.bookingUrl) {
+        window.location.href = movie.bookingUrl;
+      } else {
+        window.location.href = 'index.html?search=' + encodeURIComponent(movie.title);
+      }
+    }
   }
 
   // 8. INPUT EVENT LISTENERS & ENTER KEY
@@ -511,6 +611,26 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   });
+
+  // 9. HANDLE URL SEARCH PARAM ON LANDING PAGE
+  (function handleUrlSearch() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var searchParam = params.get('search');
+      if (searchParam && searchInput) {
+        openSearch();
+        searchInput.value = searchParam;
+        performSearch(searchParam);
+        var q = searchParam.trim().toLowerCase();
+        var match = movies.find(function (m) {
+          return m.title.toLowerCase().indexOf(q) !== -1;
+        });
+        if (match && match.card) {
+          selectMovie(match);
+        }
+      }
+    } catch (_) {}
+  })();
 
   // ================= CINEMA PAGE LOGIC =================
   var dateCards = document.querySelectorAll('.date-card');

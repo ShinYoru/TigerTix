@@ -1840,6 +1840,63 @@ img {
   letter-spacing: 0.01em;
   user-select: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-pill-badge:hover {
+  transform: translateY(-2px);
+}
+
+/* Assigned Experience Pill Colors */
+.exp-pill-badge--regular {
+  color: #d4d4d8;
+  background: rgba(161, 161, 170, 0.12);
+  border-color: rgba(161, 161, 170, 0.3);
+}
+
+.exp-pill-badge--regular:hover {
+  background: rgba(161, 161, 170, 0.2);
+  border-color: rgba(161, 161, 170, 0.5);
+  box-shadow: 0 6px 18px rgba(161, 161, 170, 0.2);
+}
+
+.exp-pill-badge--imax {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.exp-pill-badge--imax:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+}
+
+.exp-pill-badge--screenx {
+  color: #c084fc;
+  background: rgba(192, 132, 252, 0.1);
+  border-color: rgba(192, 132, 252, 0.32);
+}
+
+.exp-pill-badge--screenx:hover {
+  background: rgba(192, 132, 252, 0.18);
+  border-color: rgba(192, 132, 252, 0.55);
+  box-shadow: 0 6px 18px rgba(192, 132, 252, 0.25);
+}
+
+.exp-pill-badge--dc {
+  color: #f2c935;
+  background: rgba(242, 201, 53, 0.1);
+  border-color: rgba(242, 201, 53, 0.32);
+}
+
+.exp-pill-badge--dc:hover {
+  background: rgba(242, 201, 53, 0.18);
+  border-color: rgba(242, 201, 53, 0.55);
+  box-shadow: 0 6px 18px rgba(242, 201, 53, 0.25);
 }
 
 @media (max-width: 640px) {

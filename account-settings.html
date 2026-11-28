@@ -252,7 +252,6 @@
             </div>
             <div class="acct-panel-actions">
               <button class="acct-btn-save" id="acctUpdatePwdBtn" type="submit" disabled>Update Password</button>
-              <button class="acct-btn-cancel" type="button" id="acctCancelPwd">Cancel</button>
             </div>
           </form>
         </div>
@@ -748,8 +747,6 @@
       var newPwdErr = document.getElementById('acctNewPwdError');
       var confirmPwdErr = document.getElementById('acctConfirmPwdError');
 
-      var cancelPwd = document.getElementById('acctCancelPwd');
-
       function resetPwdRules() {
         ['acctRuleLen', 'acctRuleUpper', 'acctRuleNum', 'acctRuleSpecial'].forEach(function (id) {
           var el = document.getElementById(id);
@@ -808,14 +805,6 @@
           updatePwdSubmitState();
         });
       });
-
-      if (cancelPwd) {
-        cancelPwd.addEventListener('click', function () {
-          if (pwdForm) pwdForm.reset();
-          resetPwdRules();
-          updatePwdSubmitState();
-        });
-      }
 
       if (pwdForm) {
         pwdForm.addEventListener('submit', function (e) {

@@ -204,7 +204,7 @@ img {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 2rem;
+  gap: 2.2rem;
   font-size: 0.75rem;
   font-weight: 500;
   z-index: 1;

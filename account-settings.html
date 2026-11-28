@@ -50,7 +50,7 @@
           </svg>
         </div>
         <!-- Personalized greeting -->
-        <span class="nav-greeting" id="navGreeting">Hi, User!</span>
+        <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
         <!-- Chevron -->
         <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true">
@@ -680,9 +680,16 @@
           } catch (e) {}
 
           if (window.TigerAuth && name) {
-            /* Update stored profile details while preserving phone */
+            /* Update stored profile details while preserving phone and remembering customized name */
             try {
+              var cleanEmail = (email || '').toLowerCase().trim();
+              if (cleanEmail) {
+                localStorage.setItem('tigertix_user_name_' + cleanEmail, name);
+              }
               localStorage.setItem('tigertix_user', JSON.stringify({ name: name, email: email, phone: phone || null }));
+              if (window.TigerAuth.updateNavbar) {
+                window.TigerAuth.updateNavbar();
+              }
             } catch (e) {}
           }
           fillUserData();

@@ -52,6 +52,7 @@
   /* Expose globally so other pages and scripts can check auth and trigger modal */
   TigerAuth.open = openModal;
   TigerAuth.close = closeModal;
+  TigerAuth.updateNavbar = updateNavbar;
   window.TigerAuth = TigerAuth;
 
   /* =====================================================================
@@ -69,7 +70,10 @@
 
     if (user) {
       /* Show user pill, hide Sign In */
-      var firstName = (user.name || 'User').split(' ')[0];
+      var firstName = (user.name || 'Tiger').split(' ')[0];
+      if (!firstName || firstName.toLowerCase() === 'user') {
+        firstName = 'Tiger';
+      }
       if (greetEl) greetEl.textContent = 'Hi, ' + firstName + '!';
       signInBtn.style.display = 'none';
       userArea.style.display  = 'flex';
@@ -427,7 +431,7 @@
           }
         } catch (e) {}
 
-        TigerAuth.login(name || 'User', email);
+        TigerAuth.login(name || 'Tiger', email);
         closeModal();
       });
     }
@@ -448,8 +452,15 @@
         }
 
         /* ↑ Replace with real API call. On success → TigerAuth.login(name, email) */
-        /* Derive a display name from email prefix until backend is ready */
-        var name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        /* Check if user previously customized their name in account details; otherwise default to "Tiger" */
+        var cleanEmail = email.toLowerCase().trim();
+        var customName = '';
+        try {
+          var savedCustomName = localStorage.getItem('tigertix_user_name_' + cleanEmail);
+          if (savedCustomName) customName = savedCustomName;
+        } catch (e) {}
+
+        var name = customName || 'Tiger';
         TigerAuth.login(name, email);
         closeModal();
       });

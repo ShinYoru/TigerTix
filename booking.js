@@ -1772,8 +1772,6 @@
   'use strict';
 
   var TIMER_DURATION = 3; // 10 minutes (600 seconds)
-  var MAX_EXTENSIONS = 3;
-  var _extensionCount = 0;
   var _secondsLeft   = TIMER_DURATION;
   var _interval      = null;
   var _active        = false;
@@ -1795,23 +1793,8 @@
     else if (_secondsLeft <= 120) banner.classList.add('is-warning');
   }
 
-  function showModal() {
+  function showExpiredModal() {
     var m = document.getElementById('bkTimeoutModal');
-    if (!m) return;
-    m.classList.add('is-active');
-    m.setAttribute('aria-hidden', 'false');
-  }
-
-  function hideModal() {
-    var m = document.getElementById('bkTimeoutModal');
-    if (!m) return;
-    m.classList.remove('is-active');
-    m.setAttribute('aria-hidden', 'true');
-  }
-
-  function showMaxExtModal() {
-    hideModal();
-    var m = document.getElementById('bkMaxExtensionsModal');
     if (!m) return;
     m.classList.add('is-active');
     m.setAttribute('aria-hidden', 'false');
@@ -1832,11 +1815,7 @@
         var d = document.getElementById('bkPayTimerDisplay');
         if (d) d.textContent = '00:00';
         saveExpiredBooking();
-        if (_extensionCount >= MAX_EXTENSIONS) {
-          showMaxExtModal();
-        } else {
-          showModal();
-        }
+        showExpiredModal();
       }
     }, 1000);
   }
@@ -1923,11 +1902,8 @@
   }
 
   /* --- Public API --- */
-  window.startPaymentTimer = function (resetCount) {
+  window.startPaymentTimer = function () {
     clearTick();
-    if (resetCount !== false && _extensionCount === 0) {
-      _extensionCount = 0;
-    }
     _secondsLeft = TIMER_DURATION;
     _active      = true;
     refreshDisplay();
@@ -1937,66 +1913,5 @@
   };
 
   window.stopPaymentTimer = function () { clearTick(); };
-
-  /* --- Wire up modal buttons on DOMContentLoaded --- */
-  document.addEventListener('DOMContentLoaded', function () {
-    var btnExtend    = document.getElementById('bkTimeoutExtendBtn') || document.getElementById('bkTimeoutContinueBtn');
-    var btnCancel    = document.getElementById('bkTimeoutCancelBtn') || document.getElementById('bkTimeoutPayLaterBtn');
-    var modalOverlay = document.getElementById('bkTimeoutModal');
-
-    if (btnExtend) {
-      btnExtend.addEventListener('click', function () {
-        if (_extensionCount >= MAX_EXTENSIONS) {
-          showMaxExtModal();
-          return;
-        }
-
-        _extensionCount += 1;
-        hideModal();
-
-        // Remove from expired if user extended order time and continues
-        try {
-          var auth = window.TigerAuth && window.TigerAuth.getUser ? window.TigerAuth.getUser() : null;
-          var email = (auth && auth.email ? auth.email : '').toLowerCase().trim();
-          var state = window._bkState || {};
-          var activeRef = state.sessionRef || state.refCode;
-          if (email && activeRef) {
-            var userKey = 'tigertix_user_bookings_' + email;
-            var ex = JSON.parse(localStorage.getItem(userKey) || '[]');
-            ex = ex.filter(function (b) { return b.reference !== activeRef && b.id !== activeRef.replace(/s+/g, ''); });
-            localStorage.setItem(userKey, JSON.stringify(ex));
-
-            var gEx = JSON.parse(localStorage.getItem('tigertix_user_bookings') || '[]');
-            gEx = gEx.filter(function (b) { return b.reference !== activeRef && b.id !== activeRef.replace(/s+/g, ''); });
-            localStorage.setItem('tigertix_user_bookings', JSON.stringify(gEx));
-          }
-        } catch(e){}
-
-        // Restart timer for another 10 minutes
-        _secondsLeft = TIMER_DURATION;
-        _active      = true;
-        refreshDisplay();
-        startTick();
-      });
-    }
-
-    if (btnCancel) {
-      btnCancel.addEventListener('click', function () {
-        hideModal();
-        clearTick();
-        saveExpiredBooking();
-        // Bring user back to landing page (index.html)
-        window.location.href = 'index.html';
-      });
-    }
-
-    if (modalOverlay) {
-      modalOverlay.addEventListener('click', function (e) {
-        if (e.target === modalOverlay) {
-          // keep modal active
-        }
-      });
-    }
-  });
 
 })();

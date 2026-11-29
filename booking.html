@@ -1511,33 +1511,16 @@
     </div>
   </div>
 
-  <!-- ================= PAYMENT TIMEOUT MODAL ================= -->
+  <!-- ================= PAYMENT EXPIRED MODAL ================= -->
   <div class="bk-seat-alert-overlay" id="bkTimeoutModal" role="dialog" aria-modal="true"
     aria-labelledby="bkTimeoutTitle" aria-hidden="true">
-    <div class="bk-seat-alert-card bk-timeout-card">
-
-      <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">Payment session time ended</h3>
+    <div class="bk-seat-alert-card bk-timeout-card bk-timeout-expired">
+      <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">Reservation Time Expired</h3>
       <p class="bk-seat-alert-desc" id="bkTimeoutDesc">
-        Your 10-minute payment timer has ended. Would you like to extend your order time or cancel order?
+        Your reservation time has expired. The seats you selected have been released. Please return to the Movies page to start a new booking.
       </p>
       <div class="bk-seat-alert-actions">
-        <button type="button" class="bk-seat-alert-btn-primary" id="bkTimeoutExtendBtn">Extend Order Time (+10 Mins)</button>
-        <button type="button" class="bk-seat-alert-btn-outline" id="bkTimeoutCancelBtn">Cancel Order</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MAX EXTENSIONS EXCEEDED MODAL ================= -->
-  <div class="bk-seat-alert-overlay" id="bkMaxExtensionsModal" role="dialog" aria-modal="true"
-    aria-labelledby="bkMaxExtTitle" aria-hidden="true">
-    <div class="bk-seat-alert-card bk-timeout-card">
-
-      <h3 class="bk-seat-alert-title" id="bkMaxExtTitle">Maximum Extensions Reached</h3>
-      <p class="bk-seat-alert-desc" id="bkMaxExtDesc">
-        You have reached the maximum number of time extensions (3). Your reservation has ended.
-      </p>
-      <div class="bk-seat-alert-actions">
-        <a href="index.html" class="bk-seat-alert-btn-primary" id="bkMaxExtBackBtn" style="text-decoration:none;">Back to Movie</a>
+        <a href="index.html" class="bk-seat-alert-btn-primary" id="bkTimeoutBackBtn" style="text-decoration:none;">Back to Movies</a>
       </div>
     </div>
   </div>

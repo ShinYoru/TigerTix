@@ -1578,9 +1578,9 @@
       if (descEl) descEl.textContent = 'Another customer booked it a moment ago. Your showtime is unchanged — choose different seats to continue.';
       if (chooseBtn) chooseBtn.textContent = 'Choose new seats';
     } else {
-      if (titleEl) titleEl.textContent = 'No seats selected';
-      if (descEl) descEl.textContent = 'Another customer booked it a moment ago. Your showtime is unchanged — choose different seats to continue.';
-      if (chooseBtn) chooseBtn.textContent = 'Choose new seats';
+      if (titleEl) titleEl.textContent = 'Choose a seat';
+      if (descEl) descEl.textContent = 'Please choose a seat from the seat map to continue with your booking.';
+      if (chooseBtn) chooseBtn.textContent = 'Choose a seat';
     }
 
     if (modal) {
@@ -1771,7 +1771,9 @@
 (function () {
   'use strict';
 
-  var TIMER_DURATION = 5; // 10 minutes (600 seconds)
+  var TIMER_DURATION = 3; // 10 minutes (600 seconds)
+  var MAX_EXTENSIONS = 3;
+  var _extensionCount = 0;
   var _secondsLeft   = TIMER_DURATION;
   var _interval      = null;
   var _active        = false;
@@ -1807,6 +1809,14 @@
     m.setAttribute('aria-hidden', 'true');
   }
 
+  function showMaxExtModal() {
+    hideModal();
+    var m = document.getElementById('bkMaxExtensionsModal');
+    if (!m) return;
+    m.classList.add('is-active');
+    m.setAttribute('aria-hidden', 'false');
+  }
+
   function clearTick() {
     _active = false;
     if (_interval) { clearInterval(_interval); _interval = null; }
@@ -1822,7 +1832,11 @@
         var d = document.getElementById('bkPayTimerDisplay');
         if (d) d.textContent = '00:00';
         saveExpiredBooking();
-        showModal();
+        if (_extensionCount >= MAX_EXTENSIONS) {
+          showMaxExtModal();
+        } else {
+          showModal();
+        }
       }
     }, 1000);
   }
@@ -1909,8 +1923,11 @@
   }
 
   /* --- Public API --- */
-  window.startPaymentTimer = function () {
+  window.startPaymentTimer = function (resetCount) {
     clearTick();
+    if (resetCount !== false && _extensionCount === 0) {
+      _extensionCount = 0;
+    }
     _secondsLeft = TIMER_DURATION;
     _active      = true;
     refreshDisplay();
@@ -1929,7 +1946,14 @@
 
     if (btnExtend) {
       btnExtend.addEventListener('click', function () {
+        if (_extensionCount >= MAX_EXTENSIONS) {
+          showMaxExtModal();
+          return;
+        }
+
+        _extensionCount += 1;
         hideModal();
+
         // Remove from expired if user extended order time and continues
         try {
           var auth = window.TigerAuth && window.TigerAuth.getUser ? window.TigerAuth.getUser() : null;

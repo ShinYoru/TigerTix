@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   indexMovies();
+  window.MOVIE_DATA = movies;
 
   // 2. SEARCH PILL EXPAND / COLLAPSE (GLIDE TO RIGHT)
   function openSearch() {

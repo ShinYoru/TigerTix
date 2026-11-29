@@ -387,6 +387,75 @@
 
     if (searchClose) searchClose.addEventListener('click', closeMobSearch);
 
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* ---- Shared movie catalog for mobile search across all pages ---- */
+    var FALLBACK_MOVIES = [
+      {
+        title: '2 Valid IDs',
+        badge: 'PG',
+        meta: 'Drama • 1hr 33m',
+        poster: 'images/2-valid-ids.jpeg',
+        url: 'booking.html?movie=2+Valid+IDs',
+        genre: 'Drama • 1hr 33m'
+      },
+      {
+        title: 'The Odyssey',
+        badge: 'PG',
+        meta: 'Fantasy • 1hr 52m',
+        poster: 'images/the-odyssey.jpg',
+        url: 'booking.html?movie=The+Odyssey',
+        genre: 'Fantasy • 1hr 52m'
+      },
+      {
+        title: 'Toy Story 5',
+        badge: 'PG',
+        meta: 'Adventure • 1hr 42m',
+        poster: 'images/toystory-5.jpg',
+        url: 'booking.html?movie=Toy+Story+5',
+        genre: 'Adventure • 1hr 42m'
+      },
+      {
+        title: 'Wicked: For Good',
+        badge: 'PG',
+        meta: 'Fantasy • 2hr 18m',
+        poster: 'images/wicked.jpeg',
+        url: 'booking.html?movie=Wicked%3A%20For%20Good&mode=coming-soon',
+        genre: 'Fantasy • 2hr 18m'
+      },
+      {
+        title: 'Moana',
+        badge: 'PG',
+        meta: 'Animation • 1hr 55m',
+        poster: 'images/moana.jpeg',
+        url: 'booking.html?movie=Moana&mode=coming-soon',
+        genre: 'Animation • 1hr 55m'
+      },
+      {
+        title: 'Spider-Man: Brand New Day',
+        badge: 'PG',
+        meta: 'Action • 2hr 55m',
+        poster: 'images/spiderman.jpeg',
+        url: 'booking.html?movie=Spider-Man%3A%20Brand%20New%20Day&mode=coming-soon',
+        genre: 'Action • 2hr 55m'
+      }
+    ];
+
+    function getSearchMovies() {
+      if (window.MOVIE_DATA && Array.isArray(window.MOVIE_DATA) && window.MOVIE_DATA.length > 0) {
+        return window.MOVIE_DATA;
+      }
+      return FALLBACK_MOVIES;
+    }
+
     /* ---- Live search results in mobile search bar ---- */
     if (searchInput && searchRes) {
       searchInput.addEventListener('input', function () {
@@ -397,24 +466,26 @@
           return;
         }
 
-        /* Use the same movie data the desktop search uses (window.MOVIE_DATA) */
-        var movies = (window.MOVIE_DATA && Array.isArray(window.MOVIE_DATA))
-          ? window.MOVIE_DATA
-          : [];
+        var moviesList = getSearchMovies();
 
-        var matches = movies.filter(function (m) {
-          return m.title && m.title.toLowerCase().indexOf(query) !== -1;
-        }).slice(0, 6);
+        var matches = moviesList.filter(function (m) {
+          var titleMatch = m.title && m.title.toLowerCase().indexOf(query) !== -1;
+          var metaMatch = (m.meta || m.genre || '').toLowerCase().indexOf(query) !== -1;
+          return titleMatch || metaMatch;
+        }).slice(0, 8);
 
         if (matches.length === 0) {
-          searchRes.innerHTML = '<p class="mob-search-no-results">No movies found for "' + searchInput.value + '"</p>';
+          searchRes.innerHTML = '<p class="mob-search-no-results">No movies found for "' + escapeHtml(searchInput.value) + '"</p>';
         } else {
           searchRes.innerHTML = matches.map(function (m) {
-            return '<a href="booking.html?movie=' + encodeURIComponent(m.title) + '" class="mob-search-result-item">' +
-              (m.poster ? '<img src="' + m.poster + '" alt="' + m.title + '">' : '') +
+            var targetUrl = m.url || m.bookingUrl || ('booking.html?movie=' + encodeURIComponent(m.title));
+            var metaText = m.meta || m.genre || '';
+            var posterImg = m.poster || m.posterSrc || '';
+            return '<a href="' + targetUrl + '" class="mob-search-result-item">' +
+              (posterImg ? '<img src="' + escapeHtml(posterImg) + '" alt="' + escapeHtml(m.title) + '">' : '') +
               '<div class="mob-search-result-info">' +
-                '<div class="mob-search-result-title">' + m.title + '</div>' +
-                (m.genre ? '<div class="mob-search-result-meta">' + m.genre + '</div>' : '') +
+                '<div class="mob-search-result-title">' + escapeHtml(m.title) + '</div>' +
+                (metaText ? '<div class="mob-search-result-meta">' + escapeHtml(metaText) + '</div>' : '') +
               '</div>' +
             '</a>';
           }).join('');

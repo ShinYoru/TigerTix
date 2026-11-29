@@ -2912,7 +2912,7 @@ img {
   background: #0a0a0c;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.65rem 1rem;
-  z-index: 49;
+  z-index: 100;
 }
 
 .mob-search-bar.is-open {
@@ -2966,8 +2966,9 @@ img {
   right: 0;
   background: #111114;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  z-index: 48;
-  max-height: 60vh;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  z-index: 101;
+  max-height: 65vh;
   overflow-y: auto;
 }
 

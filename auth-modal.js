@@ -350,11 +350,22 @@
       });
     }
 
-    /* ---- Search row in drawer → open mobile search bar ---- */
+    /* ---- Search row in drawer → close drawer and open search widget or mobile search bar ---- */
     if (searchRow) {
       searchRow.addEventListener('click', function () {
         closeDrawer();
-        openMobSearch();
+        var searchBtn = document.getElementById('searchBtn');
+        if (searchBtn) {
+          var searchWidget = document.getElementById('searchWidget');
+          if (searchWidget && !searchWidget.classList.contains('is-open')) {
+            searchBtn.click();
+          } else {
+            var searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.focus();
+          }
+        } else {
+          openMobSearch();
+        }
       });
     }
 

@@ -1149,7 +1149,7 @@ img {
 @media (max-width: 768px) {
   .site-header {
     padding: 0.8rem 1rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .search-widget.is-open .search-pill {
@@ -1162,12 +1162,7 @@ img {
   }
 
   .main-nav {
-    position: static;
-    transform: none;
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 1.5rem;
+    display: none !important;
   }
 
   .hero {
@@ -2654,7 +2649,17 @@ img {
    Only the triggers are shown at ≤768 px; hidden on desktop.
    ============================================================= */
 
-/* ---- Mobile header trigger buttons (hidden by default on desktop) ---- */
+/* ---- Mobile header hamburger button (placed beside logo, hidden by default on desktop) ---- */
+.mob-header-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.35rem;
+}
+
+/* ---- Mobile header trigger buttons (legacy container if referenced) ---- */
 .mob-header-triggers {
   display: none;
   align-items: center;
@@ -3032,31 +3037,73 @@ img {
    ============================================================= */
 @media (max-width: 768px) {
 
-  /* Show the hamburger + search icon buttons */
-  .mob-header-triggers {
-    display: flex;
+  /* Show the hamburger on the left beside logo */
+  .mob-header-hamburger {
+    display: inline-flex;
   }
 
-  /* Hide the desktop nav links */
+  .mob-header-triggers {
+    display: none !important;
+  }
+
+  /* Hide the desktop center nav links */
   .site-header .main-nav {
     display: none !important;
   }
 
-  /* Hide desktop search widget */
-  .site-header .search-widget,
+  /* Keep header-actions visible on mobile (search widget + sign in / profile pill) */
   .site-header .header-actions {
-    display: none !important;
+    display: flex !important;
+    margin-left: auto;
+    gap: 0.5rem;
   }
 
-  /* Keep header single-row (brand left, triggers right) */
+  /* Single-row header layout */
   .site-header {
     flex-wrap: nowrap;
     padding: 0.85rem 1rem;
     align-items: center;
+    gap: 0.5rem;
   }
 
-  /* Ensure brand sits flush left */
+  /* Brand remains left-aligned beside the hamburger */
   .site-header .brand {
-    flex: 1;
+    flex: initial;
+    margin-right: auto;
+  }
+
+  /* Responsive tuning for search pill & dropdown on mobile */
+  .search-widget.is-open .search-pill {
+    width: min(170px, calc(100vw - 190px));
+  }
+
+  .search-dropdown {
+    width: min(290px, calc(100vw - 2rem));
+    right: 0;
+  }
+
+  /* Compact Sign In button on mobile */
+  .header-actions .btn-sm {
+    padding: 0.32rem 0.75rem;
+    font-size: 0.72rem;
+  }
+
+  /* Compact profile pill on mobile */
+  .nav-user-area {
+    gap: 0.4rem;
+  }
+
+  .nav-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-avatar svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-greeting {
+    font-size: 0.8rem;
   }
 }

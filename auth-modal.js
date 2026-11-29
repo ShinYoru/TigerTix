@@ -431,7 +431,19 @@
           }
         } catch (e) {}
 
-        TigerAuth.login(name || 'Tiger', email);
+        // On sign up, default user name to 'Tiger' so greeting is 'Hi, Tiger!'
+        // User can later adjust their name in Account Details
+        var cleanEmail = email.toLowerCase().trim();
+        var displayName = 'Tiger';
+        if (cleanEmail) {
+          try {
+            // Save initial default name as Tiger unless already customized
+            var existingCustom = localStorage.getItem('tigertix_user_name_' + cleanEmail);
+            if (existingCustom) displayName = existingCustom;
+            else localStorage.setItem('tigertix_user_name_' + cleanEmail, 'Tiger');
+          } catch (e) {}
+        }
+        TigerAuth.login(displayName, email);
         closeModal();
       });
     }

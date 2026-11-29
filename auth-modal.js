@@ -276,8 +276,6 @@
     var toggle       = document.getElementById('mobNavToggle');
     var drawer       = document.getElementById('mobDrawer');
     var closeBtn     = document.getElementById('mobDrawerClose');
-    var authSlot     = document.getElementById('mobDrawerAuth');
-    var searchRow    = document.getElementById('mobDrawerSearchRow');
     var searchTrig   = document.getElementById('mobSearchTrigger');
     var searchBar    = document.getElementById('mobSearchBar');
     var searchInput  = document.getElementById('mobSearchInput');
@@ -287,10 +285,10 @@
     /* ---- Drawer open / close ---- */
     function openDrawer() {
       if (!drawer) return;
+      closeMobSearch();
       drawer.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       if (toggle) toggle.setAttribute('aria-expanded', 'true');
-      renderDrawerAuth();
     }
 
     function closeDrawer() {
@@ -300,103 +298,136 @@
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
     }
 
-    /* ---- Render auth section inside drawer ---- */
-    function renderDrawerAuth() {
-      if (!authSlot) return;
-      var user = TigerAuth.getUser();
-      if (user) {
-        var firstName = (user.name || 'Tiger').split(' ')[0];
-        if (!firstName || firstName.toLowerCase() === 'user') firstName = 'Tiger';
-        authSlot.innerHTML =
-          '<div class="mob-drawer-user-pill">' +
-            '<div class="mob-drawer-user-avatar">' +
-              '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>' +
-            '</div>' +
-            '<span class="mob-drawer-user-name">Hi, ' + firstName + '!</span>' +
-            '<button class="mob-drawer-logout-btn" id="mobDrawerLogout" type="button">Log Out</button>' +
-          '</div>';
-        var logoutBtn = document.getElementById('mobDrawerLogout');
-        if (logoutBtn) {
-          logoutBtn.addEventListener('click', function () {
-            TigerAuth.logout();
-            closeDrawer();
-            window.location.href = 'index.html';
-          });
-        }
-      } else {
-        authSlot.innerHTML =
-          '<button class="mob-drawer-signin-btn" id="mobDrawerSignIn" type="button">Sign In</button>';
-        var signInBtn2 = document.getElementById('mobDrawerSignIn');
-        if (signInBtn2) {
-          signInBtn2.addEventListener('click', function () {
-            closeDrawer();
-            openModal('login');
-          });
-        }
-      }
-    }
-
     /* ---- Wire hamburger ---- */
     if (toggle) toggle.addEventListener('click', openDrawer);
 
     /* ---- Wire close button ---- */
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
 
-    /* ---- Close on nav link click ---- */
+    /* ---- Close on nav link click (wait for slide-out before navigating) ---- */
     if (drawer) {
       var navLinks = drawer.querySelectorAll('.mob-nav-link');
       navLinks.forEach(function (link) {
-        link.addEventListener('click', closeDrawer);
-      });
-    }
-
-    /* ---- Search row in drawer → close drawer and open search widget or mobile search bar ---- */
-    if (searchRow) {
-      searchRow.addEventListener('click', function () {
-        closeDrawer();
-        var searchBtn = document.getElementById('searchBtn');
-        if (searchBtn) {
-          var searchWidget = document.getElementById('searchWidget');
-          if (searchWidget && !searchWidget.classList.contains('is-open')) {
-            searchBtn.click();
-          } else {
-            var searchInput = document.getElementById('searchInput');
-            if (searchInput) searchInput.focus();
+        link.addEventListener('click', function (e) {
+          var href = link.getAttribute('href');
+          /* Same-page anchor or no href: just close, let default fire */
+          var isSamePage = href && window.location.pathname.endsWith(href.split('?')[0]);
+          if (!href || href === '#' || isSamePage) {
+            closeDrawer();
+            return;
           }
-        } else {
-          openMobSearch();
-        }
+          /* Cross-page link: prevent immediate navigation, close drawer,
+             then navigate once the slide-out transition finishes */
+          e.preventDefault();
+          closeDrawer();
+          function onTransitionEnd() {
+            drawer.removeEventListener('transitionend', onTransitionEnd);
+            window.location.href = href;
+          }
+          drawer.addEventListener('transitionend', onTransitionEnd);
+        });
       });
     }
 
     /* ---- Header search icon → open mobile search bar ---- */
     if (searchTrig) {
-      searchTrig.addEventListener('click', function () {
+      searchTrig.addEventListener('click', function (e) {
+        e.stopPropagation();
         openMobSearch();
       });
     }
 
-    /* ---- Mobile search bar open / close ---- */
+    function updateMobSearchPos() {
+      if (!searchBar) return;
+      var header = document.querySelector('.site-header');
+      var bottom = header ? Math.floor(header.getBoundingClientRect().bottom) : 56;
+      searchBar.style.setProperty('--mob-search-top', Math.max(0, bottom) + 'px');
+    }
+
+    /* ---- Mobile search bar open / close / toggle ---- */
     function openMobSearch() {
       if (!searchBar) return;
+      updateMobSearchPos();
       searchBar.classList.add('is-open');
+      var headerSearchBtn = document.getElementById('searchBtn');
+      if (headerSearchBtn) headerSearchBtn.setAttribute('aria-expanded', 'true');
       if (searchInput) {
         searchInput.value = '';
         searchInput.focus();
       }
-      if (searchRes) searchRes.classList.remove('is-open');
-    }
-
-    function closeMobSearch() {
-      if (!searchBar) return;
-      searchBar.classList.remove('is-open');
       if (searchRes) {
         searchRes.classList.remove('is-open');
         searchRes.innerHTML = '';
       }
     }
 
+    function closeMobSearch() {
+      if (!searchBar) return;
+      searchBar.classList.remove('is-open');
+      var headerSearchBtn = document.getElementById('searchBtn');
+      if (headerSearchBtn) headerSearchBtn.setAttribute('aria-expanded', 'false');
+      if (searchRes) {
+        searchRes.classList.remove('is-open');
+        searchRes.innerHTML = '';
+      }
+    }
+
+    function toggleMobSearch() {
+      if (!searchBar) return;
+      if (searchBar.classList.contains('is-open')) {
+        closeMobSearch();
+      } else {
+        openMobSearch();
+      }
+    }
+
+    window.TigerMobileSearch = {
+      open: openMobSearch,
+      close: closeMobSearch,
+      toggle: toggleMobSearch
+    };
+
     if (searchClose) searchClose.addEventListener('click', closeMobSearch);
+
+    window.addEventListener('scroll', function () {
+      if (searchBar && searchBar.classList.contains('is-open')) updateMobSearchPos();
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (!searchBar || !searchBar.classList.contains('is-open')) return;
+      if (window.matchMedia && !window.matchMedia('(max-width: 768px)').matches) {
+        closeMobSearch();
+      } else {
+        updateMobSearchPos();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!searchBar || !searchBar.classList.contains('is-open')) return;
+      var headerSearchBtn = document.getElementById('searchBtn');
+      if (searchBar.contains(e.target)) return;
+      if (headerSearchBtn && headerSearchBtn.contains(e.target)) return;
+      if (searchTrig && searchTrig.contains(e.target)) return;
+      closeMobSearch();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && searchBar && searchBar.classList.contains('is-open')) {
+        closeMobSearch();
+      }
+    });
+
+    if (searchInput && searchRes) {
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var firstLink = searchRes.querySelector('.mob-search-result-item');
+          if (firstLink) {
+            e.preventDefault();
+            firstLink.click();
+          }
+        }
+      });
+    }
 
     function escapeHtml(str) {
       if (!str) return '';
@@ -510,14 +541,14 @@
       });
     }
 
-    /* ---- Swipe right on drawer to close ---- */
+    /* ---- Swipe left on drawer to close (matches left-to-right slide-in) ---- */
     if (drawer) {
       var touchStartX = 0;
       drawer.addEventListener('touchstart', function (e) {
         touchStartX = e.changedTouches[0].screenX;
       }, { passive: true });
       drawer.addEventListener('touchend', function (e) {
-        if (e.changedTouches[0].screenX - touchStartX > 60) closeDrawer();
+        if (e.changedTouches[0].screenX - touchStartX < -60) closeDrawer();
       }, { passive: true });
     }
   }

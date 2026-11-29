@@ -281,9 +281,24 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  function isMobileViewport() {
+    return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+  }
+
   searchBtn.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (isMobileViewport() && window.TigerMobileSearch && typeof window.TigerMobileSearch.toggle === 'function') {
+      closeSearch();
+      window.TigerMobileSearch.toggle();
+      return;
+    }
     toggleSearch();
+  });
+
+  window.addEventListener('resize', function () {
+    if (isMobileViewport() && searchWidget.classList.contains('is-open')) {
+      closeSearch();
+    }
   });
 
   // Keep search pill open when clicking inside it

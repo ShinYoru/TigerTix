@@ -2731,7 +2731,7 @@ img {
 
 /* ---- Mobile header hamburger button (placed beside logo, hidden by default on desktop) ---- */
 .mob-header-hamburger {
-  display: none;
+  display: none !important;
   align-items: center;
   justify-content: center;
   margin-right: 0.35rem;
@@ -2914,7 +2914,9 @@ img {
 }
 
 @media (min-width: 769px) {
-  .mob-search-bar {
+  .mob-search-bar,
+  .mob-header-hamburger,
+  .mob-drawer {
     display: none !important;
   }
 }
@@ -3036,9 +3038,9 @@ img {
    ============================================================= */
 @media (max-width: 768px) {
 
-  /* Show the hamburger on the left beside logo */
+  /* Show the hamburger on the left beside logo on mobile view only */
   .mob-header-hamburger {
-    display: inline-flex;
+    display: inline-flex !important;
   }
 
   .mob-header-triggers {

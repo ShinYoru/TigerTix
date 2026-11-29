@@ -472,6 +472,13 @@
           if (savedCustomName) customName = savedCustomName;
         } catch (e) {}
 
+        // Ensure user-specific bookings array exists so new logins never inherit legacy/shared bookings
+        try {
+          if (cleanEmail && localStorage.getItem('tigertix_user_bookings_' + cleanEmail) === null) {
+            localStorage.setItem('tigertix_user_bookings_' + cleanEmail, JSON.stringify([]));
+          }
+        } catch (e) {}
+
         var name = customName || 'Tiger';
         TigerAuth.login(name, email);
         closeModal();

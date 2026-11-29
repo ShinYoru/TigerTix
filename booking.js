@@ -1821,13 +1821,14 @@
         clearTick();
         var d = document.getElementById('bkPayTimerDisplay');
         if (d) d.textContent = '00:00';
+        saveExpiredBooking();
         showModal();
       }
     }, 1000);
   }
 
-  /* --- Save a pending booking to localStorage --- */
-  function savePendingBooking() {
+  /* --- Save an expired reservation to localStorage --- */
+  function saveExpiredBooking() {
     try {
       var auth  = window.TigerAuth && window.TigerAuth.getUser ? window.TigerAuth.getUser() : null;
       var email = (auth && auth.email ? auth.email : '').toLowerCase().trim();
@@ -1841,22 +1842,28 @@
       var now    = new Date();
       var dateStr = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
 
-      var ref  = 'TIX-' + Math.floor(10000 + Math.random() * 90000);
+      // Persist the reference code in state so multiple calls within the session reuse the same ID
+      if (!state.sessionRef) {
+        state.sessionRef = state.pendingRef || ('TIX-' + Math.floor(10000 + Math.random() * 90000));
+      }
+      var ref = state.sessionRef;
+      var bookingId = ref.replace(/s+/g, '');
+
       var seats = Array.isArray(state.seats) ? state.seats : [];
       var total = seats.length * (state.ticketPrice || 350);
 
       function toCurrency(n) {
-        return '\u20b1' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       var booking = {
-        id:           ref.replace(/\s+/g, ''),
+        id:           bookingId,
         userEmail:    email,
         movie:        key,
         cinema:       state.cinema  || '',
         cinemaAddr:   state.cinemaAddr || '',
         format:       (state.format || 'Regular') + ' 2D',
-        showtime:     (state.month || 'Nov') + ' ' + (state.day || '') + ', 2026 \u2022 ' + (state.time || ''),
+        showtime:     (state.month || 'Nov') + ' ' + (state.day || '') + ', 2026 • ' + (state.time || ''),
         date:         state.date || '',
         day:          state.day || '',
         month:        state.month || 'Nov',
@@ -1868,21 +1875,33 @@
         total:        toCurrency(total),
         reference:    ref,
         poster:       movieObj.poster || 'images/logo.png',
-        status:       'pending',
-        btnText:      'Complete Payment',
-        btnAction:    'pay'
+        status:       'expired',
+        btnText:      'Book Again',
+        btnAction:    'book'
       };
 
-      var userKey  = 'tigertix_user_bookings_' + email;
+      var userKey = 'tigertix_user_bookings_' + email;
       var existing = [];
-      try { var s = localStorage.getItem(userKey); if (s) existing = JSON.parse(s); } catch(e){}
+      try {
+        var s = localStorage.getItem(userKey);
+        if (s) existing = JSON.parse(s);
+      } catch(e){}
+
+      // Ensure no duplicates by reference or ID
+      existing = existing.filter(function (b) {
+        return b.reference !== ref && b.id !== bookingId;
+      });
       existing.unshift(booking);
       localStorage.setItem(userKey, JSON.stringify(existing));
 
-      // mirror to global key
+      // Mirror to global tigertix_user_bookings deduplicated
       try {
-        var g = []; var gs = localStorage.getItem('tigertix_user_bookings');
+        var g = [];
+        var gs = localStorage.getItem('tigertix_user_bookings');
         if (gs) g = JSON.parse(gs);
+        g = g.filter(function (b) {
+          return b.reference !== ref && b.id !== bookingId;
+        });
         g.unshift(booking);
         localStorage.setItem('tigertix_user_bookings', JSON.stringify(g));
       } catch(e){}
@@ -1904,13 +1923,31 @@
 
   /* --- Wire up modal buttons on DOMContentLoaded --- */
   document.addEventListener('DOMContentLoaded', function () {
-    var btnContinue  = document.getElementById('bkTimeoutContinueBtn');
-    var btnPayLater  = document.getElementById('bkTimeoutPayLaterBtn');
+    var btnExtend    = document.getElementById('bkTimeoutExtendBtn') || document.getElementById('bkTimeoutContinueBtn');
+    var btnCancel    = document.getElementById('bkTimeoutCancelBtn') || document.getElementById('bkTimeoutPayLaterBtn');
     var modalOverlay = document.getElementById('bkTimeoutModal');
 
-    if (btnContinue) {
-      btnContinue.addEventListener('click', function () {
+    if (btnExtend) {
+      btnExtend.addEventListener('click', function () {
         hideModal();
+        // Remove from expired if user extended order time and continues
+        try {
+          var auth = window.TigerAuth && window.TigerAuth.getUser ? window.TigerAuth.getUser() : null;
+          var email = (auth && auth.email ? auth.email : '').toLowerCase().trim();
+          var state = window._bkState || {};
+          var activeRef = state.sessionRef || state.refCode;
+          if (email && activeRef) {
+            var userKey = 'tigertix_user_bookings_' + email;
+            var ex = JSON.parse(localStorage.getItem(userKey) || '[]');
+            ex = ex.filter(function (b) { return b.reference !== activeRef && b.id !== activeRef.replace(/s+/g, ''); });
+            localStorage.setItem(userKey, JSON.stringify(ex));
+
+            var gEx = JSON.parse(localStorage.getItem('tigertix_user_bookings') || '[]');
+            gEx = gEx.filter(function (b) { return b.reference !== activeRef && b.id !== activeRef.replace(/s+/g, ''); });
+            localStorage.setItem('tigertix_user_bookings', JSON.stringify(gEx));
+          }
+        } catch(e){}
+
         // Restart timer for another 10 minutes
         _secondsLeft = TIMER_DURATION;
         _active      = true;
@@ -1919,18 +1956,21 @@
       });
     }
 
-    if (btnPayLater) {
-      btnPayLater.addEventListener('click', function () {
+    if (btnCancel) {
+      btnCancel.addEventListener('click', function () {
         hideModal();
         clearTick();
-        savePendingBooking();
-        window.location.href = 'account-settings.html#bookings-pending';
+        saveExpiredBooking();
+        // Bring user back to landing page (index.html)
+        window.location.href = 'index.html';
       });
     }
 
     if (modalOverlay) {
       modalOverlay.addEventListener('click', function (e) {
-        if (e.target === modalOverlay) hideModal();
+        if (e.target === modalOverlay) {
+          // keep modal active
+        }
       });
     }
   });

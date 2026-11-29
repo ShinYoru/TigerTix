@@ -156,7 +156,7 @@
             <div class="acct-filter-tabs">
               <button type="button" class="acct-filter-tab is-active" data-filter="all">All</button>
               <button type="button" class="acct-filter-tab" data-filter="upcoming">Upcoming</button>
-              <button type="button" class="acct-filter-tab" data-filter="pending">Pending</button>
+              <button type="button" class="acct-filter-tab" data-filter="expired">Expired</button>
               <button type="button" class="acct-filter-tab" data-filter="history">History</button>
             </div>
           </div>
@@ -466,6 +466,21 @@
             try { localStorage.removeItem(k); } catch (e) {}
           }
         });
+
+        // Wipe any unassociated global mock/legacy bookings so new accounts start completely fresh
+        try {
+          var globalBookings = localStorage.getItem('tigertix_user_bookings');
+          if (globalBookings) {
+            var parsedGb = JSON.parse(globalBookings);
+            if (Array.isArray(parsedGb)) {
+              // Remove entries that have no userEmail or dummy mock reference codes
+              var cleanedGb = parsedGb.filter(function (b) {
+                return b.userEmail && b.reference !== 'TIX - 5288' && b.reference !== 'TIX - 5400' && b.reference !== 'TIX - 9911' && b.reference !== 'TIX - 2038';
+              });
+              localStorage.setItem('tigertix_user_bookings', JSON.stringify(cleanedGb));
+            }
+          }
+        } catch (e) {}
 
         // Also if user object in localStorage has the mock phone, clean it
         if (user.phone && (user.phone.indexOf('0912') > -1 || user.phone.indexOf('345') > -1 || user.phone.indexOf('678') > -1)) {
@@ -883,28 +898,41 @@
         try {
           var user = window.TigerAuth && window.TigerAuth.getUser();
           var userEmail = user && user.email ? user.email.toLowerCase().trim() : '';
+          var list = [];
 
           // 1. Check user-specific bookings first
           if (userEmail) {
             var userStored = localStorage.getItem('tigertix_user_bookings_' + userEmail);
             if (userStored) {
               var userParsed = JSON.parse(userStored);
-              if (Array.isArray(userParsed)) return userParsed;
+              if (Array.isArray(userParsed)) list = userParsed;
             }
           }
 
-          // 2. Fallback check for global tigertix_user_bookings only if it belongs to this user
-          var stored = localStorage.getItem('tigertix_user_bookings');
-          if (stored) {
-            var parsed = JSON.parse(stored);
-            if (Array.isArray(parsed)) {
-              if (!userEmail) return [];
-              // Only return items matching current user's email
-              return parsed.filter(function (b) {
-                return b.userEmail && b.userEmail.toLowerCase().trim() === userEmail;
-              });
+          // 2. Fallback check for global tigertix_user_bookings only if items explicitly match this userEmail
+          if (list.length === 0 && userEmail) {
+            var stored = localStorage.getItem('tigertix_user_bookings');
+            if (stored) {
+              var parsed = JSON.parse(stored);
+              if (Array.isArray(parsed)) {
+                list = parsed.filter(function (b) {
+                  return b.userEmail && b.userEmail.toLowerCase().trim() === userEmail;
+                });
+              }
             }
           }
+
+          // Deduplicate list by id and reference to prevent any duplicate display
+          var seen = {};
+          var deduplicated = [];
+          list.forEach(function (b) {
+            var key = (b.reference || b.id || '').trim();
+            if (!key || !seen[key]) {
+              if (key) seen[key] = true;
+              deduplicated.push(b);
+            }
+          });
+          return deduplicated;
         } catch (e) { }
         return [];
       }
@@ -918,6 +946,7 @@
         var all = getBookings();
         var filtered = all.filter(function (b) {
           if (currentFilter === 'all') return true;
+          if (currentFilter === 'expired') return b.status === 'expired' || b.status === 'pending';
           return b.status === currentFilter;
         });
 
@@ -928,27 +957,13 @@
 
         var html = '';
         filtered.forEach(function (b) {
-          var isPending = (b.status === 'pending');
-          var isTicket  = !isPending && (b.btnAction === 'ticket' || b.status === 'upcoming');
+          var isExpired = (b.status === 'expired' || b.status === 'pending');
+          var isTicket  = !isExpired && (b.btnAction === 'ticket' || b.status === 'upcoming');
           var actionAttr, btnClass, btnLabel;
-          if (isPending) {
-            var pendingParams = new URLSearchParams();
-            pendingParams.set('movie', b.movie || '');
-            pendingParams.set('step', '4');
-            if (b.cinema) pendingParams.set('cinema', b.cinema);
-            if (b.format) pendingParams.set('format', b.format.replace(/ 2D/i, ''));
-            if (b.date) pendingParams.set('date', b.date);
-            if (b.day) pendingParams.set('day', b.day);
-            if (b.month) pendingParams.set('month', b.month);
-            if (b.dayName) pendingParams.set('dayName', b.dayName);
-            if (b.time) pendingParams.set('time', b.time);
-            if (b.rawSeats && b.rawSeats.length) pendingParams.set('seats', b.rawSeats.join(','));
-            else if (b.seats && b.seats !== '-') pendingParams.set('seats', b.seats);
-            if (b.reference) pendingParams.set('pendingRef', b.reference);
-
-            actionAttr = 'href="booking.html?' + pendingParams.toString() + '"';
-            btnClass   = 'acct-booking-btn acct-booking-btn-pending';
-            btnLabel   = 'Complete Payment';
+          if (isExpired) {
+            actionAttr = 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '"';
+            btnClass   = 'acct-booking-btn acct-booking-btn-expired';
+            btnLabel   = 'Book again';
           } else if (isTicket) {
             actionAttr = 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '&view=ticket&ref=' + encodeURIComponent(b.reference) + '"';
             btnClass   = 'acct-booking-btn acct-booking-btn-ticket';
@@ -959,7 +974,7 @@
             btnLabel   = 'Book again';
           }
 
-          html += '<div class="acct-booking-card" data-status="' + b.status + '">';
+          html += '<div class="acct-booking-card" data-status="' + (isExpired ? 'expired' : b.status) + '">';
           html += '  <div class="acct-booking-poster-wrap">';
           html += '    <img src="' + (b.poster || 'images/logo.png') + '" alt="' + b.movie + '" class="acct-booking-poster" onerror="this.src=&quot;images/logo.png&quot;">';
           html += '  </div>';
@@ -968,13 +983,13 @@
           html += '      <div class="acct-booking-title-group">';
           html += '        <h3 class="acct-booking-title">' + b.movie + '</h3>';
           html += '        <p class="acct-booking-subtitle">' + b.cinema + ' • ' + b.format + '</p>';
-          if (isPending) html += '        <span class="acct-booking-status-badge acct-booking-status--pending">&#9203; Pending Payment</span>';
+          if (isExpired) html += '        <span class="acct-booking-status-badge acct-booking-status--expired">&#9888; Expired</span>';
           html += '      </div>';
           html += '      <a ' + actionAttr + ' class="' + btnClass + '">' + btnLabel + '</a>';
           html += '    </div>';
           html += '    <div class="acct-booking-meta-grid">';
           html += '      <div class="acct-meta-col">';
-          html += '        <span class="acct-meta-label">' + (isPending ? 'Saved Date' : 'Purchase Date') + '</span>';
+          html += '        <span class="acct-meta-label">' + (isExpired ? 'Expired Date' : 'Purchase Date') + '</span>';
           html += '        <span class="acct-meta-val">' + (b.purchaseDate || 'Nov 29, 2026') + '</span>';
           html += '      </div>';
           html += '      <div class="acct-meta-col">';
@@ -1015,12 +1030,12 @@
 
       // Auto-activate Pending tab when redirected from Pay Later
       (function () {
-        if (window.location.hash === '#bookings-pending') {
-          var pt = document.querySelector('.acct-filter-tab[data-filter="pending"]');
+        if (window.location.hash === '#bookings-expired' || window.location.hash === '#bookings-pending') {
+          var pt = document.querySelector('.acct-filter-tab[data-filter="expired"]');
           if (pt) {
             document.querySelectorAll('.acct-filter-tab').forEach(function (t) { t.classList.remove('is-active'); });
             pt.classList.add('is-active');
-            currentFilter = 'pending';
+            currentFilter = 'expired';
             renderBookings();
           }
         }

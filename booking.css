@@ -2669,3 +2669,121 @@
     background: #1c1c1f !important;
   }
 }
+
+/* =========================================================
+   PAYMENT COUNTDOWN TIMER BANNER — Step 4 (HCI Affordance)
+   ========================================================= */
+.bk-pay-timer-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(24, 24, 28, 0.96);
+  border: 1px solid rgba(242, 201, 53, 0.35);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bk-pay-timer-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(242, 201, 53, 0.13);
+  border: 1px solid rgba(242, 201, 53, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #f2c935;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.bk-pay-timer-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.bk-pay-timer-content {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.bk-pay-timer-label {
+  font-size: 0.91rem;
+  font-weight: 500;
+  color: #d4d4dc;
+}
+
+.bk-pay-timer-display {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #f2c935;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.6rem;
+  background: rgba(242, 201, 53, 0.11);
+  border-radius: 7px;
+  border: 1px solid rgba(242, 201, 53, 0.3);
+  transition: all 0.35s ease;
+}
+
+/* Warning state: < 2 minutes */
+.bk-pay-timer-banner.is-warning {
+  border-color: rgba(251, 191, 36, 0.65);
+  background: rgba(36, 28, 10, 0.97);
+  box-shadow: 0 4px 22px rgba(251,191,36,0.2);
+}
+.bk-pay-timer-banner.is-warning .bk-pay-timer-icon-wrap {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fbbf24;
+}
+.bk-pay-timer-banner.is-warning .bk-pay-timer-display {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.18);
+}
+
+/* Danger / Urgent state: < 1 minute */
+.bk-pay-timer-banner.is-danger {
+  border-color: rgba(239, 68, 68, 0.72);
+  background: rgba(38, 14, 16, 0.97);
+  box-shadow: 0 4px 24px rgba(239,68,68,0.25);
+  animation: bkTimerPulse 1.8s infinite ease-in-out;
+}
+.bk-pay-timer-banner.is-danger .bk-pay-timer-icon-wrap {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #ef4444;
+}
+.bk-pay-timer-banner.is-danger .bk-pay-timer-display {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.2);
+}
+
+@keyframes bkTimerPulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(239,68,68,0.18); }
+  50%       { box-shadow: 0 4px 30px rgba(239,68,68,0.45); }
+}
+
+/* Timeout modal — gold clock icon */
+.bk-timeout-icon-wrap {
+  background: rgba(242, 201, 53, 0.15) !important;
+}
+.bk-timeout-alert-icon {
+  width: 28px;
+  height: 28px;
+  color: #f2c935;
+}
+
+@media (max-width: 640px) {
+  .bk-pay-timer-banner { padding: 0.72rem 1rem; gap: 0.7rem; }
+  .bk-pay-timer-label  { font-size: 0.82rem; }
+  .bk-pay-timer-display{ font-size: 0.98rem; }
+}

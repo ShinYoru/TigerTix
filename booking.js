@@ -262,6 +262,9 @@
     refCode: ''
   };
 
+
+  // Expose state for pending-booking helper
+  window._bkState = state;
   function updatePriceForFormat(fmt) {
     var movie = window._bkMovie || {};
     var format = fmt || state.format;
@@ -356,6 +359,9 @@
     if (n === 4) {
       updatePriceForFormat();
       updateOrderSummary();
+      if (window.startPaymentTimer) window.startPaymentTimer();
+    } else {
+      if (window.stopPaymentTimer) window.stopPaymentTimer();
     }
 
     currentStep = n;
@@ -1290,6 +1296,12 @@
         btnText: 'View e-ticket',
         btnAction: 'ticket'
       };
+
+      if (state.pendingRef) {
+        existing = existing.filter(function (b) {
+          return b.reference !== state.pendingRef && b.id !== state.pendingRef.replace(/\s+/g, '');
+        });
+      }
       existing.unshift(newBooking);
       localStorage.setItem(userKey, JSON.stringify(existing));
 
@@ -1298,6 +1310,11 @@
         var globalExisting = [];
         var globalStored = localStorage.getItem('tigertix_user_bookings');
         if (globalStored) globalExisting = JSON.parse(globalStored);
+        if (state.pendingRef) {
+          globalExisting = globalExisting.filter(function (b) {
+            return b.reference !== state.pendingRef && b.id !== state.pendingRef.replace(/\s+/g, '');
+          });
+        }
         globalExisting.unshift(newBooking);
         localStorage.setItem('tigertix_user_bookings', JSON.stringify(globalExisting));
       } catch (ge) {}
@@ -1466,6 +1483,7 @@
 
         if (currentStep === 4) {
           if (!validateStep4()) return;
+          if (window.stopPaymentTimer) window.stopPaymentTimer();
           populateEticket();
         }
 
@@ -1640,6 +1658,14 @@
     var formatParam = getUrlParam('format');
     var timeParam = getUrlParam('time');
     var dateParam = getUrlParam('date');
+    var dayParam = getUrlParam('day');
+    var monthParam = getUrlParam('month');
+    var dayNameParam = getUrlParam('dayName');
+    var seatsParam = getUrlParam('seats');
+    var pendingRefParam = getUrlParam('pendingRef');
+    if (pendingRefParam) {
+      state.pendingRef = pendingRefParam;
+    }
 
     if (cinemaParam) {
       // Find matching cinema card in Step 1
@@ -1700,6 +1726,24 @@
           matchedDate = true;
         }
       });
+      if (!matchedDate) {
+        state.date = dateParam;
+        if (dayParam) state.day = dayParam;
+        if (monthParam) state.month = monthParam;
+        if (dayNameParam) state.dayName = dayNameParam;
+      }
+    } else {
+      if (dayParam) state.day = dayParam;
+      if (monthParam) state.month = monthParam;
+      if (dayNameParam) state.dayName = dayNameParam;
+    }
+
+    if (seatsParam) {
+      // seatsParam can be comma-separated like "E4,E5"
+      var seatList = seatsParam.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (seatList.length > 0) {
+        state.seats = seatList;
+      }
     }
 
     updateBottomBar();
@@ -1716,6 +1760,178 @@
       } else {
         goToStep(1);
       }
+    }
+  });
+
+})();
+
+/* =========================================================
+   PAYMENT TIMER MODULE — 10-minute countdown for Step 4
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var TIMER_DURATION = 600; // 10 minutes (600 seconds)
+  var _secondsLeft   = TIMER_DURATION;
+  var _interval      = null;
+  var _active        = false;
+
+  /* --- helpers --- */
+  function fmt(secs) {
+    var m = Math.floor(secs / 60);
+    var s = secs % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function refreshDisplay() {
+    var disp   = document.getElementById('bkPayTimerDisplay');
+    var banner = document.getElementById('bkPayTimerBanner');
+    if (!disp || !banner) return;
+    disp.textContent = fmt(_secondsLeft);
+    banner.classList.remove('is-warning', 'is-danger');
+    if (_secondsLeft <= 59)       banner.classList.add('is-danger');
+    else if (_secondsLeft <= 120) banner.classList.add('is-warning');
+  }
+
+  function showModal() {
+    var m = document.getElementById('bkTimeoutModal');
+    if (!m) return;
+    m.classList.add('is-active');
+    m.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideModal() {
+    var m = document.getElementById('bkTimeoutModal');
+    if (!m) return;
+    m.classList.remove('is-active');
+    m.setAttribute('aria-hidden', 'true');
+  }
+
+  function clearTick() {
+    _active = false;
+    if (_interval) { clearInterval(_interval); _interval = null; }
+  }
+
+  function startTick() {
+    _interval = setInterval(function () {
+      if (!_active) return;
+      _secondsLeft -= 1;
+      refreshDisplay();
+      if (_secondsLeft <= 0) {
+        clearTick();
+        var d = document.getElementById('bkPayTimerDisplay');
+        if (d) d.textContent = '00:00';
+        showModal();
+      }
+    }, 1000);
+  }
+
+  /* --- Save a pending booking to localStorage --- */
+  function savePendingBooking() {
+    try {
+      var auth  = window.TigerAuth && window.TigerAuth.getUser ? window.TigerAuth.getUser() : null;
+      var email = (auth && auth.email ? auth.email : '').toLowerCase().trim();
+      if (!email) return;
+
+      var key      = window._bkMovieKey || '';
+      var movieObj = window._bkMovie    || {};
+      var state    = window._bkState    || {};
+
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var now    = new Date();
+      var dateStr = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+      var ref  = 'TIX-' + Math.floor(10000 + Math.random() * 90000);
+      var seats = Array.isArray(state.seats) ? state.seats : [];
+      var total = seats.length * (state.ticketPrice || 350);
+
+      function toCurrency(n) {
+        return '\u20b1' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      var booking = {
+        id:           ref.replace(/\s+/g, ''),
+        userEmail:    email,
+        movie:        key,
+        cinema:       state.cinema  || '',
+        cinemaAddr:   state.cinemaAddr || '',
+        format:       (state.format || 'Regular') + ' 2D',
+        showtime:     (state.month || 'Nov') + ' ' + (state.day || '') + ', 2026 \u2022 ' + (state.time || ''),
+        date:         state.date || '',
+        day:          state.day || '',
+        month:        state.month || 'Nov',
+        dayName:      state.dayName || '',
+        time:         state.time || '',
+        rawSeats:     seats,
+        purchaseDate: dateStr,
+        seats:        seats.length ? seats.slice().sort().join(', ') : '-',
+        total:        toCurrency(total),
+        reference:    ref,
+        poster:       movieObj.poster || 'images/logo.png',
+        status:       'pending',
+        btnText:      'Complete Payment',
+        btnAction:    'pay'
+      };
+
+      var userKey  = 'tigertix_user_bookings_' + email;
+      var existing = [];
+      try { var s = localStorage.getItem(userKey); if (s) existing = JSON.parse(s); } catch(e){}
+      existing.unshift(booking);
+      localStorage.setItem(userKey, JSON.stringify(existing));
+
+      // mirror to global key
+      try {
+        var g = []; var gs = localStorage.getItem('tigertix_user_bookings');
+        if (gs) g = JSON.parse(gs);
+        g.unshift(booking);
+        localStorage.setItem('tigertix_user_bookings', JSON.stringify(g));
+      } catch(e){}
+    } catch(e){}
+  }
+
+  /* --- Public API --- */
+  window.startPaymentTimer = function () {
+    clearTick();
+    _secondsLeft = TIMER_DURATION;
+    _active      = true;
+    refreshDisplay();
+    var banner = document.getElementById('bkPayTimerBanner');
+    if (banner) banner.style.display = '';
+    startTick();
+  };
+
+  window.stopPaymentTimer = function () { clearTick(); };
+
+  /* --- Wire up modal buttons on DOMContentLoaded --- */
+  document.addEventListener('DOMContentLoaded', function () {
+    var btnContinue  = document.getElementById('bkTimeoutContinueBtn');
+    var btnPayLater  = document.getElementById('bkTimeoutPayLaterBtn');
+    var modalOverlay = document.getElementById('bkTimeoutModal');
+
+    if (btnContinue) {
+      btnContinue.addEventListener('click', function () {
+        hideModal();
+        // Restart timer for another 10 minutes
+        _secondsLeft = TIMER_DURATION;
+        _active      = true;
+        refreshDisplay();
+        startTick();
+      });
+    }
+
+    if (btnPayLater) {
+      btnPayLater.addEventListener('click', function () {
+        hideModal();
+        clearTick();
+        savePendingBooking();
+        window.location.href = 'account-settings.html#bookings-pending';
+      });
+    }
+
+    if (modalOverlay) {
+      modalOverlay.addEventListener('click', function (e) {
+        if (e.target === modalOverlay) hideModal();
+      });
     }
   });
 

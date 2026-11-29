@@ -156,6 +156,7 @@
             <div class="acct-filter-tabs">
               <button type="button" class="acct-filter-tab is-active" data-filter="all">All</button>
               <button type="button" class="acct-filter-tab" data-filter="upcoming">Upcoming</button>
+              <button type="button" class="acct-filter-tab" data-filter="pending">Pending</button>
               <button type="button" class="acct-filter-tab" data-filter="history">History</button>
             </div>
           </div>
@@ -927,28 +928,53 @@
 
         var html = '';
         filtered.forEach(function (b) {
-          var isTicket = b.btnAction === 'ticket' || b.status === 'upcoming';
-          var actionAttr = isTicket
-            ? 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '&view=ticket&ref=' + encodeURIComponent(b.reference) + '"'
-            : 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '"';
-          var btnClass = isTicket ? 'acct-booking-btn acct-booking-btn-ticket' : 'acct-booking-btn acct-booking-btn-book';
-          var btnLabel = isTicket ? 'View e-ticket' : 'Book again';
+          var isPending = (b.status === 'pending');
+          var isTicket  = !isPending && (b.btnAction === 'ticket' || b.status === 'upcoming');
+          var actionAttr, btnClass, btnLabel;
+          if (isPending) {
+            var pendingParams = new URLSearchParams();
+            pendingParams.set('movie', b.movie || '');
+            pendingParams.set('step', '4');
+            if (b.cinema) pendingParams.set('cinema', b.cinema);
+            if (b.format) pendingParams.set('format', b.format.replace(/ 2D/i, ''));
+            if (b.date) pendingParams.set('date', b.date);
+            if (b.day) pendingParams.set('day', b.day);
+            if (b.month) pendingParams.set('month', b.month);
+            if (b.dayName) pendingParams.set('dayName', b.dayName);
+            if (b.time) pendingParams.set('time', b.time);
+            if (b.rawSeats && b.rawSeats.length) pendingParams.set('seats', b.rawSeats.join(','));
+            else if (b.seats && b.seats !== '-') pendingParams.set('seats', b.seats);
+            if (b.reference) pendingParams.set('pendingRef', b.reference);
+
+            actionAttr = 'href="booking.html?' + pendingParams.toString() + '"';
+            btnClass   = 'acct-booking-btn acct-booking-btn-pending';
+            btnLabel   = 'Complete Payment';
+          } else if (isTicket) {
+            actionAttr = 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '&view=ticket&ref=' + encodeURIComponent(b.reference) + '"';
+            btnClass   = 'acct-booking-btn acct-booking-btn-ticket';
+            btnLabel   = 'View e-ticket';
+          } else {
+            actionAttr = 'href="booking.html?movie=' + encodeURIComponent(b.movie) + '"';
+            btnClass   = 'acct-booking-btn acct-booking-btn-book';
+            btnLabel   = 'Book again';
+          }
 
           html += '<div class="acct-booking-card" data-status="' + b.status + '">';
           html += '  <div class="acct-booking-poster-wrap">';
-          html += '    <img src="' + (b.poster || 'images/logo.png') + '" alt="' + b.movie + '" class="acct-booking-poster" onerror="this.src=\'images/logo.png\'">';
+          html += '    <img src="' + (b.poster || 'images/logo.png') + '" alt="' + b.movie + '" class="acct-booking-poster" onerror="this.src=&quot;images/logo.png&quot;">';
           html += '  </div>';
           html += '  <div class="acct-booking-details">';
           html += '    <div class="acct-booking-main-row">';
           html += '      <div class="acct-booking-title-group">';
           html += '        <h3 class="acct-booking-title">' + b.movie + '</h3>';
-          html += '        <p class="acct-booking-subtitle">' + b.cinema + ' \u2022 ' + b.format + '</p>';
+          html += '        <p class="acct-booking-subtitle">' + b.cinema + ' • ' + b.format + '</p>';
+          if (isPending) html += '        <span class="acct-booking-status-badge acct-booking-status--pending">&#9203; Pending Payment</span>';
           html += '      </div>';
           html += '      <a ' + actionAttr + ' class="' + btnClass + '">' + btnLabel + '</a>';
           html += '    </div>';
           html += '    <div class="acct-booking-meta-grid">';
           html += '      <div class="acct-meta-col">';
-          html += '        <span class="acct-meta-label">Purchase Date</span>';
+          html += '        <span class="acct-meta-label">' + (isPending ? 'Saved Date' : 'Purchase Date') + '</span>';
           html += '        <span class="acct-meta-val">' + (b.purchaseDate || 'Nov 29, 2026') + '</span>';
           html += '      </div>';
           html += '      <div class="acct-meta-col">';
@@ -986,6 +1012,19 @@
       });
 
       renderBookings();
+
+      // Auto-activate Pending tab when redirected from Pay Later
+      (function () {
+        if (window.location.hash === '#bookings-pending') {
+          var pt = document.querySelector('.acct-filter-tab[data-filter="pending"]');
+          if (pt) {
+            document.querySelectorAll('.acct-filter-tab').forEach(function (t) { t.classList.remove('is-active'); });
+            pt.classList.add('is-active');
+            currentFilter = 'pending';
+            renderBookings();
+          }
+        }
+      })();
 
       /* Run after auth-modal.js has fired */
       if (document.readyState === 'loading') {

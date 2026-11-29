@@ -617,6 +617,20 @@
         <h3 class="bk-panel-title">Booking summary and payment</h3>
         <p class="bk-panel-sub">Check your order, then choose how to pay.</p>
 
+        <!-- Payment Countdown Timer Banner (HCI Affordance / Signifier) -->
+        <div class="bk-pay-timer-banner" id="bkPayTimerBanner" role="timer" aria-live="polite" aria-atomic="true">
+          <div class="bk-pay-timer-icon-wrap" aria-hidden="true">
+            <svg class="bk-pay-timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="bk-pay-timer-content">
+            <span class="bk-pay-timer-label">Time remaining to select payment method:</span>
+            <strong class="bk-pay-timer-display" id="bkPayTimerDisplay">10:00</strong>
+          </div>
+        </div>
+
         <!-- Outer Card Container (2-Column Grid) -->
         <div class="bk-pay-card-container">
 
@@ -1497,6 +1511,27 @@
       <div class="bk-seat-alert-actions">
         <button type="button" class="bk-seat-alert-btn-primary" id="bkSeatAlertChooseBtn">Choose new seats</button>
         <button type="button" class="bk-seat-alert-btn-outline" id="bkSeatAlertChangeTimeBtn">Change showtime</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAYMENT TIMEOUT MODAL ================= -->
+  <div class="bk-seat-alert-overlay" id="bkTimeoutModal" role="dialog" aria-modal="true"
+    aria-labelledby="bkTimeoutTitle" aria-hidden="true">
+    <div class="bk-seat-alert-card bk-timeout-card">
+      <div class="bk-seat-alert-icon-wrap bk-timeout-icon-wrap" aria-hidden="true">
+        <svg class="bk-timeout-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">Payment session expired</h3>
+      <p class="bk-seat-alert-desc" id="bkTimeoutDesc">
+        Your 10-minute payment session has ended. Would you like to continue booking right now or save your reservation and pay later?
+      </p>
+      <div class="bk-seat-alert-actions">
+        <button type="button" class="bk-seat-alert-btn-primary" id="bkTimeoutContinueBtn">Continue Booking</button>
+        <button type="button" class="bk-seat-alert-btn-outline" id="bkTimeoutPayLaterBtn">Pay Later (Save as Pending)</button>
       </div>
     </div>
   </div>

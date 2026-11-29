@@ -1252,3 +1252,43 @@
 .pw-field-wrap .pw-toggle-btn:hover {
   color: #f2c935;
 }
+
+/* =========================================================
+   PENDING BOOKING BADGE & BUTTON
+   ========================================================= */
+.acct-booking-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  margin-top: 0.35rem;
+}
+
+.acct-booking-status--pending {
+  background: rgba(251, 191, 36, 0.13);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+/* Complete Payment button */
+.acct-booking-btn-pending {
+  border: 1.5px solid #fbbf24;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+}
+.acct-booking-btn-pending:hover {
+  background: #fbbf24;
+  color: #0d0d0f;
+}
+
+/* Pending card border tint */
+.acct-booking-card[data-status="pending"] {
+  border-color: rgba(251, 191, 36, 0.18);
+}
+.acct-booking-card[data-status="pending"]:hover {
+  border-color: rgba(251, 191, 36, 0.48);
+}

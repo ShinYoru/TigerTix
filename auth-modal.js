@@ -268,6 +268,178 @@
     });
   }
 
+  /* =====================================================================
+     MOBILE DRAWER — hamburger nav + mobile search
+     Runs on every page that has #mobNavToggle and #mobDrawer
+     ===================================================================== */
+  function setupMobileDrawer() {
+    var toggle       = document.getElementById('mobNavToggle');
+    var drawer       = document.getElementById('mobDrawer');
+    var closeBtn     = document.getElementById('mobDrawerClose');
+    var authSlot     = document.getElementById('mobDrawerAuth');
+    var searchRow    = document.getElementById('mobDrawerSearchRow');
+    var searchTrig   = document.getElementById('mobSearchTrigger');
+    var searchBar    = document.getElementById('mobSearchBar');
+    var searchInput  = document.getElementById('mobSearchInput');
+    var searchClose  = document.getElementById('mobSearchBarClose');
+    var searchRes    = document.getElementById('mobSearchResults');
+
+    /* ---- Drawer open / close ---- */
+    function openDrawer() {
+      if (!drawer) return;
+      drawer.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      if (toggle) toggle.setAttribute('aria-expanded', 'true');
+      renderDrawerAuth();
+    }
+
+    function closeDrawer() {
+      if (!drawer) return;
+      drawer.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    /* ---- Render auth section inside drawer ---- */
+    function renderDrawerAuth() {
+      if (!authSlot) return;
+      var user = TigerAuth.getUser();
+      if (user) {
+        var firstName = (user.name || 'Tiger').split(' ')[0];
+        if (!firstName || firstName.toLowerCase() === 'user') firstName = 'Tiger';
+        authSlot.innerHTML =
+          '<div class="mob-drawer-user-pill">' +
+            '<div class="mob-drawer-user-avatar">' +
+              '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>' +
+            '</div>' +
+            '<span class="mob-drawer-user-name">Hi, ' + firstName + '!</span>' +
+            '<button class="mob-drawer-logout-btn" id="mobDrawerLogout" type="button">Log Out</button>' +
+          '</div>';
+        var logoutBtn = document.getElementById('mobDrawerLogout');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', function () {
+            TigerAuth.logout();
+            closeDrawer();
+            window.location.href = 'index.html';
+          });
+        }
+      } else {
+        authSlot.innerHTML =
+          '<button class="mob-drawer-signin-btn" id="mobDrawerSignIn" type="button">Sign In</button>';
+        var signInBtn2 = document.getElementById('mobDrawerSignIn');
+        if (signInBtn2) {
+          signInBtn2.addEventListener('click', function () {
+            closeDrawer();
+            openModal('login');
+          });
+        }
+      }
+    }
+
+    /* ---- Wire hamburger ---- */
+    if (toggle) toggle.addEventListener('click', openDrawer);
+
+    /* ---- Wire close button ---- */
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+    /* ---- Close on nav link click ---- */
+    if (drawer) {
+      var navLinks = drawer.querySelectorAll('.mob-nav-link');
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+    }
+
+    /* ---- Search row in drawer → open mobile search bar ---- */
+    if (searchRow) {
+      searchRow.addEventListener('click', function () {
+        closeDrawer();
+        openMobSearch();
+      });
+    }
+
+    /* ---- Header search icon → open mobile search bar ---- */
+    if (searchTrig) {
+      searchTrig.addEventListener('click', function () {
+        openMobSearch();
+      });
+    }
+
+    /* ---- Mobile search bar open / close ---- */
+    function openMobSearch() {
+      if (!searchBar) return;
+      searchBar.classList.add('is-open');
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      if (searchRes) searchRes.classList.remove('is-open');
+    }
+
+    function closeMobSearch() {
+      if (!searchBar) return;
+      searchBar.classList.remove('is-open');
+      if (searchRes) {
+        searchRes.classList.remove('is-open');
+        searchRes.innerHTML = '';
+      }
+    }
+
+    if (searchClose) searchClose.addEventListener('click', closeMobSearch);
+
+    /* ---- Live search results in mobile search bar ---- */
+    if (searchInput && searchRes) {
+      searchInput.addEventListener('input', function () {
+        var query = searchInput.value.trim().toLowerCase();
+        if (!query) {
+          searchRes.classList.remove('is-open');
+          searchRes.innerHTML = '';
+          return;
+        }
+
+        /* Use the same movie data the desktop search uses (window.MOVIE_DATA) */
+        var movies = (window.MOVIE_DATA && Array.isArray(window.MOVIE_DATA))
+          ? window.MOVIE_DATA
+          : [];
+
+        var matches = movies.filter(function (m) {
+          return m.title && m.title.toLowerCase().indexOf(query) !== -1;
+        }).slice(0, 6);
+
+        if (matches.length === 0) {
+          searchRes.innerHTML = '<p class="mob-search-no-results">No movies found for "' + searchInput.value + '"</p>';
+        } else {
+          searchRes.innerHTML = matches.map(function (m) {
+            return '<a href="booking.html?movie=' + encodeURIComponent(m.title) + '" class="mob-search-result-item">' +
+              (m.poster ? '<img src="' + m.poster + '" alt="' + m.title + '">' : '') +
+              '<div class="mob-search-result-info">' +
+                '<div class="mob-search-result-title">' + m.title + '</div>' +
+                (m.genre ? '<div class="mob-search-result-meta">' + m.genre + '</div>' : '') +
+              '</div>' +
+            '</a>';
+          }).join('');
+        }
+        searchRes.classList.add('is-open');
+      });
+
+      /* Close search bar on result click */
+      searchRes.addEventListener('click', function () {
+        closeMobSearch();
+      });
+    }
+
+    /* ---- Swipe right on drawer to close ---- */
+    if (drawer) {
+      var touchStartX = 0;
+      drawer.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      drawer.addEventListener('touchend', function (e) {
+        if (e.changedTouches[0].screenX - touchStartX > 60) closeDrawer();
+      }, { passive: true });
+    }
+  }
+
   function setup() {
     initPasswordToggles();
     var overlay    = document.getElementById('authOverlay');
@@ -284,6 +456,7 @@
     /* ---- Apply stored auth state immediately ---- */
     updateNavbar();
     setupDropdown();
+    setupMobileDrawer();
 
     /* ---- Sign In button in navbar ---- */
     if (signInBtn) {

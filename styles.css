@@ -2645,3 +2645,417 @@ img {
     font-size: 0.8rem;
   }
 }
+
+
+/* =============================================================
+   MOBILE HEADER & DRAWER
+   - .mob-header-triggers  : search + hamburger buttons in <header>
+   - .mob-drawer           : full-screen slide-in nav panel
+   Only the triggers are shown at ≤768 px; hidden on desktop.
+   ============================================================= */
+
+/* ---- Mobile header trigger buttons (hidden by default on desktop) ---- */
+.mob-header-triggers {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.mob-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
+}
+
+.mob-icon-btn:hover,
+.mob-icon-btn:focus-visible {
+  color: #f2c935;
+  background: rgba(255, 255, 255, 0.07);
+  outline: none;
+}
+
+/* ---- Drawer panel ---- */
+.mob-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #0a0a0c;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mob-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* ---- Drawer top bar ---- */
+.mob-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.mob-drawer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.mob-drawer-brand img {
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.mob-drawer-brand-text {
+  font-weight: 800;
+  font-size: 1.0rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.mob-drawer-brand-text span {
+  color: #f2c935;
+}
+
+.mob-drawer-close-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.mob-drawer-close-btn:hover,
+.mob-drawer-close-btn:focus-visible {
+  color: #f2c935;
+  background: rgba(255, 255, 255, 0.07);
+  outline: none;
+}
+
+/* ---- Drawer nav list ---- */
+.mob-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.mob-nav-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mob-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  gap: 1rem;
+  transition: color 0.2s;
+}
+
+.mob-nav-link:hover {
+  color: #f2c935;
+}
+
+.mob-nav-link.active,
+.mob-nav-link[data-active="true"] {
+  color: #f2c935;
+}
+
+.mob-nav-chevron {
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.mob-nav-link.active .mob-nav-chevron,
+.mob-nav-link[data-active="true"] .mob-nav-chevron {
+  opacity: 1;
+  color: #f2c935;
+}
+
+/* ---- Drawer search row ---- */
+.mob-drawer-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.4rem;
+  font-size: 1.0rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.2s;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+
+.mob-drawer-search-row:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- Drawer auth area ---- */
+.mob-drawer-auth {
+  padding: 1.6rem 1.4rem 2.8rem;
+  flex-shrink: 0;
+}
+
+.mob-drawer-signin-btn {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  border: 1.5px solid #f2c935;
+  background: transparent;
+  color: #f2c935;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 9999px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mob-drawer-signin-btn:hover {
+  background: #f2c935;
+  color: #000000;
+}
+
+/* Signed-in pill inside drawer */
+.mob-drawer-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(242, 201, 53, 0.4);
+  background: rgba(242, 201, 53, 0.06);
+}
+
+.mob-drawer-user-avatar {
+  width: 30px;
+  height: 30px;
+  background: #f2c935;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mob-drawer-user-avatar svg {
+  width: 18px;
+  height: 18px;
+  fill: #000000;
+}
+
+.mob-drawer-user-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #f2c935;
+  flex: 1;
+}
+
+.mob-drawer-logout-btn {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.mob-drawer-logout-btn:hover {
+  color: #ef4444;
+}
+
+/* ---- Inline search bar that appears below header on mobile ---- */
+.mob-search-bar {
+  display: none;
+  position: relative;
+  width: 100%;
+  background: #0a0a0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.65rem 1rem;
+  z-index: 49;
+}
+
+.mob-search-bar.is-open {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mob-search-bar input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.mob-search-bar input:focus {
+  border-color: #f2c935;
+}
+
+.mob-search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.mob-search-bar-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.mob-search-bar-close:hover {
+  color: #ffffff;
+}
+
+/* ---- Mobile search results dropdown ---- */
+.mob-search-results {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #111114;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 48;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.mob-search-results.is-open {
+  display: block;
+}
+
+.mob-search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.mob-search-result-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mob-search-result-item img {
+  width: 36px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.mob-search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mob-search-result-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mob-search-result-meta {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 0.1rem;
+}
+
+.mob-search-no-results {
+  padding: 1.2rem 1rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+}
+
+/* =============================================================
+   RESPONSIVE: show mobile triggers, hide desktop nav on ≤768px
+   ============================================================= */
+@media (max-width: 768px) {
+
+  /* Show the hamburger + search icon buttons */
+  .mob-header-triggers {
+    display: flex;
+  }
+
+  /* Hide the desktop nav links */
+  .site-header .main-nav {
+    display: none !important;
+  }
+
+  /* Hide desktop search widget */
+  .site-header .search-widget,
+  .site-header .header-actions {
+    display: none !important;
+  }
+
+  /* Keep header single-row (brand left, triggers right) */
+  .site-header {
+    flex-wrap: nowrap;
+    padding: 0.85rem 1rem;
+    align-items: center;
+  }
+
+  /* Ensure brand sits flush left */
+  .site-header .brand {
+    flex: 1;
+  }
+}

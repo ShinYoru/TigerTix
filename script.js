@@ -724,6 +724,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var searchClearBtn = document.getElementById('cinemaSearchClear');
   var cityPills = document.querySelectorAll('#cityFilterPills .cinema-pill');
   var expPills = document.querySelectorAll('#expFilterPills .cinema-pill');
+  var citySelect = document.getElementById('cityFilterSelect');
+  var expSelect = document.getElementById('expFilterSelect');
   var countTextEl = document.getElementById('cinemaCountText');
   var emptyStateEl = document.getElementById('cinemaEmptyState');
   var resetFiltersBtn = document.getElementById('cinemaResetFiltersBtn');
@@ -1005,8 +1007,19 @@ document.addEventListener('DOMContentLoaded', function () {
         cityPills.forEach(function (p) { p.classList.remove('is-active'); });
         pill.classList.add('is-active');
         activeCityFilter = pill.getAttribute('data-city');
+        if (citySelect) citySelect.value = activeCityFilter;
         filterCinemas();
       });
+    });
+  }
+
+  if (citySelect) {
+    citySelect.addEventListener('change', function () {
+      activeCityFilter = citySelect.value;
+      cityPills.forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-city') === activeCityFilter);
+      });
+      filterCinemas();
     });
   }
 
@@ -1017,8 +1030,19 @@ document.addEventListener('DOMContentLoaded', function () {
         expPills.forEach(function (p) { p.classList.remove('is-active'); });
         pill.classList.add('is-active');
         activeExpFilter = pill.getAttribute('data-exp');
+        if (expSelect) expSelect.value = activeExpFilter;
         filterCinemas();
       });
+    });
+  }
+
+  if (expSelect) {
+    expSelect.addEventListener('change', function () {
+      activeExpFilter = expSelect.value;
+      expPills.forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-exp') === activeExpFilter);
+      });
+      filterCinemas();
     });
   }
 
@@ -1029,6 +1053,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (searchClearBtn) searchClearBtn.hidden = true;
       activeCityFilter = 'all';
       activeExpFilter = 'all';
+      if (citySelect) citySelect.value = 'all';
+      if (expSelect) expSelect.value = 'all';
 
       cityPills.forEach(function (p) {
         p.classList.toggle('is-active', p.getAttribute('data-city') === 'all');

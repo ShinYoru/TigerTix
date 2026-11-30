@@ -2372,6 +2372,41 @@ img {
   box-shadow: 0 2px 10px rgba(242, 201, 53, 0.35);
 }
 
+.cinema-filter-select {
+  display: none;
+  width: 100%;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e1e24;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.cinema-filter-select:focus {
+  border-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .cinema-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .cinema-filter-pills {
+    display: none;
+  }
+
+  .cinema-filter-select {
+    display: block;
+  }
+}
+
 /* Cinema Grid Section */
 .cinema-grid-section {
   padding: 1.5rem 1.5rem 5.5rem;

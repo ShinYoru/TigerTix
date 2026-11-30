@@ -18,8 +18,29 @@
     <!-- ================= HEADER ================= -->
     <header class="site-header">
       <!-- Hamburger menu button placed on the left side beside logo -->
-      <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button
+        class="mob-icon-btn mob-header-hamburger"
+        id="mobNavToggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobDrawer"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
       </button>
 
       <a href="index.html" class="brand" aria-label="TigerTix home">
@@ -162,26 +183,132 @@
     </header>
 
     <!-- ===== MOBILE SEARCH BAR ===== -->
-    <div class="mob-search-bar" id="mobSearchBar" role="search" aria-label="Mobile movie search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" id="mobSearchInput" placeholder="Search movies..." autocomplete="off" spellcheck="false" aria-label="Search movies">
-      <button class="mob-search-bar-close" id="mobSearchBarClose" type="button" aria-label="Close search">&#x2715;</button>
-      <div class="mob-search-results" id="mobSearchResults" role="listbox" aria-label="Search results"></div>
+    <div
+      class="mob-search-bar"
+      id="mobSearchBar"
+      role="search"
+      aria-label="Mobile movie search"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        style="color: rgba(255, 255, 255, 0.45); flex-shrink: 0"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        id="mobSearchInput"
+        placeholder="Search movies..."
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search movies"
+      />
+      <button
+        class="mob-search-bar-close"
+        id="mobSearchBarClose"
+        type="button"
+        aria-label="Close search"
+      >
+        &#x2715;
+      </button>
+      <div
+        class="mob-search-results"
+        id="mobSearchResults"
+        role="listbox"
+        aria-label="Search results"
+      ></div>
     </div>
 
     <!-- ===== MOBILE DRAWER ===== -->
-    <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div
+      class="mob-drawer"
+      id="mobDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+    >
       <div class="mob-drawer-header">
-        <a href="index.html" class="mob-drawer-brand" aria-label="TigerTix home">
-          <img src="images/logo.png" alt="TigerTix logo">
+        <a
+          href="index.html"
+          class="mob-drawer-brand"
+          aria-label="TigerTix home"
+        >
+          <img src="images/logo.png" alt="TigerTix logo" />
           <span class="mob-drawer-brand-text">TIGER<span>TIX</span></span>
         </a>
-        <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button" aria-label="Close menu">&#x2715;</button>
+        <button
+          class="mob-drawer-close-btn"
+          id="mobDrawerClose"
+          type="button"
+          aria-label="Close menu"
+        >
+          &#x2715;
+        </button>
       </div>
       <ul class="mob-nav-list" role="list">
-        <li class="mob-nav-item"><a href="index.html" class="mob-nav-link active">Movies <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
-        <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
-        <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
+        <li class="mob-nav-item">
+          <a href="index.html" class="mob-nav-link active"
+            >Movies
+            <svg
+              class="mob-nav-chevron"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline></svg
+          ></a>
+        </li>
+        <li class="mob-nav-item">
+          <a href="cinema.html" class="mob-nav-link"
+            >Cinema
+            <svg
+              class="mob-nav-chevron"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline></svg
+          ></a>
+        </li>
+        <li class="mob-nav-item">
+          <a href="experience.html" class="mob-nav-link"
+            >Experience
+            <svg
+              class="mob-nav-chevron"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline></svg
+          ></a>
+        </li>
       </ul>
     </div>
 
@@ -268,7 +395,7 @@
 
             <div class="hero-content">
               <!-- [SLIDE 2 TITLE] Movie Title -->
-              <h2 class="hero-title">2 Valid Ids</h2>
+              <h2 class="hero-title">2 Valid IDs</h2>
 
               <!-- [SLIDE 2 GENRE & RUNTIME] -->
               <p class="hero-meta">

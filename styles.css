@@ -285,6 +285,13 @@ img {
   color: var(--accent);
 }
 
+.search-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
 .search-widget.is-open .search-btn {
   color: var(--accent);
 }
@@ -342,6 +349,13 @@ img {
 .search-clear:hover {
   color: var(--accent);
   background: rgba(255, 255, 255, 0.1);
+}
+
+.search-clear img {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  display: block;
 }
 
 .search-clear.is-visible {

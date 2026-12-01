@@ -1248,3 +1248,272 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+
+/* =========================================================
+   LANDING PAGE HERO CAROUSEL & TRAILER MODAL
+   ========================================================= */
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  var slides = Array.prototype.slice.call(hero.querySelectorAll(".hero-slide"));
+  var dots = Array.prototype.slice.call(hero.querySelectorAll(".hero-dot"));
+  var stage = hero.querySelector(".hero-stage");
+  var n = slides.length;
+  if (!n) return;
+
+  var half = Math.floor(n / 2);
+  var current = 0;
+  var isTransitioning = false;
+  var TRANSITION_COOLDOWN = 1000;
+
+  function render() {
+    slides.forEach(function (slide, i) {
+      var d = ((i - current + n + half) % n) - half;
+      var active = d === 0;
+      slide.style.setProperty("--d", d);
+      slide.classList.toggle("is-active", active);
+      slide.classList.toggle("is-hidden", Math.abs(d) > 1);
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      Array.prototype.forEach.call(
+        slide.querySelectorAll("a, button"),
+        function (el) {
+          el.tabIndex = active ? 0 : -1;
+        }
+      );
+    });
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle("is-active", i === current);
+      dot.setAttribute("aria-current", i === current ? "true" : "false");
+    });
+  }
+
+  function go(i) {
+    if (isTransitioning) return;
+    var next = (i + n) % n;
+    if (next === current) return;
+
+    isTransitioning = true;
+    current = next;
+    render();
+
+    setTimeout(function () {
+      isTransitioning = false;
+    }, TRANSITION_COOLDOWN);
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () {
+      go(i);
+    });
+  });
+
+  slides.forEach(function (slide, i) {
+    slide.addEventListener("click", function () {
+      if (i !== current && !slide.classList.contains("is-hidden")) go(i);
+    });
+  });
+
+  var prevBtn = hero.querySelector(".hero-arrow--prev");
+  var nextBtn = hero.querySelector(".hero-arrow--next");
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      go(current - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      go(current + 1);
+    });
+  }
+
+  var isDragging = false;
+  var dragStartX = 0;
+  var dragDiffX = 0;
+  var hasMoved = false;
+
+  function onDragStart(clientX) {
+    isDragging = true;
+    hasMoved = false;
+    dragStartX = clientX;
+    dragDiffX = 0;
+    stage.classList.add("is-dragging");
+  }
+
+  function onDragMove(clientX) {
+    if (!isDragging) return;
+    dragDiffX = clientX - dragStartX;
+    if (Math.abs(dragDiffX) > 6) {
+      hasMoved = true;
+    }
+    stage.style.setProperty("--drag-x", dragDiffX + "px");
+  }
+
+  function onDragEnd() {
+    if (!isDragging) return;
+    isDragging = false;
+    stage.classList.remove("is-dragging");
+    stage.style.removeProperty("--drag-x");
+
+    if (Math.abs(dragDiffX) > 40) {
+      go(current + (dragDiffX < 0 ? 1 : -1));
+    }
+    dragDiffX = 0;
+  }
+
+  stage.addEventListener("pointerdown", function (e) {
+    if (
+      e.target.closest("button") ||
+      e.target.closest("a") ||
+      e.target.closest(".hero-controls")
+    )
+      return;
+    onDragStart(e.clientX);
+    try {
+      stage.setPointerCapture(e.pointerId);
+    } catch (_) {}
+  });
+
+  stage.addEventListener("pointermove", function (e) {
+    onDragMove(e.clientX);
+  });
+
+  stage.addEventListener("pointerup", function (e) {
+    try {
+      if (stage.hasPointerCapture && stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+    } catch (_) {}
+    onDragEnd();
+  });
+
+  stage.addEventListener("pointercancel", function (e) {
+    try {
+      if (stage.hasPointerCapture && stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+    } catch (_) {}
+    onDragEnd();
+  });
+
+  stage.addEventListener(
+    "click",
+    function (e) {
+      if (hasMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasMoved = false;
+      }
+    },
+    true
+  );
+
+  hero.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") {
+      go(current - 1);
+    } else if (e.key === "ArrowRight") {
+      go(current + 1);
+    }
+  });
+
+  render();
+})();
+
+(function () {
+  var modal = document.getElementById("bkTrailerModal");
+  var closeBtn = document.getElementById("bkTrailerCloseBtn");
+  var titleEl = document.getElementById("bkTrailerModalTitle");
+  var iframe = document.getElementById("bkTrailerIframe");
+  var trailerBtns = document.querySelectorAll(".hero-trailer-btn");
+
+  var TRAILERS = {
+    "Toy Story 5": {
+      title: "Toy Story 5 \u2022 Official Trailer",
+      youtubeId: "c51ND9Hdbw0",
+    },
+    "2 Valid IDs": {
+      title: "2 Valid IDs \u2022 Official Trailer",
+      youtubeId: "TbJXOHeBfWw",
+    },
+    "The Odyssey": {
+      title: "The Odyssey \u2022 Official Trailer",
+      youtubeId: "Mzw2ttJD2qQ",
+    },
+    "Wicked: For Good": {
+      title: "Wicked: For Good \u2022 Official Trailer",
+      youtubeId: "vt98AlBDI9Y",
+    },
+    "Spider-Man: Brand New Day": {
+      title: "Spider-Man: Brand New Day \u2022 Official Trailer",
+      youtubeId: "62bIsvRcPv0",
+    },
+    Moana: {
+      title: "Moana \u2022 Official Trailer",
+      youtubeId: "n7f6hlKsxxo",
+    },
+  };
+
+  if (!modal) return;
+
+  function openModal(movieName) {
+    var info = TRAILERS[movieName];
+    if (!info && movieName) {
+      var key = Object.keys(TRAILERS).find(function (k) {
+        return k.toLowerCase() === movieName.trim().toLowerCase();
+      });
+      if (key) info = TRAILERS[key];
+    }
+    info = info || {
+      title: (movieName || "Movie") + " \u2022 Official Trailer",
+      youtubeId: "",
+    };
+
+    if (titleEl) titleEl.textContent = info.title;
+    if (iframe && info.youtubeId) {
+      iframe.title = info.title;
+      iframe.src =
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(info.youtubeId) +
+        "?autoplay=1&rel=0";
+    }
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.dispatchEvent(new CustomEvent("tigertix:trailer-open"));
+  }
+
+  function closeModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (iframe) iframe.src = "";
+    document.dispatchEvent(new CustomEvent("tigertix:trailer-close"));
+  }
+
+  trailerBtns.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var movie = btn.getAttribute("data-movie") || "Movie";
+      openModal(movie);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+})();

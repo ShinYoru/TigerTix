@@ -1995,3 +1995,40 @@
     viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
   });
 })();
+
+
+/* =========================================================
+   DYNAMIC PRESENT-TIME DATES FOR STEP 2
+   ========================================================= */
+(function initDynamicBookingDates() {
+  var dateRow = document.getElementById('bkDateRow');
+  if (!dateRow) return;
+
+  var cards = dateRow.querySelectorAll('.bk-dt-date-card');
+  if (!cards.length) return;
+
+  var dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var today = new Date();
+
+  cards.forEach(function (card, idx) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + idx);
+    var dayNum = String(d.getDate());
+    var monthStr = monthNames[d.getMonth()];
+    var dayShort = dayNames[d.getDay()];
+    var labelStr = idx === 0 ? 'Today' : (idx === 1 ? 'Tomorrow' : dayShort);
+
+    card.setAttribute('data-date', labelStr);
+    card.setAttribute('data-day', dayNum);
+    card.setAttribute('data-month', monthStr);
+    card.setAttribute('data-day-name', dayShort);
+
+    var nameEl = card.querySelector('.bk-dt-day-name');
+    var numEl = card.querySelector('.bk-dt-num');
+    var monthEl = card.querySelector('.bk-dt-month');
+
+    if (nameEl) nameEl.textContent = labelStr;
+    if (numEl) numEl.textContent = dayNum;
+    if (monthEl) monthEl.textContent = monthStr;
+  });
+})();

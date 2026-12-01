@@ -1178,13 +1178,33 @@
 }
 
 @media (max-width: 600px) {
-  .acct-booking-meta-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-  }
   .acct-booking-card {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 0.9rem 1rem;
+    align-items: start;
+    padding: 1.15rem;
+  }
+  .acct-booking-poster-wrap {
+    width: 88px;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .acct-booking-details {
+    display: contents;
+  }
+  .acct-booking-main-row {
+    grid-column: 2;
+    grid-row: 1;
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .acct-booking-meta-grid {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
   }
 }
 
@@ -1213,8 +1233,77 @@
 
 /* Responsive */
 @media (max-width: 680px) {
-  .acct-page { flex-direction: column; }
-  .acct-sidebar { width: 100%; }
+  .acct-page {
+    flex-direction: column;
+    padding: 0.5rem 1rem 3rem;
+    margin-top: 0;
+    gap: 1.25rem;
+  }
+  .acct-sidebar {
+    width: 100%;
+    padding: 1.6rem 1.2rem;
+    border-radius: 18px;
+  }
+  .acct-content,
+  .acct-card,
+  .acct-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1.4rem 1.15rem;
+    border-radius: 18px;
+  }
+  .acct-panel .acct-card {
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+  .acct-form,
+  .acct-form-grid,
+  .acct-pwd-form {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: 1fr;
+  }
+  .acct-filter-tabs,
+  .acct-booking-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem;
+    width: 100%;
+  }
+  .acct-filter-tabs::-webkit-scrollbar,
+  .acct-booking-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .acct-filter-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .acct-booking-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .acct-panel-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
+  .acct-panel-header-row .acct-panel-title {
+    font-size: 1.25rem;
+  }
+  .acct-edit-btn {
+    flex-shrink: 0;
+    padding: 0.42rem 0.95rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
 }
 
 /* Password eye toggle inside input container for auth modal */

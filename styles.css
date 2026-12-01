@@ -725,16 +725,16 @@ img {
 }
 
 .hero-arrow--next img {
-  transform: scaleX(-1);
+  transform: scaleX(-1) !important;
 }
 
 .hero-arrow--prev {
-  left: max(0.8rem, calc(50% - (var(--slide-w) / 2) - (var(--gap) / 2)));
+  left: max(1.25rem, calc(50% - (var(--slide-w) / 2) - (var(--gap) / 2)));
   transform: translate(-50%, -50%);
 }
 
 .hero-arrow--next {
-  left: min(calc(100% - 0.8rem), calc(50% + (var(--slide-w) / 2) + (var(--gap) / 2)));
+  left: min(calc(100% - 1.25rem), calc(50% + (var(--slide-w) / 2) + (var(--gap) / 2)));
   transform: translate(-50%, -50%);
 }
 
@@ -744,18 +744,7 @@ img {
   pointer-events: auto;
 }
 
-.hero:hover .hero-arrow img {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-  display: block;
-}
-
-.hero-arrow--next img {
-  transform: scaleX(-1);
-}
-
-.hero-arrow--prev {
+.hero:hover .hero-arrow--prev {
   animation: arrowFlashLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -828,9 +817,10 @@ img {
 
 @media (hover: none) {
   .hero-arrow {
-    opacity: 0.85;
+    opacity: 0.9 !important;
     pointer-events: auto;
     transform: translate(-50%, -50%);
+    animation: none !important;
   }
 }
 
@@ -2827,6 +2817,13 @@ img {
   margin-right: 0.35rem;
   flex-shrink: 0;
   padding: 0.35rem;
+}
+
+.mob-header-hamburger img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
 }
 
 /* ---- Mobile header trigger buttons (legacy container if referenced) ---- */

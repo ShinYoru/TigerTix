@@ -58,7 +58,7 @@
         </div>
 
         <!-- Live Search Dropdown -->
-        <div class="search-dropdown" id="searchDropdown" role="listbox" hidden>
+        <div class="search-dropdown" id="searchDropdown" hidden>
           <div class="search-dropdown-header">
             <span class="search-dropdown-title">Movies</span>
             <span class="search-count-badge" id="searchCountBadge">0 found</span>
@@ -71,7 +71,7 @@
       <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
       <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
-      <div class="nav-user-area" id="navUserArea" role="button" tabindex="0" aria-expanded="false"
+      <div class="nav-user-area" id="navUserArea" aria-expanded="false"
        >
         <div class="nav-avatar">
           <img src="images/profile-icon.png" alt="" />
@@ -81,27 +81,27 @@
           stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
-        <div class="nav-dropdown" id="navDropdown" role="menu">
-          <a href="account-settings.html" role="menuitem">Account Details</a>
-          <a href="account-settings.html#bookings" role="menuitem">Bookings &amp; Transactions</a>
-          <a href="account-settings.html#password" role="menuitem">Change Password</a>
+        <div class="nav-dropdown" id="navDropdown">
+          <a href="account-settings.html">Account Details</a>
+          <a href="account-settings.html#bookings">Bookings &amp; Transactions</a>
+          <a href="account-settings.html#password">Change Password</a>
           <div class="nav-dropdown-divider"></div>
-          <a href="#" class="nav-signout" id="navSignOut" role="menuitem">Log Out</a>
+          <a href="#" class="nav-signout" id="navSignOut">Log Out</a>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ===== MOBILE SEARCH BAR ===== -->
-  <div class="mob-search-bar" id="mobSearchBar" role="search">
+  <div class="mob-search-bar" id="mobSearchBar">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45);flex-shrink:0"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
     <input type="text" id="mobSearchInput" placeholder="Search movies..." autocomplete="off" spellcheck="false">
     <button class="mob-search-bar-close" id="mobSearchBarClose" type="button"><img src="images/x-icon.png" alt="Close" width="14" height="14" /></button>
-    <div class="mob-search-results" id="mobSearchResults" role="listbox"></div>
+    <div class="mob-search-results" id="mobSearchResults"></div>
   </div>
 
   <!-- ===== MOBILE DRAWER ===== -->
-  <div class="mob-drawer" id="mobDrawer" role="dialog">
+  <div class="mob-drawer" id="mobDrawer">
     <div class="mob-drawer-header">
       <a href="index.html" class="mob-drawer-brand">
         <img src="images/logo.png" alt="TigerTix logo">
@@ -109,7 +109,7 @@
       </a>
       <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button"><img src="images/x-icon.png" alt="Close" width="14" height="14" /></button>
     </div>
-    <ul class="mob-nav-list" role="list">
+    <ul class="mob-nav-list">
       <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
       <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
       <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
@@ -231,16 +231,16 @@
         </div>
 
         <!-- City Filter Pills -->
-        <div class="bk-city-pills" role="tablist">
-          <button class="bk-city-pill is-active" data-city="all" role="tab" aria-selected="true">All areas <span
+        <div class="bk-city-pills">
+          <button class="bk-city-pill is-active" data-city="all" aria-selected="true">All areas <span
               class="city-count">6</span></button>
-          <button class="bk-city-pill" data-city="Makati" role="tab" aria-selected="false">Makati <span
+          <button class="bk-city-pill" data-city="Makati" aria-selected="false">Makati <span
               class="city-count">1</span></button>
-          <button class="bk-city-pill" data-city="Pasay" role="tab" aria-selected="false">Pasay <span
+          <button class="bk-city-pill" data-city="Pasay" aria-selected="false">Pasay <span
               class="city-count">2</span></button>
-          <button class="bk-city-pill" data-city="Quezon" role="tab" aria-selected="false">Quezon <span
+          <button class="bk-city-pill" data-city="Quezon" aria-selected="false">Quezon <span
               class="city-count">2</span></button>
-          <button class="bk-city-pill" data-city="Taguig" role="tab" aria-selected="false">Taguig <span
+          <button class="bk-city-pill" data-city="Taguig" aria-selected="false">Taguig <span
               class="city-count">1</span></button>
         </div>
 
@@ -455,25 +455,25 @@
           <!-- Section 2: Format Filter Capsule -->
           <div class="bk-dt-section">
             <h4 class="bk-dt-section-title">Experience</h4>
-            <div class="bk-dt-format-track" role="tablist">
+            <div class="bk-dt-format-track">
               <div class="bk-dt-fmt-glider" id="bkFmtGlider"></div>
-              <button type="button" class="bk-dt-fmt-btn is-active" data-format="all" role="tab" aria-selected="true">
+              <button type="button" class="bk-dt-fmt-btn is-active" data-format="all" aria-selected="true">
                 <span class="bk-dt-fmt-label">All Experience</span>
                 <span class="bk-dt-fmt-count">4</span>
               </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="Regular" role="tab" aria-selected="false">
+              <button type="button" class="bk-dt-fmt-btn" data-format="Regular" aria-selected="false">
                 <span class="bk-dt-fmt-label">Regular</span>
                 <span class="bk-dt-fmt-count">4</span>
               </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="IMAX" role="tab" aria-selected="false">
+              <button type="button" class="bk-dt-fmt-btn" data-format="IMAX" aria-selected="false">
                 <span class="bk-dt-fmt-label">IMAX</span>
                 <span class="bk-dt-fmt-count">2</span>
               </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="ScreenX" role="tab" aria-selected="false">
+              <button type="button" class="bk-dt-fmt-btn" data-format="ScreenX" aria-selected="false">
                 <span class="bk-dt-fmt-label">ScreenX</span>
                 <span class="bk-dt-fmt-count">4</span>
               </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="Director's Club" role="tab"
+              <button type="button" class="bk-dt-fmt-btn" data-format="Director's Club"
                 aria-selected="false">
                 <span class="bk-dt-fmt-label">Director's Club</span>
                 <span class="bk-dt-fmt-count">4</span>
@@ -685,7 +685,7 @@
         <p class="bk-panel-sub">Check your order, then choose how to pay.</p>
 
         <!-- Payment Countdown Timer Banner (HCI Affordance / Signifier) -->
-        <div class="bk-pay-timer-banner" id="bkPayTimerBanner" role="timer" aria-live="polite" aria-atomic="true">
+        <div class="bk-pay-timer-banner" id="bkPayTimerBanner" aria-live="polite" aria-atomic="true">
           <div class="bk-pay-timer-icon-wrap">
             <svg class="bk-pay-timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -759,7 +759,7 @@
 
             <!-- Option 1: Credit or debit card -->
             <div class="bk-pay-box is-active" data-method="card">
-              <div class="bk-pay-header" role="button" tabindex="0">
+              <div class="bk-pay-header">
                 <div class="bk-pay-header-left">
                   <div class="bk-radio-outer">
                     <div class="bk-radio-inner"></div>
@@ -829,7 +829,7 @@
 
             <!-- Option 2: GCash -->
             <div class="bk-pay-box" data-method="gcash" data-label="GCash">
-              <div class="bk-pay-header" role="button" tabindex="0">
+              <div class="bk-pay-header">
                 <div class="bk-pay-header-left">
                   <div class="bk-radio-outer">
                     <div class="bk-radio-inner"></div>
@@ -878,7 +878,7 @@
 
             <!-- Option 3: Maya -->
             <div class="bk-pay-box" data-method="maya" data-label="Maya">
-              <div class="bk-pay-header" role="button" tabindex="0">
+              <div class="bk-pay-header">
                 <div class="bk-pay-header-left">
                   <div class="bk-radio-outer">
                     <div class="bk-radio-inner"></div>
@@ -927,7 +927,7 @@
 
             <!-- Option 4: GrabPay -->
             <div class="bk-pay-box" data-method="grabpay" data-label="GrabPay">
-              <div class="bk-pay-header" role="button" tabindex="0">
+              <div class="bk-pay-header">
                 <div class="bk-pay-header-left">
                   <div class="bk-radio-outer">
                     <div class="bk-radio-inner"></div>
@@ -1228,7 +1228,7 @@
   </footer>
 
   <!-- ================= WATCH TRAILER MODAL ================= -->
-  <div class="bk-trailer-modal-overlay" id="bkTrailerModal" role="dialog"
+  <div class="bk-trailer-modal-overlay" id="bkTrailerModal"
    >
     <div class="bk-trailer-modal-dialog">
       <div class="bk-trailer-video-wrap">
@@ -1248,13 +1248,13 @@
   <script src="booking.js"></script>
 
   <!-- ===== AUTH MODAL ===== -->
-  <div class="auth-overlay" id="authOverlay" role="dialog"
+  <div class="auth-overlay" id="authOverlay"
    >
     <div class="auth-card">
 
       <!-- Top bar -->
       <header class="auth-topbar">
-        <a class="auth-topbar-brand" href="index.html" tabindex="-1">
+        <a class="auth-topbar-brand" href="index.html">
           <img src="images/logo.png" alt="">
           <span>TIGER<span class="tix">TIX</span></span>
         </a>
@@ -1297,15 +1297,15 @@
         <div class="auth-form-panel">
 
           <!-- Tab switcher -->
-          <div class="auth-tabs" role="tablist">
-            <button class="auth-tab active" id="authTabSignup" type="button" role="tab" aria-selected="true"
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="authTabSignup" type="button" aria-selected="true"
              >Sign Up</button>
-            <button class="auth-tab" id="authTabLogin" type="button" role="tab" aria-selected="false"
+            <button class="auth-tab" id="authTabLogin" type="button" aria-selected="false"
              >Log In</button>
           </div>
 
           <!-- SIGN UP VIEW -->
-          <div class="auth-view active" id="authViewSignup" role="tabpanel">
+          <div class="auth-view active" id="authViewSignup">
             <h3 class="auth-view-title">Create your account</h3>
             <form id="authFormSignup" novalidate>
 
@@ -1373,7 +1373,7 @@
           </div>
 
           <!-- LOG IN VIEW -->
-          <div class="auth-view" id="authViewLogin" role="tabpanel">
+          <div class="auth-view" id="authViewLogin">
             <h3 class="auth-view-title">Welcome back</h3>
             <form id="authFormLogin" novalidate>
 
@@ -1415,7 +1415,7 @@
   </div><!-- /.auth-overlay -->
 
   <!-- ================= LOGIN REQUIRED ALERT MODAL ================= -->
-  <div class="bk-login-modal-overlay" id="bkLoginModal" role="dialog"
+  <div class="bk-login-modal-overlay" id="bkLoginModal"
    >
     <div class="bk-login-modal-card">
 
@@ -1431,7 +1431,7 @@
   </div>
 
   <!-- ================= SEAT ALERT MODAL ================= -->
-  <div class="bk-seat-alert-overlay" id="bkSeatAlertModal" role="dialog"
+  <div class="bk-seat-alert-overlay" id="bkSeatAlertModal"
    >
     <div class="bk-seat-alert-card">
 
@@ -1447,7 +1447,7 @@
   </div>
 
   <!-- ================= PAYMENT EXPIRED MODAL ================= -->
-  <div class="bk-seat-alert-overlay" id="bkTimeoutModal" role="dialog"
+  <div class="bk-seat-alert-overlay" id="bkTimeoutModal"
    >
     <div class="bk-seat-alert-card bk-timeout-card bk-timeout-expired">
       <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">Reservation Time Expired</h3>

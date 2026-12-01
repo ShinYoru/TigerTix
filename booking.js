@@ -1915,3 +1915,83 @@
   window.stopPaymentTimer = function () { clearTick(); };
 
 })();
+
+
+/* =========================================================
+   MOBILE SEAT MAP ZOOM & RESET CONTROLS
+   ========================================================= */
+(function initMobileSeatZoom() {
+  var viewport = document.getElementById('bkSeatMapViewport');
+  var seatMap  = document.getElementById('bkSeatMap');
+  var zoomIn   = document.getElementById('bkZoomInBtn');
+  var zoomOut  = document.getElementById('bkZoomOutBtn');
+  var resetBtn = document.getElementById('bkZoomResetBtn');
+
+  if (!viewport || !seatMap || !zoomIn || !zoomOut || !resetBtn) return;
+
+  var scale = 1;
+  var MIN_SCALE = 0.75;
+  var MAX_SCALE = 1.65;
+  var STEP = 0.15;
+
+  function applyZoom() {
+    seatMap.style.transform = 'scale(' + scale.toFixed(2) + ')';
+    seatMap.style.transformOrigin = scale > 1 ? 'top left' : 'top center';
+  }
+
+  zoomIn.addEventListener('click', function () {
+    scale = Math.min(MAX_SCALE, +(scale + STEP).toFixed(2));
+    applyZoom();
+  });
+
+  zoomOut.addEventListener('click', function () {
+    scale = Math.max(MIN_SCALE, +(scale - STEP).toFixed(2));
+    applyZoom();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    scale = 1;
+    applyZoom();
+    viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+  });
+})();
+
+
+/* =========================================================
+   MOBILE SEAT MAP ZOOM & RESET CONTROLS
+   ========================================================= */
+(function initMobileSeatZoom() {
+  var viewport = document.getElementById('bkSeatMapViewport');
+  var seatMap  = document.getElementById('bkSeatMap');
+  var zoomIn   = document.getElementById('bkZoomInBtn');
+  var zoomOut  = document.getElementById('bkZoomOutBtn');
+  var resetBtn = document.getElementById('bkZoomResetBtn');
+
+  if (!viewport || !seatMap || !zoomIn || !zoomOut || !resetBtn) return;
+
+  var scale = 1;
+  var MIN_SCALE = 0.75;
+  var MAX_SCALE = 1.65;
+  var STEP = 0.15;
+
+  function applyZoom() {
+    seatMap.style.transform = 'scale(' + scale.toFixed(2) + ')';
+    seatMap.style.transformOrigin = scale > 1 ? 'top left' : 'top center';
+  }
+
+  zoomIn.addEventListener('click', function () {
+    scale = Math.min(MAX_SCALE, +(scale + STEP).toFixed(2));
+    applyZoom();
+  });
+
+  zoomOut.addEventListener('click', function () {
+    scale = Math.max(MIN_SCALE, +(scale - STEP).toFixed(2));
+    applyZoom();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    scale = 1;
+    applyZoom();
+    viewport.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+  });
+})();

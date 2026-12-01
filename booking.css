@@ -911,12 +911,14 @@
   padding: 0;
 }
 
-.bk-seat:hover:not(.reserved) {
-  border-color: var(--accent);
-  background: #1c1c26;
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(242, 201, 53, 0.2);
+@media (hover: hover) {
+  .bk-seat:hover:not(.reserved) {
+    border-color: var(--accent);
+    background: #1c1c26;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(242, 201, 53, 0.2);
+  }
 }
 
 .bk-seat.selected {

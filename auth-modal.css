@@ -407,10 +407,6 @@
   background: #10b981;
 }
 
-.auth-rule-dot img {
-  display: none;
-}
-
 /* Options row (Log In: Remember me + Forgot password) */
 .auth-options-row {
   display: flex;
@@ -548,20 +544,6 @@
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
-}
-
-/* Chevron */
-.nav-chevron {
-  width: 14px;
-  height: 14px;
-  stroke: #a1a1aa;
-  transition: transform 0.25s ease, stroke 0.2s ease;
-  flex-shrink: 0;
-}
-
-.nav-user-area[aria-expanded="true"] .nav-chevron {
-  transform: rotate(180deg);
-  stroke: #f2c935;
 }
 
 /* ---- Dropdown panel ---- */
@@ -1344,6 +1326,13 @@
 
 .pw-field-wrap .pw-toggle-btn:hover {
   color: #f2c935;
+}
+
+.pw-field-wrap .pw-toggle-btn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
 }
 
 /* =========================================================

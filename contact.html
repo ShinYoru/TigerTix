@@ -18,16 +18,16 @@
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <!-- Hamburger menu button placed on the left side beside logo -->
-    <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
     </button>
 
-    <a href="index.html" class="brand" aria-label="TigerTix home">
+    <a href="index.html" class="brand">
       <img src="images/logo.png" alt="TigerTix logo" class="brand-logo">
       <span class="brand-text">TIGER<span>TIX</span></span>
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
+    <nav class="main-nav">
       <a href="index.html">Movies</a>
       <a href="cinema.html">Cinema</a>
       <a href="experience.html">Experience</a>
@@ -37,19 +37,19 @@
       <!-- Search Component -->
       <div class="search-widget" id="searchWidget">
         <div class="search-pill" id="searchPill">
-          <button class="search-btn" id="searchBtn" type="button" aria-label="Search movies" aria-expanded="false"
+          <button class="search-btn" id="searchBtn" type="button" aria-expanded="false"
             title="Search movies">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
           <input type="text" class="search-input" id="searchInput" placeholder="Search movies..."
-            aria-label="Search movies" autocomplete="off" spellcheck="false">
-          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" title="Clear">
+            autocomplete="off" spellcheck="false">
+          <button class="search-clear" id="searchClear" type="button" title="Clear">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -57,7 +57,7 @@
         </div>
 
         <!-- Live Search Dropdown -->
-        <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search results" hidden>
+        <div class="search-dropdown" id="searchDropdown" role="listbox" hidden>
           <div class="search-dropdown-header">
             <span class="search-dropdown-title">Movies</span>
             <span class="search-count-badge" id="searchCountBadge">0 found</span>
@@ -70,14 +70,14 @@
       <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
       <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
-      <div class="nav-user-area" id="navUserArea" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false"
-        aria-label="User menu">
-        <div class="nav-avatar" aria-hidden="true">
+      <div class="nav-user-area" id="navUserArea" role="button" tabindex="0" aria-expanded="false"
+       >
+        <div class="nav-avatar">
           <img src="images/profile-icon.png" alt="" />
         </div>
         <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
         <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
+          stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
         <div class="nav-dropdown" id="navDropdown" role="menu">
@@ -92,26 +92,26 @@
   </header>
 
   <!-- ===== MOBILE SEARCH BAR ===== -->
-  <div class="mob-search-bar" id="mobSearchBar" role="search" aria-label="Mobile movie search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-    <input type="text" id="mobSearchInput" placeholder="Search movies..." autocomplete="off" spellcheck="false" aria-label="Search movies">
-    <button class="mob-search-bar-close" id="mobSearchBarClose" type="button" aria-label="Close search">&#x2715;</button>
-    <div class="mob-search-results" id="mobSearchResults" role="listbox" aria-label="Search results"></div>
+  <div class="mob-search-bar" id="mobSearchBar" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(255,255,255,.45);flex-shrink:0"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" id="mobSearchInput" placeholder="Search movies..." autocomplete="off" spellcheck="false">
+    <button class="mob-search-bar-close" id="mobSearchBarClose" type="button"><img src="images/x-icon.png" alt="Close" width="14" height="14" /></button>
+    <div class="mob-search-results" id="mobSearchResults" role="listbox"></div>
   </div>
 
   <!-- ===== MOBILE DRAWER ===== -->
-  <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer" id="mobDrawer" role="dialog">
     <div class="mob-drawer-header">
-      <a href="index.html" class="mob-drawer-brand" aria-label="TigerTix home">
+      <a href="index.html" class="mob-drawer-brand">
         <img src="images/logo.png" alt="TigerTix logo">
         <span class="mob-drawer-brand-text">TIGER<span>TIX</span></span>
       </a>
-      <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button" aria-label="Close menu">&#x2715;</button>
+      <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button"><img src="images/x-icon.png" alt="Close" width="14" height="14" /></button>
     </div>
     <ul class="mob-nav-list" role="list">
-      <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
-      <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
-      <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <svg class="mob-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></a></li>
+      <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
+      <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
+      <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <img src="images/chevron-right.png" alt="" class="mob-nav-chevron" width="18" height="18" /></a></li>
     </ul>
   </div>
 
@@ -133,7 +133,7 @@
         <div class="contact-info-list">
           <!-- Address -->
           <div class="contact-info-item">
-            <div class="contact-info-icon" aria-hidden="true">
+            <div class="contact-info-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
@@ -147,7 +147,7 @@
 
           <!-- Phone number -->
           <div class="contact-info-item">
-            <div class="contact-info-icon" aria-hidden="true">
+            <div class="contact-info-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
@@ -160,7 +160,7 @@
 
           <!-- Email address -->
           <div class="contact-info-item">
-            <div class="contact-info-icon" aria-hidden="true">
+            <div class="contact-info-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -180,7 +180,7 @@
             loading="lazy" 
             referrerpolicy="no-referrer-when-downgrade" 
             title="TigerTix Location Map"
-            aria-label="Google Map showing TigerTix location">
+           >
           </iframe>
         </div>
 
@@ -188,21 +188,21 @@
         <div class="contact-social-section">
           <span class="contact-social-label">Follow us</span>
           <div class="contact-social-icons">
-            <a href="#" aria-label="Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" />
               </svg>
             </a>
-            <a href="#" aria-label="Instagram">
+            <a href="#">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="5"></rect>
                 <circle cx="12" cy="12" r="4"></circle>
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
               </svg>
             </a>
-            <a href="#" aria-label="X (Twitter)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
             </a>
@@ -234,7 +234,7 @@
 
           <div class="contact-field">
             <label class="contact-label">What is this about?</label>
-            <div class="contact-topics-group" role="radiogroup" aria-label="Message topic">
+            <div class="contact-topics-group" role="radiogroup">
               <label class="contact-topic-pill">
                 <input type="radio" name="topic" value="General Inquiry" checked>
                 <span>General Inquiry</span>
@@ -282,37 +282,26 @@
     <div class="footer-top">
 
       <div class="footer-brand">
-        <a href="index.html" class="brand brand--lg" aria-label="TigerTix home">
+        <a href="index.html" class="brand brand--lg">
           <img src="images/logo.png" alt="TigerTix logo" class="brand-logo brand-logo--lg">
           <span class="brand-text">TIGER<span>TIX</span></span>
         </a>
 
         <p class="connect-label">Let's Connect</p>
         <div class="socials">
-          <a href="#" aria-label="Facebook">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" />
-            </svg>
+          <a href="#">
+            <img src="images/facebook.png" alt="Facebook" width="20" height="20" />
           </a>
-          <a href="#" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-              <circle cx="12" cy="12" r="4"></circle>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-            </svg>
+          <a href="#">
+            <img src="images/instagram.png" alt="Instagram" width="20" height="20" />
           </a>
-          <a href="#" aria-label="X (Twitter)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
+          <a href="#">
+            <img src="images/twitter.png" alt="X (Twitter)" width="20" height="20" />
           </a>
         </div>
       </div>
 
-      <nav class="footer-col" aria-label="Categories">
+      <nav class="footer-col">
         <h4>Categories</h4>
         <ul>
           <li><a href="index.html">Movies</a></li>
@@ -321,7 +310,7 @@
         </ul>
       </nav>
 
-      <nav class="footer-col" aria-label="Customer care">
+      <nav class="footer-col">
         <h4>Customer Care</h4>
         <ul>
           <li><a href="contact.html">Contact Us</a></li>
@@ -337,19 +326,19 @@
   </footer>
 
   <!-- AUTH MODAL -->
-  <div class="auth-overlay" id="authOverlay" aria-hidden="true" role="dialog" aria-modal="true"
-    aria-labelledby="authDialogTitle">
+  <div class="auth-overlay" id="authOverlay" role="dialog"
+   >
     <div class="auth-card">
       <header class="auth-topbar">
         <a class="auth-topbar-brand" href="index.html" tabindex="-1">
           <img src="images/logo.png" alt="">
           <span>TIGER<span class="tix">TIX</span></span>
         </a>
-        <button class="auth-close-btn" id="authCloseBtn" type="button" aria-label="Close dialog">&times;</button>
+        <button class="auth-close-btn" id="authCloseBtn" type="button">&times;</button>
       </header>
 
       <div class="auth-body">
-        <div class="auth-promo" aria-hidden="true">
+        <div class="auth-promo">
           <div class="auth-film-left" id="authFilmLeft"></div>
           <div class="auth-film-right" id="authFilmRight"></div>
           <p class="auth-promo-eyebrow">Welcome to TigerTix</p>
@@ -378,9 +367,9 @@
         <div class="auth-form-panel">
           <div class="auth-tabs" role="tablist">
             <button class="auth-tab active" id="authTabSignup" type="button" role="tab" aria-selected="true"
-              aria-controls="authViewSignup">Sign Up</button>
+             >Sign Up</button>
             <button class="auth-tab" id="authTabLogin" type="button" role="tab" aria-selected="false"
-              aria-controls="authViewLogin">Log In</button>
+             >Log In</button>
           </div>
 
           <!-- SIGN UP VIEW -->
@@ -404,19 +393,9 @@
                 <div class="pw-field-wrap">
                   <input class="auth-input" type="password" id="authSignupPwd" placeholder="At least 8 characters"
                     autocomplete="new-password" required>
-                  <button type="button" class="pw-toggle-btn" aria-label="Show/hide password">
-                    <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <svg class="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round" style="display:none">
-                      <path
-                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
+                  <button type="button" class="pw-toggle-btn">
+                    <img src="images/eye.png" alt="Show password" class="eye-icon" width="18" height="18" />
+                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" width="18" height="18" style="display: none" />
                   </button>
                 </div>
               </div>
@@ -454,19 +433,9 @@
                 <div class="pw-field-wrap">
                   <input class="auth-input" type="password" id="authSignupConfirm" placeholder="Re-enter your password"
                     autocomplete="new-password" required>
-                  <button type="button" class="pw-toggle-btn" aria-label="Show/hide password">
-                    <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <svg class="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round" style="display:none">
-                      <path
-                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
+                  <button type="button" class="pw-toggle-btn">
+                    <img src="images/eye.png" alt="Show password" class="eye-icon" width="18" height="18" />
+                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" width="18" height="18" style="display: none" />
                   </button>
                 </div>
               </div>
@@ -493,19 +462,9 @@
                 <div class="pw-field-wrap">
                   <input class="auth-input" type="password" id="authLoginPwd" placeholder="Enter your password"
                     autocomplete="current-password" required>
-                  <button type="button" class="pw-toggle-btn" aria-label="Show/hide password">
-                    <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <svg class="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round" style="display:none">
-                      <path
-                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
+                  <button type="button" class="pw-toggle-btn">
+                    <img src="images/eye.png" alt="Show password" class="eye-icon" width="18" height="18" />
+                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" width="18" height="18" style="display: none" />
                   </button>
                 </div>
               </div>

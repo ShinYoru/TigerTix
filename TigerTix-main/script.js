@@ -957,8 +957,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var visibleCount = 0;
 
     cinemaCards.forEach(function (card) {
-      var name = (card.querySelector('.cinema-card-name')?.textContent || '').toLowerCase();
-      var addr = (card.querySelector('.cinema-card-address')?.textContent || '').toLowerCase();
+      // Get the cinema name and address text (use empty text if the element is missing)
+      var nameEl = card.querySelector('.cinema-card-name');
+      var addrEl = card.querySelector('.cinema-card-address');
+      var name = nameEl ? nameEl.textContent.toLowerCase() : '';
+      var addr = addrEl ? addrEl.textContent.toLowerCase() : '';
       var city = (card.getAttribute('data-city') || '').toLowerCase();
       var formats = (card.getAttribute('data-formats') || '').toLowerCase();
 
@@ -1090,6 +1093,7 @@ document.addEventListener('DOMContentLoaded', function () {
           expPills.forEach(function (p) { p.classList.remove('is-active'); });
           matchedPill.classList.add('is-active');
           activeExpFilter = matchedPill.getAttribute('data-exp');
+          if (expSelect) expSelect.value = activeExpFilter;
           filterCinemas();
 
           // Smooth scroll to the cinema cards grid

@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 2.2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* Cards Base */
@@ -336,5 +336,9 @@
 @media (max-width: 860px) {
   .contact-container {
     grid-template-columns: 1fr;
+  }
+
+  .contact-container .contact-card:last-child {
+    order: -1;
   }
 }

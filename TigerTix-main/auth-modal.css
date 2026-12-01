@@ -390,19 +390,25 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  position: relative;
   transition: background 0.2s ease;
+}
+
+.auth-rule-dot::after {
+  content: "";
+  width: 4px;
+  height: 7px;
+  border-right: 2px solid #09090b;
+  border-bottom: 2px solid #09090b;
+  transform: rotate(45deg) translate(-0.5px, -0.5px);
 }
 
 .auth-pwd-rule.met .auth-rule-dot {
   background: #10b981;
 }
 
-.auth-rule-dot svg {
-  width: 9px;
-  height: 9px;
-  stroke: #0a0a0d;
-  stroke-width: 3;
-  fill: none;
+.auth-rule-dot img {
+  display: none;
 }
 
 /* Options row (Log In: Remember me + Forgot password) */
@@ -531,10 +537,9 @@
   box-shadow: 0 0 0 3px rgba(242, 201, 53, 0.35);
 }
 
-.nav-avatar svg {
+.nav-avatar img {
   width: 18px;
   height: 18px;
-  fill: #0a0a0d;
 }
 
 /* Greeting text */
@@ -655,10 +660,9 @@
   flex-shrink: 0;
 }
 
-.acct-avatar-wrap svg {
+.acct-avatar-wrap img {
   width: 42px;
   height: 42px;
-  fill: #0a0a0d;
 }
 
 .acct-sidebar-name {

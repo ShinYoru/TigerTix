@@ -147,11 +147,7 @@
           aria-label="User menu"
         >
           <div class="nav-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
-              />
-            </svg>
+            <img src="images/profile-icon.png" alt="" />
           </div>
           <span class="nav-greeting" id="navGreeting">Hi, User!</span>
           <svg
@@ -949,8 +945,12 @@
         var hero = document.querySelector(".hero");
         if (!hero) return;
 
-        var slides = hero.querySelectorAll(".hero-slide");
-        var dots = hero.querySelectorAll(".hero-dot");
+        var slides = Array.prototype.slice.call(
+          hero.querySelectorAll(".hero-slide"),
+        );
+        var dots = Array.prototype.slice.call(
+          hero.querySelectorAll(".hero-dot"),
+        );
         var stage = hero.querySelector(".hero-stage");
         var n = slides.length;
         if (!n) return;
@@ -961,25 +961,24 @@
         var TRANSITION_COOLDOWN = 1000; // 1-second interval to prevent spamming slides
 
         function render() {
-          for (var i = 0; i < slides.length; i++) {
-            var slide = slides[i];
+          slides.forEach(function (slide, i) {
             var d = ((i - current + n + half) % n) - half;
             var active = d === 0;
             slide.style.setProperty("--d", d);
             slide.classList.toggle("is-active", active);
             slide.classList.toggle("is-hidden", Math.abs(d) > 1);
             slide.setAttribute("aria-hidden", active ? "false" : "true");
-
-            var clickables = slide.querySelectorAll("a, button");
-            for (var j = 0; j < clickables.length; j++) {
-              clickables[j].tabIndex = active ? 0 : -1;
-            }
-          }
-
-          for (var k = 0; k < dots.length; k++) {
-            dots[k].classList.toggle("is-active", k === current);
-            dots[k].setAttribute("aria-current", k === current ? "true" : "false");
-          }
+            Array.prototype.forEach.call(
+              slide.querySelectorAll("a, button"),
+              function (el) {
+                el.tabIndex = active ? 0 : -1;
+              },
+            );
+          });
+          dots.forEach(function (dot, i) {
+            dot.classList.toggle("is-active", i === current);
+            dot.setAttribute("aria-current", i === current ? "true" : "false");
+          });
         }
 
         function go(i) {
@@ -996,23 +995,17 @@
           }, TRANSITION_COOLDOWN);
         }
 
-        for (var i = 0; i < dots.length; i++) {
-          (function (index) {
-            dots[index].addEventListener("click", function () {
-              go(index);
-            });
-          })(i);
-        }
+        dots.forEach(function (dot, i) {
+          dot.addEventListener("click", function () {
+            go(i);
+          });
+        });
 
-        for (var i = 0; i < slides.length; i++) {
-          (function (index) {
-            slides[index].addEventListener("click", function () {
-              if (index !== current && !slides[index].classList.contains("is-hidden")) {
-                go(index);
-              }
-            });
-          })(i);
-        }
+        slides.forEach(function (slide, i) {
+          slide.addEventListener("click", function () {
+            if (i !== current && !slide.classList.contains("is-hidden")) go(i);
+          });
+        });
 
         /* Arrow buttons */
         var prevBtn = hero.querySelector(".hero-arrow--prev");

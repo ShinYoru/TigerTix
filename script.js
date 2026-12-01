@@ -789,7 +789,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Update Format Capsule Track if present
     if (formatTrack) {
       var trackHtml = [];
-      trackHtml.push('<button type="button" class="cinema-fmt-btn is-active" data-format="all" role="tab" aria-selected="true">');
+      trackHtml.push('<button type="button" class="cinema-fmt-btn is-active" data-format="all">');
       trackHtml.push('  <span class="cinema-fmt-txt">Experience</span>');
       trackHtml.push('  <span class="cinema-fmt-count">' + Object.keys(cinemaFormatsSet).length + '</span>');
       trackHtml.push('</button>');
@@ -799,7 +799,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (cinemaFormatsSet[f]) {
           var fSlug = f.toLowerCase().replace(/['\s]/g, '-');
           if (fSlug === "director-s-club") fSlug = "directors-club";
-          trackHtml.push('<button type="button" class="cinema-fmt-btn" data-format="' + fSlug + '" role="tab" aria-selected="false">');
+          trackHtml.push('<button type="button" class="cinema-fmt-btn" data-format="' + fSlug + '">');
           trackHtml.push('  <span class="cinema-fmt-txt">' + escapeHtml(f) + '</span>');
           trackHtml.push('</button>');
         }
@@ -812,10 +812,8 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', function () {
           newFmtBtns.forEach(function (b) {
             b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
           });
           btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
 
           var selFormat = btn.getAttribute('data-format'); // 'all', 'regular', etc.
           var mItems = moviesContainer.querySelectorAll('.cinema-movie-item');
@@ -1114,10 +1112,8 @@ document.addEventListener('DOMContentLoaded', function () {
       card.addEventListener('click', function () {
         dateCards.forEach(function (c) {
           c.classList.remove('is-active');
-          c.setAttribute('aria-selected', 'false');
         });
         card.classList.add('is-active');
-        card.setAttribute('aria-selected', 'true');
       });
     });
   }
@@ -1128,10 +1124,8 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.addEventListener('click', function () {
         cinemaFmtBtns.forEach(function (b) {
           b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
 
         var selectedFormat = btn.getAttribute('data-format'); // 'all', 'regular', 'screenx', 'directors-club'
 

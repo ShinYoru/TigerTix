@@ -2331,7 +2331,11 @@ img {
 }
 
 .cinema-search-icon {
-  stroke: #71717a;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.6;
   flex-shrink: 0;
   margin-right: 0.75rem;
 }
@@ -2554,7 +2558,8 @@ img {
 .cinema-pin-icon {
   width: 14px;
   height: 14px;
-  fill: var(--accent);
+  object-fit: contain;
+  display: block;
   flex-shrink: 0;
 }
 
@@ -2677,6 +2682,14 @@ img {
 .cinema-back-btn:hover {
   color: #ffd84d;
   transform: translateX(-3px);
+}
+
+.cinema-back-btn img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .cinema-movie-actions {

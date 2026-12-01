@@ -477,10 +477,8 @@
       pill.addEventListener('click', function () {
         cityPills.forEach(function (p) {
           p.classList.remove('is-active');
-          p.setAttribute('aria-selected', 'false');
         });
         pill.classList.add('is-active');
-        pill.setAttribute('aria-selected', 'true');
         filterCinemas(pill.getAttribute('data-city'), searchInput ? searchInput.value : '');
       });
     });
@@ -558,7 +556,7 @@
     var track = document.querySelector('.bk-dt-format-track');
     if (track) {
       var trackHtml = ['<div class="bk-dt-fmt-glider" id="bkFmtGlider" aria-hidden="true"></div>'];
-      trackHtml.push('<button type="button" class="bk-dt-fmt-btn is-active" data-format="all" role="tab" aria-selected="true">');
+      trackHtml.push('<button type="button" class="bk-dt-fmt-btn is-active" data-format="all">');
       trackHtml.push('  <span class="bk-dt-fmt-label">All Experience</span>');
       trackHtml.push('  <span class="bk-dt-fmt-count">' + availableFormats.length + '</span>');
       trackHtml.push('</button>');
@@ -567,7 +565,7 @@
       allPossibleFormats.forEach(function (fmt) {
         if (movieShowtimes[fmt]) {
           var count = movieShowtimes[fmt].length;
-          trackHtml.push('<button type="button" class="bk-dt-fmt-btn" data-format="' + escapeHtml(fmt) + '" role="tab" aria-selected="false">');
+          trackHtml.push('<button type="button" class="bk-dt-fmt-btn" data-format="' + escapeHtml(fmt) + '">');
           trackHtml.push('  <span class="bk-dt-fmt-label">' + escapeHtml(fmt) + '</span>');
           trackHtml.push('  <span class="bk-dt-fmt-count">' + count + '</span>');
           trackHtml.push('</button>');
@@ -582,10 +580,8 @@
         btn.addEventListener('click', function () {
           newFmtBtns.forEach(function (b) {
             b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
           });
           btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
           updateFormatGlider(btn);
 
           var selectedFormat = btn.getAttribute('data-format') || 'all';
@@ -721,10 +717,8 @@
       btn.addEventListener('click', function () {
         formatBtns.forEach(function (b) {
           b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
         });
         btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
 
         // Smoothly glide moving yellow container
         updateFormatGlider(btn);

@@ -432,15 +432,6 @@
   cursor: pointer;
 }
 
-.auth-forgot {
-  color: #f2c935;
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.82rem;
-  transition: opacity 0.2s ease;
-}
-.auth-forgot:hover { opacity: 0.75; }
-
 /* Submit button */
 .auth-submit {
   width: 100%;
@@ -499,7 +490,6 @@
     padding: 2rem 1.8rem;
   }
 }
-
 
 /* ==========================================================================
    TIGERTIX NAVBAR — User profile pill + dropdown  (auth-state styles)
@@ -915,35 +905,6 @@
   transform: scale(1);
 }
 
-.acct-alert-icon-wrap {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #2a2517;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.acct-alert-icon-wrap svg {
-  color: #eab308;
-  width: 26px;
-  height: 26px;
-}
-
-.acct-alert-lock-icon {
-  width: 58px;
-  height: 58px;
-  background: #2a2618;
-}
-
-.acct-alert-lock-icon svg {
-  color: #f2c935;
-  width: 26px;
-  height: 26px;
-}
-
 .acct-alert-title {
   font-size: 1.6rem;
   font-weight: 800;
@@ -1207,12 +1168,6 @@
   gap: 0.6rem;
 }
 
-.acct-placeholder svg {
-  width: 42px;
-  height: 42px;
-  stroke: #3f3f46;
-}
-
 /* Panel visibility */
 .acct-view { display: none; }
 .acct-view.is-active { display: block; }
@@ -1243,13 +1198,6 @@
     padding: 0;
     border: none;
     background: transparent;
-  }
-  .acct-form,
-  .acct-form-grid,
-  .acct-pwd-form {
-    width: 100%;
-    min-width: 0;
-    grid-template-columns: 1fr;
   }
   .acct-filter-tabs,
   .acct-booking-tabs {
@@ -1283,12 +1231,6 @@
   }
   .acct-panel-header-row .acct-panel-title {
     font-size: 1.25rem;
-  }
-  .acct-edit-btn {
-    flex-shrink: 0;
-    padding: 0.42rem 0.95rem;
-    font-size: 0.76rem;
-    white-space: nowrap;
   }
 }
 
@@ -1356,12 +1298,6 @@
   border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
-.acct-booking-status--pending {
-  background: rgba(251, 191, 36, 0.13);
-  color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.4);
-}
-
 /* Expired Action button */
 .acct-booking-btn-expired {
   border: 1.5px solid rgba(248, 113, 113, 0.6);
@@ -1379,10 +1315,6 @@
   color: #fbbf24;
   background: rgba(251, 191, 36, 0.1);
 }
-.acct-booking-btn-pending:hover {
-  background: #fbbf24;
-  color: #0d0d0f;
-}
 
 /* Card border tint */
 .acct-booking-card[data-status="expired"] {
@@ -1399,4 +1331,30 @@
 }
 .acct-booking-card[data-status="pending"]:hover {
   border-color: rgba(251, 191, 36, 0.48);
+}
+
+/* Password toggle default hidden state & account-settings rules (moved from inline styles) */
+.pw-field-wrap .pw-toggle-btn .eye-off-icon {
+  display: none;
+}
+
+.site-header:has(~ main .acct-page) #navUserArea,
+.site-header:has(~ main .acct-page) #navSignInBtn {
+  display: none !important;
+}
+
+#acctDetailsEdit {
+  display: none;
+}
+
+.acct-sidebar-nav + .acct-sidebar-divider {
+  margin: 0.5rem 0;
+}
+
+#panelBookings .acct-panel-title {
+  margin-bottom: 0.25rem;
+}
+
+#panelPassword .auth-pwd-rules {
+  margin-top: 0.6rem;
 }

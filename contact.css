@@ -342,3 +342,8 @@
     order: -1;
   }
 }
+
+/* Contact success alert default hidden state (moved from inline style) */
+#contactSuccessAlert {
+  display: none;
+}

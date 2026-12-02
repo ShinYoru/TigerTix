@@ -189,16 +189,6 @@ img {
   background: rgba(242, 201, 53, 0.12);
 }
 
-.logo-slot--sm {
-  width: 32px;
-  height: 22px;
-}
-
-.logo-slot--md {
-  width: 40px;
-  height: 28px;
-}
-
 .main-nav {
   position: absolute;
   left: 50%;
@@ -1158,15 +1148,6 @@ img {
   box-sizing: border-box;
 }
 
-.legal {
-  display: flex;
-  gap: 2rem;
-}
-
-.legal a:hover {
-  color: var(--accent);
-}
-
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
   .footer-top {
@@ -1887,7 +1868,6 @@ img {
   }
 }
 
-
 /* ==========================================================================
    EXPERIENCE PAGE STYLES & HCI MICRO-ANIMATIONS
    ========================================================================== */
@@ -2272,7 +2252,6 @@ img {
     width: 100%;
   }
 }
-
 
 /* ==========================================================================
    CINEMA SEARCH & DIRECTORY VIEW (Search For Your Cinema)
@@ -2814,7 +2793,6 @@ img {
   }
 }
 
-
 /* =============================================================
    MOBILE HEADER & DRAWER
    - .mob-header-triggers  : search + hamburger buttons in <header>
@@ -3147,10 +3125,6 @@ img {
     display: inline-flex !important;
   }
 
-  .mob-header-triggers {
-    display: none !important;
-  }
-
   /* Hide the desktop center nav links */
   .site-header .main-nav {
     display: none !important;
@@ -3201,4 +3175,28 @@ img {
   .nav-greeting {
     font-size: 0.8rem;
   }
+}
+
+/* Mobile search bar icon (moved from inline style) */
+.mob-search-bar > img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.45;
+}
+
+/* Experience pill links (moved from inline style) */
+.exp-pill-badge {
+  text-decoration: none;
+}
+
+/* Mobile close button icons (moved from HTML width/height attributes) */
+.mob-search-bar-close img,
+.mob-drawer-close-btn img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  display: block;
 }

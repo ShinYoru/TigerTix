@@ -1765,7 +1765,7 @@
 (function () {
   'use strict';
 
-  var TIMER_DURATION = 10; // 10 minutes (600 seconds)
+  var TIMER_DURATION = 300; // 10 minutes (600 seconds)
   var _secondsLeft   = TIMER_DURATION;
   var _interval      = null;
   var _active        = false;

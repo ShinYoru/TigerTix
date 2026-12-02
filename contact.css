@@ -88,6 +88,14 @@
   flex-shrink: 0;
 }
 
+.contact-info-icon img,
+.contact-social-icons img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
 .contact-info-text {
   display: flex;
   flex-direction: column;

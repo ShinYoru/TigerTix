@@ -1,5 +1,5 @@
 /**
- * TigerTix — Shared Cinema & Movie Showtime Data
+ * TigerTix - Shared Cinema & Movie Showtime Data
  * Aligns cinema page showtimes and booking flow experiences & showtimes.
  */
 var TIGERTIX_DATA = {
@@ -41,7 +41,7 @@ var TIGERTIX_DATA = {
       youtubeId: 'vt98AlBDI9Y',
       reservedSeats: ['A5', 'A6', 'B1', 'B2', 'C9', 'C10', 'D7', 'D8']
     },
-    'Moana': {
+    Moana: {
       title: 'Moana',
       badge: 'PG',
       meta: 'Animation • 1hr 55m • Releasing December 2026',
@@ -62,13 +62,6 @@ var TIGERTIX_DATA = {
   },
 
   // Cinema to movie showtimes mapping
-  // Formats per cinema:
-  // glorietta: Regular, ScreenX, Director's Club
-  // moa: Regular, IMAX
-  // galleria: Regular
-  // newport: Regular, Director's Club
-  // uptown: Regular, ScreenX
-  // north-edsa: Regular, IMAX
   cinemas: {
     glorietta: {
       name: 'Glorietta 4',
@@ -77,16 +70,16 @@ var TIGERTIX_DATA = {
       formats: ['Regular', 'ScreenX', "Director's Club"],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['11:30 AM', '12:10 PM', '2:35 PM', '5:00 PM'],
+          Regular: ['11:30 AM', '12:10 PM', '2:35 PM', '5:00 PM'],
           "Director's Club": ['7:30 PM', '9:45 PM']
         },
         'The Odyssey': {
-          'Regular': ['11:30 AM', '1:00 PM', '3:45 PM', '6:30 PM'],
-          'ScreenX': ['7:30 PM', '9:45 PM']
+          Regular: ['11:30 AM', '1:00 PM', '3:45 PM', '6:30 PM'],
+          ScreenX: ['7:30 PM', '9:45 PM']
         },
         'Toy Story 5': {
-          'Regular': ['10:30 AM', '1:15 PM', '4:00 PM'],
-          'ScreenX': ['6:45 PM']
+          Regular: ['10:30 AM', '1:15 PM', '4:00 PM'],
+          ScreenX: ['6:45 PM']
         }
       }
     },
@@ -97,32 +90,32 @@ var TIGERTIX_DATA = {
       formats: ['Regular', 'IMAX'],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['10:00 AM', '1:00 PM', '4:00 PM', '7:00 PM']
+          Regular: ['10:00 AM', '1:00 PM', '4:00 PM', '7:00 PM']
         },
         'The Odyssey': {
-          'Regular': ['11:00 AM', '2:30 PM', '6:00 PM'],
-          'IMAX': ['1:45 PM', '6:15 PM', '9:30 PM']
+          Regular: ['11:00 AM', '2:30 PM', '6:00 PM'],
+          IMAX: ['1:45 PM', '6:15 PM', '9:30 PM']
         },
         'Toy Story 5': {
-          'Regular': ['11:15 AM', '2:00 PM', '4:45 PM'],
-          'IMAX': ['12:30 PM', '5:15 PM']
+          Regular: ['11:15 AM', '2:00 PM', '4:45 PM'],
+          IMAX: ['12:30 PM', '5:15 PM']
         }
       }
     },
     galleria: {
-      name: "Robinsons Galleria",
+      name: 'Robinsons Galleria',
       addr: 'Ortigas Avenue, Quezon City',
       city: 'Quezon',
       formats: ['Regular'],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['11:00 AM', '1:45 PM', '4:30 PM', '7:15 PM']
+          Regular: ['11:00 AM', '1:45 PM', '4:30 PM', '7:15 PM']
         },
         'The Odyssey': {
-          'Regular': ['12:00 PM', '3:15 PM', '6:45 PM', '9:50 PM']
+          Regular: ['12:00 PM', '3:15 PM', '6:45 PM', '9:50 PM']
         },
         'Toy Story 5': {
-          'Regular': ['10:45 AM', '1:30 PM', '4:15 PM']
+          Regular: ['10:45 AM', '1:30 PM', '4:15 PM']
         }
       }
     },
@@ -133,15 +126,15 @@ var TIGERTIX_DATA = {
       formats: ['Regular', "Director's Club"],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['11:30 AM', '2:15 PM', '5:00 PM'],
+          Regular: ['11:30 AM', '2:15 PM', '5:00 PM'],
           "Director's Club": ['6:00 PM', '8:30 PM']
         },
         'The Odyssey': {
-          'Regular': ['12:30 PM', '4:00 PM', '7:30 PM'],
+          Regular: ['12:30 PM', '4:00 PM', '7:30 PM'],
           "Director's Club": ['1:00 PM', '5:30 PM', '9:15 PM']
         },
         'Toy Story 5': {
-          'Regular': ['11:00 AM', '1:40 PM', '4:20 PM'],
+          Regular: ['11:00 AM', '1:40 PM', '4:20 PM'],
           "Director's Club": ['3:30 PM', '7:00 PM']
         }
       }
@@ -153,15 +146,15 @@ var TIGERTIX_DATA = {
       formats: ['Regular', 'ScreenX'],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['10:45 AM', '1:30 PM', '4:15 PM', '7:00 PM']
+          Regular: ['10:45 AM', '1:30 PM', '4:15 PM', '7:00 PM']
         },
         'The Odyssey': {
-          'Regular': ['11:15 AM', '2:45 PM', '6:15 PM'],
-          'ScreenX': ['1:00 PM', '4:30 PM', '8:00 PM']
+          Regular: ['11:15 AM', '2:45 PM', '6:15 PM'],
+          ScreenX: ['1:00 PM', '4:30 PM', '8:00 PM']
         },
         'Toy Story 5': {
-          'Regular': ['12:00 PM', '2:40 PM', '5:20 PM'],
-          'ScreenX': ['3:15 PM', '6:30 PM']
+          Regular: ['12:00 PM', '2:40 PM', '5:20 PM'],
+          ScreenX: ['3:15 PM', '6:30 PM']
         }
       }
     },
@@ -172,31 +165,66 @@ var TIGERTIX_DATA = {
       formats: ['Regular', 'IMAX'],
       movies: {
         '2 Valid IDs': {
-          'Regular': ['10:30 AM', '1:15 PM', '4:00 PM', '6:45 PM']
+          Regular: ['10:30 AM', '1:15 PM', '4:00 PM', '6:45 PM']
         },
         'The Odyssey': {
-          'Regular': ['12:15 PM', '3:45 PM', '7:15 PM'],
-          'IMAX': ['11:30 AM', '3:00 PM', '6:30 PM', '9:45 PM']
+          Regular: ['12:15 PM', '3:45 PM', '7:15 PM'],
+          IMAX: ['11:30 AM', '3:00 PM', '6:30 PM', '9:45 PM']
         },
         'Toy Story 5': {
-          'Regular': ['11:00 AM', '1:30 PM', '4:00 PM'],
-          'IMAX': ['1:00 PM', '4:30 PM']
+          Regular: ['11:00 AM', '1:30 PM', '4:00 PM'],
+          IMAX: ['1:00 PM', '4:30 PM']
         }
       }
     }
   }
 };
 
-// Helper: normalize cinema key
+// Default showtimes used when a cinema supports a format not yet listed on a movie
+var DEFAULT_SHOWTIMES_BY_FORMAT = {
+  Regular: ['11:00 AM', '1:45 PM', '4:30 PM', '7:15 PM'],
+  IMAX: ['12:30 PM', '3:45 PM', '7:00 PM', '9:30 PM'],
+  ScreenX: ['1:15 PM', '4:30 PM', '7:45 PM'],
+  "Director's Club": ['2:00 PM', '5:30 PM', '8:30 PM']
+};
+
+// Ensure every movie in a cinema includes all experiences listed in cinema.formats
+function syncCinemaExperiences(data) {
+  if (!data || !data.cinemas) return;
+
+  Object.keys(data.cinemas).forEach(function (cinemaKey) {
+    var cinema = data.cinemas[cinemaKey];
+    if (!cinema || !cinema.formats || !cinema.movies) return;
+
+    Object.keys(cinema.movies).forEach(function (movieTitle) {
+      var showtimes = cinema.movies[movieTitle];
+      cinema.formats.forEach(function (fmt) {
+        if (!showtimes[fmt] && DEFAULT_SHOWTIMES_BY_FORMAT[fmt]) {
+          showtimes[fmt] = DEFAULT_SHOWTIMES_BY_FORMAT[fmt].slice();
+        }
+      });
+    });
+  });
+}
+
+syncCinemaExperiences(TIGERTIX_DATA);
+
+// Normalize a cinema name or ID to its key in TIGERTIX_DATA.cinemas
 function getCinemaKey(cinemaNameOrId) {
   if (!cinemaNameOrId) return 'glorietta';
   var s = cinemaNameOrId.toLowerCase().trim();
-  if (s.indexOf('glorietta') !== -1) return 'glorietta';
-  if (s.indexOf('mall of asia') !== -1 || s === 'moa') return 'moa';
-  if (s.indexOf('galleria') !== -1) return 'galleria';
-  if (s.indexOf('newport') !== -1) return 'newport';
-  if (s.indexOf('uptown') !== -1) return 'uptown';
-  if (s.indexOf('north edsa') !== -1 || s.indexOf('north-edsa') !== -1) return 'north-edsa';
+  if (s.indexOf('glorietta') !== -1) 
+    return 'glorietta';
+  if (s.indexOf('mall of asia') !== -1 || s === 'moa') 
+    return 'moa';
+  if (s.indexOf('galleria') !== -1) 
+    return 'galleria';
+  if (s.indexOf('newport') !== -1) 
+    return 'newport';
+  if (s.indexOf('uptown') !== -1) 
+    return 'uptown';
+  if (s.indexOf('north edsa') !== -1 || s.indexOf('north-edsa') !== -1) 
+    return 'north-edsa';
   return 'glorietta';
 }
 

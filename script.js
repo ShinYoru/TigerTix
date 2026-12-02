@@ -22,10 +22,12 @@ document.addEventListener('DOMContentLoaded', function () {
     var titleEl = document.getElementById('bkTrailerModalTitle');
     var closeBtn = document.getElementById('bkTrailerCloseBtn');
 
-    if (!modal || !iframe) return;
+    if (!modal || !iframe) 
+      return;
 
     function openCinemaTrailer(videoId, title) {
-      if (!videoId) return;
+      if (!videoId) 
+        return;
       if (titleEl) titleEl.textContent = title || 'Official Trailer';
       iframe.title = title || 'Movie Official Trailer';
       iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
@@ -35,7 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function closeCinemaTrailer() {
-      if (!modal.classList.contains('is-open')) return;
+      if (!modal.classList.contains('is-open')) 
+        return;
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -44,7 +47,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.cinema-watch-trailer-btn');
-      if (!btn) return;
+      if (!btn) 
+        return;
       e.preventDefault();
       e.stopPropagation();
       openCinemaTrailer(btn.getAttribute('data-trailer-id'), btn.getAttribute('data-trailer-title'));
@@ -78,7 +82,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var panelNow = document.querySelector('.panel-now');
   var panelSoon = document.querySelector('.panel-soon');
 
-  if (!searchWidget || !searchBtn || !searchInput) return;
+  if (!searchWidget || !searchBtn || !searchInput) 
+    return;
 
   var movies = [];
 
@@ -313,7 +318,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape') 
+      return;
     if (!searchDropdown.hasAttribute('hidden')) {
       closeDropdown();
     } else if (searchWidget.classList.contains('is-open')) {
@@ -325,7 +331,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   function escapeHtml(str) {
-    if (!str) return '';
+    if (!str) 
+      return '';
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -335,8 +342,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function highlightMatches(text, query) {
-    if (!text) return '';
-    if (!query) return escapeHtml(text);
+    if (!text) 
+      return '';
+    if (!query) 
+      return escapeHtml(text);
 
     var lowerText = text.toLowerCase();
     var lowerQuery = query.toLowerCase();
@@ -399,8 +408,10 @@ document.addEventListener('DOMContentLoaded', function () {
     matched.sort(function (a, b) {
       var aStarts = a.title.toLowerCase().indexOf(q) === 0;
       var bStarts = b.title.toLowerCase().indexOf(q) === 0;
-      if (aStarts && !bStarts) return -1;
-      if (!aStarts && bStarts) return 1;
+      if (aStarts && !bStarts) 
+        return -1;
+      if (!aStarts && bStarts) 
+        return 1;
       return 0;
     });
 
@@ -465,12 +476,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function filterGridCards(q) {
-    if (!panelNow && !panelSoon) return;
+    if (!panelNow && !panelSoon) 
+      return;
     var nowMatches = 0;
     var soonMatches = 0;
 
     movies.forEach(function (m) {
-      if (!m.card) return;
+      if (!m.card) 
+        return;
       var matches = m.title.toLowerCase().indexOf(q) !== -1 || m.meta.toLowerCase().indexOf(q) !== -1;
 
       if (matches) {
@@ -499,7 +512,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function updateGridEmptyState(panel, matchCount, query, currentTabName, otherTabId, otherTabName, otherCount) {
-    if (!panel) return;
+    if (!panel) 
+      return;
     var existing = panel.querySelector('.grid-search-empty');
 
     if (matchCount === 0 && query) {
@@ -564,7 +578,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Enter') {
       e.preventDefault();
       var q = searchInput.value.trim().toLowerCase();
-      if (!q) return;
+      if (!q) 
+        return;
 
       var match = findFirstMatchingMovie(q);
       if (match) selectMovie(match);
@@ -579,7 +594,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   searchResultsList.addEventListener('keydown', function (e) {
     var currentItem = document.activeElement;
-    if (!currentItem || !currentItem.classList.contains('search-item')) return;
+    if (!currentItem || !currentItem.classList.contains('search-item')) 
+      return;
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -694,7 +710,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function wireFormatButtons(buttons, movieItemsList) {
-    if (!buttons || buttons.length === 0) return;
+    if (!buttons || buttons.length === 0) 
+      return;
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -721,7 +738,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function openCinemaDetail(cinemaId) {
     var data = CINEMA_DATA[cinemaId];
-    if (!data) return;
+    if (!data) 
+      return;
 
     currentSelectedCinema = cinemaId;
 
@@ -749,7 +767,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderCinemaDetailShowtimes(cinemaId) {
     var moviesContainer = document.getElementById('cinemaMoviesList');
     var formatTrack = document.getElementById('cinemaFormatTrack');
-    if (!moviesContainer) return;
+    if (!moviesContainer) 
+      return;
 
     var cinemaKey = (typeof getCinemaKey === 'function') ? getCinemaKey(cinemaId) : cinemaId;
     var cinemaInfo = (typeof TIGERTIX_DATA !== 'undefined' && TIGERTIX_DATA.cinemas) ? TIGERTIX_DATA.cinemas[cinemaKey] : null;
@@ -995,7 +1014,8 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       var params = new URLSearchParams(window.location.search);
       var expParam = params.get('exp');
-      if (!expParam) return;
+      if (!expParam) 
+        return;
 
       expParam = expParam.toLowerCase().trim();
       if (expParam === "director's club" || expParam === 'directors club' || expParam === 'director-s-club') {
@@ -1097,7 +1117,8 @@ document.addEventListener('DOMContentLoaded', function () {
      =================================================================== */
   document.querySelectorAll('.movie-grid .movie-card').forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a') || e.target.closest('button')) return;
+      if (e.target.closest('a') || e.target.closest('button')) 
+        return;
       var link = card.querySelector('a.btn');
       if (link && link.href) link.click();
     });
@@ -1111,13 +1132,15 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var hero = document.querySelector('.hero');
-  if (!hero) return;
+  if (!hero) 
+    return;
 
   var slides = hero.querySelectorAll('.hero-slide');
   var dots = hero.querySelectorAll('.hero-dot');
   var stage = hero.querySelector('.hero-stage');
   var n = slides.length;
-  if (!n) return;
+  if (!n) 
+    return;
 
   var half = Math.floor(n / 2);
   var current = 0;
@@ -1148,9 +1171,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function go(i) {
-    if (isTransitioning) return;
+    if (isTransitioning) 
+      return;
     var next = (i + n) % n;
-    if (next === current) return;
+    if (next === current) 
+      return;
 
     isTransitioning = true;
     current = next;
@@ -1205,14 +1230,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function onDragMove(clientX) {
-    if (!isDragging) return;
+    if (!isDragging) 
+      return;
     dragDiffX = clientX - dragStartX;
     if (Math.abs(dragDiffX) > 6) hasMoved = true;
     stage.style.setProperty('--drag-x', dragDiffX + 'px');
   }
 
   function onDragEnd() {
-    if (!isDragging) return;
+    if (!isDragging) 
+      return;
     isDragging = false;
     stage.classList.remove('is-dragging');
     stage.style.removeProperty('--drag-x');
@@ -1227,12 +1254,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.hero-controls')) {
       return;
     }
-    if (!e.touches || !e.touches.length) return;
+    if (!e.touches || !e.touches.length) 
+      return;
     onDragStart(e.touches[0].clientX);
   }, { passive: true });
 
   stage.addEventListener('touchmove', function (e) {
-    if (!isDragging || !e.touches || !e.touches.length) return;
+    if (!isDragging || !e.touches || !e.touches.length) 
+      return;
     onDragMove(e.touches[0].clientX);
   }, { passive: true });
 
@@ -1296,7 +1325,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  if (!modal) return;
+  if (!modal) 
+    return;
 
   function openModal(movieName) {
     var info = TRAILERS[movieName];
@@ -1327,7 +1357,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function closeModal() {
-    if (!modal.classList.contains('is-open')) return;
+    if (!modal.classList.contains('is-open')) 
+      return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -1361,11 +1392,13 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var cards = document.querySelectorAll('.exp-card');
-  if (!cards.length) return;
+  if (!cards.length) 
+    return;
 
   cards.forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a') || e.target.closest('button')) return;
+      if (e.target.closest('a') || e.target.closest('button')) 
+        return;
       var exp = card.getAttribute('data-exp-type') || card.id;
       if (exp) {
         window.location.href = 'cinema.html?exp=' + encodeURIComponent(exp);
@@ -1378,7 +1411,8 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var form = document.getElementById('contactForm');
-  if (!form) return;
+  if (!form) 
+    return;
 
   var alertBox = document.getElementById('contactSuccessAlert');
   var nameInput = document.getElementById('contactName');

@@ -1,12 +1,13 @@
-/* =========================================================
-   CONTACT US PAGE STYLES (TigerTix)
-   ========================================================= */
-
 .contact-hero {
   text-align: center;
   padding: 4.5rem 1.5rem 2.5rem;
   position: relative;
-  background: radial-gradient(circle at 50% 0%, rgba(242, 201, 53, 0.16) 0%, rgba(242, 201, 53, 0.03) 45%, transparent 70%);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(242, 201, 53, 0.16) 0%,
+    rgba(242, 201, 53, 0.03) 45%,
+    transparent 70%
+  );
 }
 
 .contact-eyebrow {
@@ -19,7 +20,7 @@
 }
 
 .contact-title {
-  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-size: 3.4rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -165,7 +166,9 @@
 .contact-social-icons a {
   display: inline-flex;
   color: #ffffff;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .contact-social-icons a:hover {
@@ -205,11 +208,14 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 0.88rem 1.25rem;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.92rem;
   color: #ffffff;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
   box-sizing: border-box;
 }
 
@@ -265,7 +271,7 @@
   cursor: pointer;
 }
 
-.contact-topic-pill input[type="radio"] {
+.contact-topic-pill input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -289,7 +295,7 @@
   color: #ffffff;
 }
 
-.contact-topic-pill input[type="radio"]:checked + span {
+.contact-topic-pill input:checked + span {
   background: #f2c935;
   color: #0b0b0e;
   border-color: #f2c935;
@@ -307,14 +313,17 @@
 .contact-submit-btn {
   background: #f2c935;
   color: #0a0a0d;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   border: none;
   border-radius: 9999px;
   padding: 0.85rem 2.2rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
   box-shadow: 0 4px 18px rgba(242, 201, 53, 0.35);
 }
 
@@ -351,7 +360,7 @@
   }
 }
 
-/* Contact success alert default hidden state (moved from inline style) */
+/* Contact success alert default hidden state */
 #contactSuccessAlert {
   display: none;
 }

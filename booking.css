@@ -373,7 +373,7 @@
   display: block;
 }
 
-.bk-cinema-card input[type="radio"] {
+.bk-cinema-card input {
   display: none;
 }
 

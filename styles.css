@@ -1,7 +1,4 @@
-/* ================= RESET & VARIABLES ================= */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -32,7 +29,6 @@ body {
   color: var(--text);
   font-family: var(--font);
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -68,7 +64,7 @@ img {
   border: 0;
 }
 
-/* ================= BUTTONS & BADGES ================= */
+/* --- BUTTONS & BADGES --- */
 .btn {
   display: inline-block;
   font-family: var(--font);
@@ -129,7 +125,7 @@ img {
   margin-left: 0.35rem;
 }
 
-/* ================= HEADER ================= */
+/* --- HEADER --- */
 .site-header {
   display: flex;
   align-items: center;
@@ -183,7 +179,7 @@ img {
   font-size: 1.55rem;
 }
 
-/* Logo placeholder: replace with <img> */
+/* Logo placeholder */
 .logo-slot {
   display: inline-block;
   flex-shrink: 0;
@@ -228,9 +224,7 @@ img {
   margin-left: auto;
 }
 
-/* ================= SEARCH WIDGET =================
-   When clicked, the search pill glides open to the right with a curved
-   capsule border matching the Sign In button style, but slightly smaller. */
+/* ---SEARCH WIDGET --- */
 .search-widget {
   position: relative;
   display: flex;
@@ -366,7 +360,7 @@ img {
   transform: scale(1);
 }
 
-/* ================= SEARCH DROPDOWN ================= */
+/* --- SEARCH DROPDOWN --- */
 .search-dropdown {
   position: absolute;
   top: calc(100% + 10px);
@@ -656,19 +650,11 @@ img {
   color: var(--accent);
 }
 
-/* ================= HERO CAROUSEL =================
-   The centre banner always keeps the same size (max 920px wide).
-   On wider screens you simply see more empty space / the neighbouring
-   slides peeking in from the sides, so it never stretches. */
+/* --- HERO CAROUSEL --- */
 .hero {
-  /* Banner is proportional to the viewport (~59vw), so it grows/shrinks with
-     the window or browser zoom, with the neighbouring slides peeking in.
-     The floor keeps it readable on narrow desktop windows. */
   --slide-w: max(59vw, min(640px, 88vw));
   --slide-h: calc(var(--slide-w) / 2.35);
   --gap: 4.6vw;
-
-  /* 1u = 1% of the banner width; banner text/buttons scale with it */
   --u: calc(var(--slide-w) / 100);
   --hero-radius: calc(var(--u) * 2.2);
   --hero-pad-x: calc(var(--u) * 3.5);
@@ -707,8 +693,7 @@ img {
   );
 }
 
-/* ================= HERO ARROWS (FLASH ON HOVER) =================
-   Clean, borderless arrows centered exactly in the space between the pages. */
+/* --- HERO ARROWS --- */
 .hero-arrow {
   position: absolute;
   top: 50%;
@@ -731,7 +716,6 @@ img {
     filter 0.2s ease;
 }
 
-/* Positioned directly in the middle of the gap between the center slide and left/right slides */
 .hero-arrow img {
   width: 24px;
   height: 24px;
@@ -854,7 +838,6 @@ img {
   border-radius: var(--hero-radius);
   overflow: hidden;
   background: #222;
-  /* --d = position relative to the active slide (-1 left, 0 centre, 1 right) */
   transform: translateX(calc(var(--d, 0) * (var(--slide-w) + var(--gap))));
   opacity: 0.55;
   filter: brightness(0.6);
@@ -876,7 +859,6 @@ img {
   pointer-events: none;
 }
 
-/* Hero image placeholder: replace with <img> (use object-fit: cover) */
 .hero-image-slot {
   position: absolute;
   inset: 0;
@@ -949,7 +931,6 @@ img {
   white-space: nowrap;
 }
 
-/* Slide dots, pinned to the bottom centre of the active banner */
 .hero-controls {
   position: absolute;
   left: 50%;
@@ -1003,7 +984,7 @@ img {
   }
 }
 
-/* ================= MOVIES SECTION ================= */
+/* --- MOVIES SECTION --- */
 .movies {
   background: var(--bg-section);
   padding: 2.5rem 1.5rem 3.5rem;
@@ -1029,7 +1010,7 @@ img {
   color: var(--accent);
 }
 
-/* Active tab styling (CSS-only tabs) */
+/* Active tab styling */
 #tab-now:checked ~ .tabs .tab-now,
 #tab-soon:checked ~ .tabs .tab-soon {
   color: var(--accent);
@@ -1071,7 +1052,7 @@ img {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Poster placeholder: replace with <img> */
+/* Poster placeholder */
 .poster-slot {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -1105,7 +1086,7 @@ img {
   margin-bottom: 0.6rem;
 }
 
-/* ================= FOOTER ================= */
+/* --- FOOTER --- */
 .site-footer {
   background: var(--bg);
   padding: 3rem 2rem 1.8rem;
@@ -1188,7 +1169,7 @@ img {
   box-sizing: border-box;
 }
 
-/* ================= RESPONSIVE ================= */
+/* --- RESPONSIVE --- */
 @media (max-width: 900px) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -1206,7 +1187,6 @@ img {
     flex-wrap: nowrap;
   }
 
-  /* Disable sliding search pill animation & header dropdown on mobile */
   .search-pill,
   .search-input,
   .search-clear,
@@ -1236,7 +1216,6 @@ img {
     --slide-w: 88vw;
     --slide-h: calc(var(--slide-w) * 1.05);
     --gap: 1.8rem;
-    /* phones: fixed readable sizes instead of banner-relative ones */
     --hero-radius: 20px;
     --hero-title: clamp(1.8rem, 7vw, 2.7rem);
     --hero-meta: 0.65rem;
@@ -1248,9 +1227,8 @@ img {
   }
 
   .hero-desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+    line-height: 1.5;
+    max-height: 4.5em;
     overflow: hidden;
   }
 
@@ -1322,7 +1300,7 @@ img {
     gap: 0.5rem;
   }
 
-  /* Cinema Page Responsive */
+  /* Cinema Page */
   .cinema-hero {
     padding: 2.5rem 1.2rem 2rem;
     min-height: 380px;
@@ -1399,9 +1377,7 @@ img {
   }
 }
 
-/* ================= CINEMA PAGE ================= */
-/* Fixed-width column: hero + showtimes share one width and never grow past it
-   (extra space on big screens / zoom-out becomes empty margin). */
+/* --- CINEMA PAGE --- */
 :root {
   --cinema-w: 1030px;
   --cinema-gutter: 2rem;
@@ -1414,10 +1390,6 @@ img {
   border-radius: 14px;
   overflow: hidden;
   min-height: 440px;
-  /* =========================================================================
-     [CINEMA HERO DEFAULT BACKGROUND - GLORIETTA 4]
-     Replace 'images/glorietta-4-cinema.avif' with any new Glorietta 4 photo file.
-     ========================================================================= */
   background-image:
     linear-gradient(
       to right,
@@ -1485,7 +1457,7 @@ img {
   color: #ffffff;
 }
 
-/* Date Selector Cards (Expanded evenly across full width) */
+/* Date Selector Cards */
 .date-picker {
   display: flex;
   gap: 0.85rem;
@@ -1577,7 +1549,7 @@ img {
   font-weight: 800;
 }
 
-/* Capsule Format Track (Matching Reference Pill Row) */
+/* Capsule Format Track */
 .cinema-format-track {
   display: flex;
   align-items: center;
@@ -1922,14 +1894,12 @@ img {
   }
 }
 
-/* ==========================================================================
-   EXPERIENCE PAGE STYLES & HCI MICRO-ANIMATIONS
-   ========================================================================== */
+/* ---- EXPERIENCE PAGE STYLES ---*/
 .experience-page {
   background-color: var(--bg);
 }
 
-/* Hero Section with Gold Radial Glow */
+/* Hero Section */
 .exp-hero {
   position: relative;
   background: radial-gradient(
@@ -1975,7 +1945,7 @@ img {
   margin: 0 auto 2.2rem;
 }
 
-/* Static Format Indicator Badges (Matching Reference Photo) */
+/* Static Format Indicator Badges */
 .exp-pill-badges {
   display: inline-flex;
   align-items: center;
@@ -2221,7 +2191,7 @@ img {
   filter: drop-shadow(0 2px 6px rgba(242, 201, 53, 0.4));
 }
 
-/* Call to Action Button */
+/* Call to Action */
 .exp-action-row {
   margin-top: auto;
 }
@@ -2302,7 +2272,7 @@ img {
   box-shadow: 0 8px 22px rgba(242, 201, 53, 0.45);
 }
 
-/* Responsive Adaptations for Experience Page */
+/* Mobile Experience Page */
 @media (max-width: 900px) {
   .exp-card,
   .exp-card--image-right {
@@ -2325,9 +2295,7 @@ img {
   }
 }
 
-/* ==========================================================================
-   CINEMA SEARCH & DIRECTORY VIEW (Search For Your Cinema)
-   ========================================================================== */
+/* --- CINEMA SEARCH & DIRECTORY VIEW --- */
 .cinema-search-section {
   padding: 3.5rem 1.5rem 1.5rem;
   max-width: 1100px;
@@ -2352,7 +2320,7 @@ img {
   margin-bottom: 2rem;
 }
 
-/* Big Search Filter Card */
+/* Search Filter Card */
 .cinema-filter-card {
   background: var(--bg-container);
   border: 1px solid var(--border-container);
@@ -2702,7 +2670,7 @@ img {
   font-size: 0.95rem;
 }
 
-/* Back to All Cinemas Breadcrumb Bar */
+/* Back to All Cinemas */
 .cinema-back-bar {
   background: #0e0e11;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -2758,9 +2726,7 @@ img {
   gap: 0.4rem;
 }
 
-/* =========================================================
-   WATCH TRAILER MODAL (Responsive YouTube Iframe Player)
-   ========================================================= */
+/* --- WATCH TRAILER MODAL --- */
 .bk-trailer-modal-overlay {
   position: fixed;
   inset: 0;
@@ -2872,14 +2838,9 @@ img {
   }
 }
 
-/* =============================================================
-   MOBILE HEADER & DRAWER
-   - .mob-header-triggers  : search + hamburger buttons in <header>
-   - .mob-drawer           : full-screen slide-in nav panel
-   Only the triggers are shown at ≤768 px; hidden on desktop.
-   ============================================================= */
+/* --- MOBILE HEADER & DRAWEr --- */
 
-/* ---- Mobile header hamburger button (placed beside logo, hidden by default on desktop) ---- */
+/* --- Mobile header hamburger button ---- */
 .mob-header-hamburger {
   display: none !important;
   align-items: center;
@@ -2896,7 +2857,7 @@ img {
   display: block;
 }
 
-/* ---- Mobile header trigger buttons (legacy container if referenced) ---- */
+/* ---- Mobile header trigger buttons ---- */
 .mob-header-triggers {
   display: none;
   align-items: center;
@@ -2928,7 +2889,7 @@ img {
   outline: none;
 }
 
-/* ---- Drawer panel ---- */
+/* --- Drawer panel --- */
 .mob-drawer {
   position: fixed;
   inset: 0;
@@ -2947,7 +2908,7 @@ img {
   transform: translateX(0);
 }
 
-/* ---- Drawer top bar ---- */
+/* --- Drawer top bar --- */
 .mob-drawer-header {
   display: flex;
   align-items: center;
@@ -3005,7 +2966,7 @@ img {
   outline: none;
 }
 
-/* ---- Drawer nav list ---- */
+/* --- Drawer nav list ---- */
 .mob-nav-list {
   list-style: none;
   margin: 0;
@@ -3056,7 +3017,7 @@ img {
   color: #f2c935;
 }
 
-/* ---- Inline search bar that appears below header on mobile ---- */
+/* ---- inline search bar that appears below header on mobile ---- */
 .mob-search-bar {
   display: none;
   position: sticky;
@@ -3122,7 +3083,7 @@ img {
   color: #ffffff;
 }
 
-/* ---- Mobile search results dropdown (compact below search bar) ---- */
+/* --- Mobile search results dropdown --- */
 .mob-search-results {
   display: none;
   position: absolute;
@@ -3198,11 +3159,10 @@ img {
   font-size: 0.8rem;
 }
 
-/* =============================================================
-   RESPONSIVE: show mobile triggers, hide desktop nav on ≤768px
-   ============================================================= */
+/* --- Mobile view (cant be seen on desktop) --- */
+
 @media (max-width: 768px) {
-  /* Show the hamburger on the left beside logo on mobile view only */
+  /* hamburger icon */
   .mob-header-hamburger {
     display: inline-flex !important;
   }
@@ -3212,7 +3172,7 @@ img {
     display: none !important;
   }
 
-  /* Keep header-actions visible on mobile (search widget + sign in / profile pill) */
+  /* search widget + sign in / profile  */
   .site-header .header-actions {
     display: flex !important;
     margin-left: auto;
@@ -3259,7 +3219,7 @@ img {
   }
 }
 
-/* Mobile search bar icon (moved from inline style) */
+/* Mobile search bar icon */
 .mob-search-bar > img {
   width: 18px;
   height: 18px;
@@ -3269,12 +3229,12 @@ img {
   opacity: 0.45;
 }
 
-/* Experience pill links (moved from inline style) */
+/* Experience pill links */
 .exp-pill-badge {
   text-decoration: none;
 }
 
-/* Mobile close button icons (moved from HTML width/height attributes) */
+/* Mobile close button icons */
 .mob-search-bar-close img,
 .mob-drawer-close-btn img {
   width: 14px;

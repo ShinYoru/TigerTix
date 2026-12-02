@@ -1511,3 +1511,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 })();
+
+// Make whole experience cards clickable to bring user to the filtered cinema page
+(function initExperienceCards() {
+  var cards = document.querySelectorAll(".exp-card");
+  if (!cards.length) return;
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a") || e.target.closest("button")) return;
+      var exp = card.getAttribute("data-exp-type") || card.id;
+      if (exp) {
+        window.location.href = "cinema.html?exp=" + encodeURIComponent(exp);
+      }
+    });
+  });
+})();

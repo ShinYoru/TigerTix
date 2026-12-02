@@ -26,7 +26,7 @@ main {
 }
 
 a {
-  color: inherit;
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -433,7 +433,7 @@ img {
     border-color 0.15s ease,
     transform 0.15s ease;
   text-align: left;
-  color: inherit;
+  color: #ffffff;
   width: 100%;
 }
 

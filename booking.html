@@ -6,10 +6,8 @@
     <title>Book Tickets | TigerTix</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="booking.css" />
     <link rel="stylesheet" href="auth-modal.css" />
@@ -48,7 +46,7 @@
               type="button"
               title="Search movies"
             >
-              <img src="images/magnifying.png" class="search-icon" />
+              <img alt="Search" src="images/magnifying.png" class="search-icon" />
             </button>
             <input
               type="text"
@@ -84,7 +82,7 @@
         <!-- SIGNED-IN STATE -->
         <div class="nav-user-area" id="navUserArea" aria-expanded="false">
           <div class="nav-avatar">
-            <img src="images/profile-icon.png" />
+            <img alt="Profile" src="images/profile-icon.png" />
           </div>
           <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
           <div class="nav-dropdown" id="navDropdown">
@@ -102,7 +100,7 @@
 
     <!-- MOBILE SEARCH BAR -->
     <div class="mob-search-bar" id="mobSearchBar">
-      <img src="images/magnifying.png" />
+      <img alt="Search" src="images/magnifying.png" />
       <input type="text" id="mobSearchInput" placeholder="Search movies..." />
       <button class="mob-search-bar-close" id="mobSearchBarClose" type="button">
         <img src="images/x-icon.png" alt="Close" />
@@ -124,18 +122,18 @@
       <ul class="mob-nav-list">
         <li class="mob-nav-item">
           <a href="index.html" class="mob-nav-link"
-            >Movies <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Movies <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="cinema.html" class="mob-nav-link"
-            >Cinema <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Cinema <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="experience.html" class="mob-nav-link"
             >Experience
-            <img src="images/chevron-right.png" class="mob-nav-chevron"
+            <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
       </ul>
@@ -184,7 +182,7 @@
                   id="bkOpenTrailerBtn"
                   type="button"
                 >
-                  <img src="images/play-icon.png" class="bk-play-icon" />
+                  <img alt="Play trailer" src="images/play-icon.png" class="bk-play-icon" />
                   Watch Trailer
                 </button>
               </div>
@@ -204,28 +202,28 @@
             <span class="bk-step-label">Cinema</span>
           </div>
           <div class="bk-step-arrow" data-after-step="1">
-            <img src="images/chevron-right.png" class="bk-step-chevron" />
+            <img alt="Next" src="images/chevron-right.png" class="bk-step-chevron" />
           </div>
           <div class="bk-step" data-step="2">
             <div class="bk-step-num">2</div>
             <span class="bk-step-label">Date &amp; Time</span>
           </div>
           <div class="bk-step-arrow" data-after-step="2">
-            <img src="images/chevron-right.png" class="bk-step-chevron" />
+            <img alt="Next" src="images/chevron-right.png" class="bk-step-chevron" />
           </div>
           <div class="bk-step" data-step="3">
             <div class="bk-step-num">3</div>
             <span class="bk-step-label">Seats</span>
           </div>
           <div class="bk-step-arrow" data-after-step="3">
-            <img src="images/chevron-right.png" class="bk-step-chevron" />
+            <img alt="Next" src="images/chevron-right.png" class="bk-step-chevron" />
           </div>
           <div class="bk-step" data-step="4">
             <div class="bk-step-num">4</div>
             <span class="bk-step-label">Payment</span>
           </div>
           <div class="bk-step-arrow" data-after-step="4">
-            <img src="images/chevron-right.png" class="bk-step-chevron" />
+            <img alt="Next" src="images/chevron-right.png" class="bk-step-chevron" />
           </div>
           <div class="bk-step" data-step="5">
             <div class="bk-step-num">5</div>
@@ -240,7 +238,7 @@
 
           <!-- Search Box -->
           <div class="bk-cinema-search-wrap">
-            <img src="images/magnifying.png" class="bk-search-ico" />
+            <img alt="Search" src="images/magnifying.png" class="bk-search-ico" />
             <input
               type="text"
               class="bk-cinema-search"
@@ -288,7 +286,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   Ayala Center, Makati City
                 </p>
                 <div class="bk-cinema-formats">
@@ -315,7 +313,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   Pasay City
                 </p>
                 <div class="bk-cinema-formats">
@@ -341,7 +339,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   Ortigas Avenue, Quezon City
                 </p>
                 <div class="bk-cinema-formats">
@@ -366,7 +364,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   Newport Blvd, Pasay City
                 </p>
                 <div class="bk-cinema-formats">
@@ -392,7 +390,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   9th Ave, Taguig City
                 </p>
                 <div class="bk-cinema-formats">
@@ -418,7 +416,7 @@
                   <div class="bk-cinema-radio-dot"></div>
                 </div>
                 <p class="bk-cinema-addr">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   North Avenue, Quezon City
                 </p>
                 <div class="bk-cinema-formats">
@@ -570,7 +568,7 @@
                       data-format="Regular"
                       data-time="11:30 AM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -582,7 +580,7 @@
                       data-format="Regular"
                       data-time="12:10 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -594,7 +592,7 @@
                       data-format="Regular"
                       data-time="2:35 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -606,7 +604,7 @@
                       data-format="Regular"
                       data-time="5:30 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -628,7 +626,7 @@
                       data-format="IMAX"
                       data-time="1:45 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -640,7 +638,7 @@
                       data-format="IMAX"
                       data-time="6:15 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -662,7 +660,7 @@
                       data-format="ScreenX"
                       data-time="7:30 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -674,7 +672,7 @@
                       data-format="ScreenX"
                       data-time="9:45 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -699,7 +697,7 @@
                       data-format="Director's Club"
                       data-time="7:30 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -711,7 +709,7 @@
                       data-format="Director's Club"
                       data-time="9:45 PM"
                     >
-                      <img
+                      <img alt="Selected showtime"
                         src="images/check-icon.png"
                         class="bk-time-check-ico"
                       />
@@ -823,7 +821,7 @@
             aria-atomic="true"
           >
             <div class="bk-pay-timer-icon-wrap">
-              <img src="images/timer-clock.png" class="bk-pay-timer-icon" />
+              <img alt="Timer" src="images/timer-clock.png" class="bk-pay-timer-icon" />
             </div>
             <div class="bk-pay-timer-content">
               <span class="bk-pay-timer-label"
@@ -915,15 +913,15 @@
                   <div class="bk-card-logos">
                     <!-- PayPal -->
                     <span class="bk-brand-badge paypal">
-                      <img src="images/paypal-logo.webp" />
+                      <img alt="PayPal" src="images/paypal-logo.webp" />
                     </span>
                     <!-- Mastercard -->
                     <span class="bk-brand-badge mastercard">
-                      <img src="images/mastercard-logo.webp" />
+                      <img alt="Mastercard" src="images/mastercard-logo.webp" />
                     </span>
                     <!-- VISA -->
                     <span class="bk-brand-badge visa">
-                      <img src="images/visa-logo.webp" />
+                      <img alt="Visa" src="images/visa-logo.webp" />
                     </span>
                   </div>
                 </div>
@@ -1063,7 +1061,7 @@
                     </div>
                   </div>
                   <div class="bk-wallet-security">
-                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <img alt="Secure payment" src="images/lock-icon.png" class="bk-lock-icon" />
                     <span
                       >You will sign in through GCash’s official website, where
                       your credentials will remain secure and
@@ -1123,7 +1121,7 @@
                     </div>
                   </div>
                   <div class="bk-wallet-security">
-                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <img alt="Secure payment" src="images/lock-icon.png" class="bk-lock-icon" />
                     <span
                       >You will sign in through Maya’s official website, where
                       your credentials will remain secure and
@@ -1187,7 +1185,7 @@
                     </div>
                   </div>
                   <div class="bk-wallet-security">
-                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <img alt="Secure payment" src="images/lock-icon.png" class="bk-lock-icon" />
                     <span
                       >You will sign in through GrabPay's official website,
                       where your credentials will remain secure and
@@ -1441,7 +1439,7 @@
         </div>
 
         <nav class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <ul>
             <li><a href="index.html">Movies</a></li>
             <li><a href="cinema.html">Cinema</a></li>
@@ -1450,7 +1448,7 @@
         </nav>
 
         <nav class="footer-col">
-          <h4>Customer Care</h4>
+          <h3>Customer Care</h3>
           <ul>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
@@ -1491,8 +1489,8 @@
       </div>
     </div>
 
-    <script src="cinema-data.js"></script>
-    <script src="booking.js"></script>
+    <script src="cinema-data.js" defer></script>
+    <script src="booking.js" defer></script>
 
     <!-- AUTH MODAL -->
     <div class="auth-overlay" id="authOverlay">
@@ -1500,7 +1498,7 @@
         <!-- Top bar -->
         <header class="auth-topbar">
           <a class="auth-topbar-brand" href="index.html">
-            <img src="images/logo.png" />
+            <img alt="TigerTix logo" src="images/logo.png" />
             <span>TIGER<span class="tix">TIX</span></span>
           </a>
           <button class="auth-close-btn" id="authCloseBtn" type="button">
@@ -1807,7 +1805,7 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="auth-modal.js"></script>
+    <script src="script.js" defer></script>
+    <script src="auth-modal.js" defer></script>
   </body>
 </html>

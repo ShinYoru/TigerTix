@@ -6,10 +6,8 @@
     <title>Account Settings | TigerTix</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="auth-modal.css" />
   </head>
@@ -47,7 +45,7 @@
               type="button"
               title="Search movies"
             >
-              <img src="images/magnifying.png" class="search-icon" />
+              <img alt="Search" src="images/magnifying.png" class="search-icon" />
             </button>
             <input
               type="text"
@@ -84,7 +82,7 @@
         <div class="nav-user-area" id="navUserArea">
           <!-- Yellow profile icon -->
           <div class="nav-avatar">
-            <img src="images/profile-icon.png" />
+            <img alt="Profile" src="images/profile-icon.png" />
           </div>
           <!-- Personalized greeting -->
           <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
@@ -107,7 +105,7 @@
 
     <!-- MOBILE SEARCH BAR -->
     <div class="mob-search-bar" id="mobSearchBar">
-      <img src="images/magnifying.png" />
+      <img alt="Search" src="images/magnifying.png" />
       <input type="text" id="mobSearchInput" placeholder="Search movies..." />
       <button class="mob-search-bar-close" id="mobSearchBarClose" type="button">
         <img src="images/x-icon.png" alt="Close" />
@@ -129,18 +127,18 @@
       <ul class="mob-nav-list">
         <li class="mob-nav-item">
           <a href="index.html" class="mob-nav-link"
-            >Movies <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Movies <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="cinema.html" class="mob-nav-link"
-            >Cinema <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Cinema <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="experience.html" class="mob-nav-link"
             >Experience
-            <img src="images/chevron-right.png" class="mob-nav-chevron"
+            <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
       </ul>
@@ -152,7 +150,7 @@
         <!-- ---- Sidebar ---- -->
         <aside class="acct-sidebar">
           <div class="acct-avatar-wrap">
-            <img src="images/profile-icon.png" />
+            <img alt="Profile" src="images/profile-icon.png" />
           </div>
           <p class="acct-sidebar-name" id="sidebarName">User</p>
           <p class="acct-sidebar-email" id="sidebarEmail">user@email.com</p>
@@ -440,7 +438,7 @@
           </div>
         </div>
         <nav class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <ul>
             <li><a href="index.html">Movies</a></li>
             <li><a href="cinema.html">Cinema</a></li>
@@ -448,7 +446,7 @@
           </ul>
         </nav>
         <nav class="footer-col">
-          <h4>Customer Care</h4>
+          <h3>Customer Care</h3>
           <ul>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
@@ -465,7 +463,7 @@
       <div class="auth-card">
         <header class="auth-topbar">
           <a class="auth-topbar-brand" href="index.html">
-            <img src="images/logo.png" />
+            <img alt="TigerTix logo" src="images/logo.png" />
             <span>TIGER<span class="tix">TIX</span></span>
           </a>
           <button class="auth-close-btn" id="authCloseBtn" type="button">
@@ -655,7 +653,7 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="auth-modal.js"></script>
+    <script src="script.js" defer></script>
+    <script src="auth-modal.js" defer></script>
   </body>
 </html>

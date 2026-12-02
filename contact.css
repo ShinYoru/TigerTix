@@ -105,7 +105,7 @@
 
 .contact-info-label {
   font-size: 0.8rem;
-  color: #71717a;
+  color: #8e8e98;
   font-weight: 500;
 }
 
@@ -178,7 +178,7 @@
 
 .contact-social-handle {
   font-size: 0.84rem;
-  color: #71717a;
+  color: #8e8e98;
   margin-top: 0.2rem;
 }
 
@@ -221,7 +221,7 @@
 
 .contact-input::placeholder,
 .contact-textarea::placeholder {
-  color: #52525b;
+  color: #8e8e98;
 }
 
 .contact-input:focus,

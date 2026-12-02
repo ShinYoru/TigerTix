@@ -228,7 +228,7 @@
 
 .auth-ticket-label {
   font-size: 0.6rem;
-  color: #71717a;
+  color: #8e8e98;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -279,7 +279,7 @@
   font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #71717a;
+  color: #8e8e98;
   background: transparent;
   border: none;
   border-radius: 999px;
@@ -357,7 +357,7 @@
 }
 
 .auth-input::placeholder {
-  color: #52525b;
+  color: #8e8e98;
 }
 
 .auth-input:focus {
@@ -391,7 +391,7 @@
 
 .auth-pwd-rules-title {
   font-size: 0.76rem;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 0.6rem;
 }
 
@@ -400,7 +400,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.77rem;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 0.4rem;
   transition: color 0.2s ease;
 }
@@ -494,7 +494,7 @@
 .auth-switch-prompt {
   text-align: center;
   font-size: 0.83rem;
-  color: #71717a;
+  color: #8e8e98;
 }
 
 .auth-switch-prompt button {
@@ -685,7 +685,7 @@
 
 .acct-sidebar-email {
   font-size: 0.75rem;
-  color: #71717a;
+  color: #8e8e98;
   text-align: center;
   margin-bottom: 1.2rem;
   word-break: break-all;
@@ -784,7 +784,7 @@
 }
 
 .acct-input::placeholder {
-  color: #52525b;
+  color: #8e8e98;
 }
 
 .acct-input:focus {
@@ -907,7 +907,7 @@
 
 .acct-info-label {
   font-size: 0.95rem;
-  color: #71717a;
+  color: #8e8e98;
   font-weight: 500;
 }
 
@@ -1008,7 +1008,7 @@
 }
 
 .acct-panel-subtitle {
-  color: #71717a;
+  color: #8e8e98;
   font-size: 0.88rem;
   margin-bottom: 1.2rem;
 }
@@ -1165,7 +1165,7 @@
 
 .acct-meta-label {
   font-size: 0.68rem;
-  color: #71717a;
+  color: #8e8e98;
 }
 
 .acct-meta-val {
@@ -1177,7 +1177,7 @@
 .acct-empty-bookings {
   padding: 3rem 1rem;
   text-align: center;
-  color: #71717a;
+  color: #8e8e98;
   font-size: 0.9rem;
 }
 
@@ -1219,7 +1219,7 @@
   align-items: center;
   justify-content: center;
   padding: 3rem 1rem;
-  color: #52525b;
+  color: #8e8e98;
   font-size: 0.9rem;
   text-align: center;
   gap: 0.6rem;
@@ -1313,7 +1313,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #71717a;
+  color: #8e8e98;
   display: flex;
   align-items: center;
   justify-content: center;

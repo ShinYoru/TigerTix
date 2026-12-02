@@ -6,10 +6,9 @@
     <title>Tigertix</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="preload" as="image" href="images/toy-story-5-slide.jpeg" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="auth-modal.css" />
   </head>
@@ -48,7 +47,7 @@
               title="Search movies"
             >
               <!-- Search Magnifying Glass -->
-              <img src="images/magnifying.png" class="search-icon" />
+              <img alt="search" src="images/magnifying.png" class="search-icon" />
             </button>
             <input
               type="text"
@@ -86,7 +85,7 @@
         <div class="nav-user-area" id="navUserArea">
           <!-- User Profile Avatar -->
           <div class="nav-avatar">
-            <img src="images/profile-icon.png" />
+            <img alt="profile" src="images/profile-icon.png" />
           </div>
           <span class="nav-greeting" id="navGreeting">Hi, User!</span>
 
@@ -107,7 +106,7 @@
     <!-- MOBILE SEARCH BAR -->
     <div class="mob-search-bar" id="mobSearchBar">
       <!-- Mobile Search Magnifying Glass -->
-      <img src="images/magnifying.png" />
+      <img alt="search" src="images/magnifying.png" />
       <input type="text" id="mobSearchInput" placeholder="Search movies..." />
       <button class="mob-search-bar-close" id="mobSearchBarClose" type="button">
         <img src="images/x-icon.png" alt="Close" />
@@ -129,18 +128,18 @@
       <ul class="mob-nav-list">
         <li class="mob-nav-item">
           <a href="index.html" class="mob-nav-link active"
-            >Movies <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Movies <img alt="chevron" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="cinema.html" class="mob-nav-link"
-            >Cinema <img src="images/chevron-right.png" class="mob-nav-chevron"
+            >Cinema <img alt="chevron" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
         <li class="mob-nav-item">
           <a href="experience.html" class="mob-nav-link"
             >Experience
-            <img src="images/chevron-right.png" class="mob-nav-chevron"
+            <img alt="chevron" src="images/chevron-right.png" class="mob-nav-chevron"
           /></a>
         </li>
       </ul>
@@ -152,7 +151,7 @@
         <div class="hero-stage">
           <!-- SLIDE 1 of 5 -->
           <article class="hero-slide">
-            <img src="images/toy-story-5-slide.jpeg" />
+            <img alt="Toy Story 5" src="images/toy-story-5-slide.jpeg" fetchpriority="high" />
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -197,7 +196,7 @@
           <!-- SLIDE 2 of 5 -->
           <article class="hero-slide">
             <!-- [SLIDE 2 IMAGE] -->
-            <img src="images/2-valid-ids-slide.jpg" />
+            <img alt="2 Valid IDs" src="images/2-valid-ids-slide.jpg" />
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -243,7 +242,7 @@
           <!-- SLIDE 3 of 5 -->
           <article class="hero-slide">
             <!-- [SLIDE 3 IMAGE] -->
-            <img src="images/the-odyssey-slide.jpeg" />
+            <img alt="The Odyssey" src="images/the-odyssey-slide.jpeg" />
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -289,7 +288,7 @@
           <!-- SLIDE 4 of 5 -->
           <article class="hero-slide">
             <!-- [SLIDE 4 IMAGE] -->
-            <img src="images/the-wicked-slide.jpeg" />
+            <img alt="Wicked: For Good" src="images/the-wicked-slide.jpeg" />
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -335,7 +334,7 @@
           <!-- SLIDE 5 of 5 -->
           <article class="hero-slide">
             <!-- [SLIDE 5 IMAGE] -->
-            <img src="images/spiderman-slide.jpeg" />
+            <img alt="Spider-Man: Brand New Day" src="images/spiderman-slide.jpeg" />
             <div class="hero-overlay"></div>
 
             <div class="hero-content">
@@ -400,11 +399,11 @@
           <!-- Slide dots -->
           <div class="hero-controls">
             <div class="hero-dots">
-              <button type="button" class="hero-dot"></button>
-              <button type="button" class="hero-dot"></button>
-              <button type="button" class="hero-dot"></button>
-              <button type="button" class="hero-dot"></button>
-              <button type="button" class="hero-dot"></button>
+              <button type="button" class="hero-dot" aria-label="Go to slide 1"></button>
+              <button type="button" class="hero-dot" aria-label="Go to slide 2"></button>
+              <button type="button" class="hero-dot" aria-label="Go to slide 3"></button>
+              <button type="button" class="hero-dot" aria-label="Go to slide 4"></button>
+              <button type="button" class="hero-dot" aria-label="Go to slide 5"></button>
             </div>
           </div>
         </div>
@@ -429,7 +428,7 @@
         <!-- NOW SHOWING -->
         <div class="movie-grid panel-now">
           <article class="movie-card">
-            <img src="images/2-valid-ids.jpeg" alt="2 Valid IDs poster" />
+            <img src="images/2-valid-ids.jpeg" alt="2 Valid IDs poster" loading="lazy" />
             <div class="movie-info">
               <!-- TITLE: Movie title goes here -->
               <h3 class="movie-title">
@@ -445,7 +444,7 @@
           </article>
 
           <article class="movie-card">
-            <img src="images/the-odyssey.jpg" alt="The Odyssey poster" />
+            <img src="images/the-odyssey.jpg" alt="The Odyssey poster" loading="lazy" />
             <div class="movie-info">
               <!-- TITLE -->
               <h3 class="movie-title">
@@ -461,7 +460,7 @@
           </article>
 
           <article class="movie-card">
-            <img src="images/toystory-5.jpg" alt="Toy Story 5 poster" />
+            <img src="images/toystory-5.jpg" alt="Toy Story 5 poster" loading="lazy" />
             <div class="movie-info">
               <!-- TITLE -->
               <h3 class="movie-title">
@@ -480,7 +479,7 @@
         <!-- COMING SOON -->
         <div class="movie-grid panel-soon">
           <article class="movie-card">
-            <img src="images/wicked.jpeg" alt="Wicked: For Good poster" />
+            <img src="images/wicked.jpeg" alt="Wicked: For Good poster" loading="lazy" />
             <div class="movie-info">
               <!-- TITLE -->
               <h3 class="movie-title">
@@ -496,7 +495,7 @@
           </article>
 
           <article class="movie-card">
-            <img src="images/moana.jpeg" alt="Moana poster" />
+            <img src="images/moana.jpeg" alt="Moana poster" loading="lazy" />
             <div class="movie-info">
               <!-- TITLE -->
               <h3 class="movie-title">Moana <span class="badge">PG</span></h3>
@@ -559,7 +558,7 @@
         </div>
 
         <nav class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <ul>
             <li><a href="index.html">Movies</a></li>
             <li><a href="cinema.html">Cinema</a></li>
@@ -568,7 +567,7 @@
         </nav>
 
         <nav class="footer-col">
-          <h4>Customer Care</h4>
+          <h3>Customer Care</h3>
           <ul>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
@@ -608,7 +607,7 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
     <!-- AUTH MODAL -->
     <div class="auth-overlay" id="authOverlay">
@@ -616,7 +615,7 @@
         <!-- Top bar -->
         <header class="auth-topbar">
           <a class="auth-topbar-brand" href="index.html">
-            <img src="images/logo.png" />
+            <img alt="TigerTix logo" src="images/logo.png" />
             <span>TIGER<span class="tix">TIX</span></span>
           </a>
           <button class="auth-close-btn" id="authCloseBtn" type="button">
@@ -846,6 +845,6 @@
         </div>
       </div>
     </div>
-    <script src="auth-modal.js"></script>
+    <script src="auth-modal.js" defer></script>
   </body>
 </html>

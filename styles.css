@@ -308,8 +308,8 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   margin-right: 0.3rem;
   background: transparent;
@@ -604,7 +604,7 @@ img {
   border: 1px dashed #3a3a3a;
 }
 
-.grid-search-empty h4 {
+.grid-search-empty h3 {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
@@ -908,23 +908,25 @@ img {
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.6);
-  padding: 0.45rem 0.9rem;
+  padding: 0 0.5rem;
   border-radius: 999px;
 }
 
 .hero-dots {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
 }
 
+/* 6px visible dot inside a 24px touch target */
 .hero-dot {
+  box-sizing: content-box;
   width: 6px;
   height: 6px;
-  padding: 0;
+  padding: 9px;
+  background-clip: content-box;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
   transition:
     width 0.3s ease,
@@ -932,12 +934,12 @@ img {
 }
 
 .hero-dot:hover {
-  background: #fff;
+  background-color: #fff;
 }
 
 .hero-dot.is-active {
   width: 22px;
-  background: #f2c935;
+  background-color: #f2c935;
 }
 
 .hero-dot:focus-visible {
@@ -1103,7 +1105,7 @@ img {
   display: block;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   font-size: 0.75rem;
   font-weight: 700;
   margin-bottom: 1.1rem;
@@ -1697,7 +1699,7 @@ img {
 
 .cinema-movie-cast {
   font-size: 0.72rem;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 1.6rem;
   line-height: 1.45;
 }
@@ -1833,7 +1835,7 @@ img {
   }
 }
 
-.booking-toast-info h4 {
+.booking-toast-info h3 {
   font-size: 0.82rem;
   font-weight: 700;
   color: #ffffff;
@@ -1874,7 +1876,7 @@ img {
 .booking-toast-close {
   background: none;
   border: none;
-  color: #71717a;
+  color: #8e8e98;
   cursor: pointer;
   padding: 0.2rem;
   font-size: 1.1rem;
@@ -2362,7 +2364,7 @@ img {
 }
 
 .cinema-search-bar input::placeholder {
-  color: #52525b;
+  color: #8e8e98;
 }
 
 .cinema-clear-btn {
@@ -2941,7 +2943,7 @@ img {
   color: #ffffff;
   font-size: 1.3rem;
   line-height: 1;
-  padding: 0.3rem 0.5rem;
+  padding: 0.4rem 0.5rem;
   border-radius: 6px;
   transition:
     color 0.2s,
@@ -3054,7 +3056,7 @@ img {
 }
 
 .mob-search-bar input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .mob-search-bar-close {
@@ -3063,7 +3065,7 @@ img {
   color: rgba(255, 255, 255, 0.5);
   font-size: 1.1rem;
   cursor: pointer;
-  padding: 0.3rem;
+  padding: 0.4rem;
   border-radius: 4px;
   flex-shrink: 0;
   transition: color 0.2s;
@@ -3138,14 +3140,14 @@ img {
 
 .mob-search-result-meta {
   font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   margin-top: 0.1rem;
 }
 
 .mob-search-no-results {
   padding: 0.9rem 1rem;
   text-align: center;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.8rem;
 }
 

@@ -7,8 +7,8 @@
   <title>Cinema | TigerTix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="auth-modal.css" />
 </head>
@@ -37,7 +37,7 @@
       <div class="search-widget" id="searchWidget">
         <div class="search-pill" id="searchPill">
           <button class="search-btn" id="searchBtn" type="button" title="Search movies">
-            <img src="images/magnifying.png" class="search-icon" />
+            <img alt="Search" src="images/magnifying.png" class="search-icon" />
           </button>
           <input type="text" class="search-input" id="searchInput" placeholder="Search movies..." />
           <button class="search-clear" id="searchClear" type="button" title="Clear">
@@ -61,7 +61,7 @@
       <!-- SIGNED-IN STATE -->
       <div class="nav-user-area" id="navUserArea">
         <div class="nav-avatar">
-          <img src="images/profile-icon.png" />
+          <img alt="profile" src="images/profile-icon.png" />
         </div>
         <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
         <div class="nav-dropdown" id="navDropdown">
@@ -77,7 +77,7 @@
 
   <!-- MOBILE SEARCH BAR -->
   <div class="mob-search-bar" id="mobSearchBar">
-    <img src="images/magnifying.png" />
+    <img alt="Search" src="images/magnifying.png" />
     <input type="text" id="mobSearchInput" placeholder="Search movies..." />
     <button class="mob-search-bar-close" id="mobSearchBarClose" type="button">
       <img src="images/x-icon.png" alt="Close" />
@@ -99,15 +99,15 @@
     <ul class="mob-nav-list">
       <li class="mob-nav-item">
         <a href="index.html" class="mob-nav-link">Movies
-          <img src="images/chevron-right.png" class="mob-nav-chevron" /></a>
+          <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron" /></a>
       </li>
       <li class="mob-nav-item">
         <a href="cinema.html" class="mob-nav-link active">Cinema
-          <img src="images/chevron-right.png" class="mob-nav-chevron" /></a>
+          <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron" /></a>
       </li>
       <li class="mob-nav-item">
         <a href="experience.html" class="mob-nav-link">Experience
-          <img src="images/chevron-right.png" class="mob-nav-chevron" /></a>
+          <img alt="Next" src="images/chevron-right.png" class="mob-nav-chevron" /></a>
       </li>
     </ul>
   </div>
@@ -126,7 +126,7 @@
           <div class="cinema-filter-card">
             <!-- Search Input -->
             <div class="cinema-search-bar">
-              <img src="images/magnifying.png" class="cinema-search-icon" />
+              <img alt="Search" src="images/magnifying.png" class="cinema-search-icon" />
               <input type="text" id="cinemaLocationSearch" placeholder="Search city, area or location" />
               <button type="button" id="cinemaSearchClear" class="cinema-clear-btn" hidden>
                 &times;
@@ -210,9 +210,9 @@
                 <img src="images/glorietta-4-cinema.avif" alt="Glorietta 4 Cinema Hall" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">Glorietta 4</h3>
+                <h2 class="cinema-card-name">Glorietta 4</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>Ayala Center, Makati City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -229,12 +229,12 @@
             <!-- 2. SM Mall of Asia -->
             <article class="cinema-card" data-id="moa" data-city="Pasay" data-formats="regular imax">
               <div class="cinema-card-media">
-                <img src="images/moa-cinema.png" alt="SM Mall of Asia Cinema" class="cinema-card-img" />
+                <img src="images/moa-cinema.jpg" alt="SM Mall of Asia Cinema" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">SM Mall of Asia</h3>
+                <h2 class="cinema-card-name">SM Mall of Asia</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>Pasay City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -253,9 +253,9 @@
                 <img src="images/robinsons-cinema.jpeg" alt="Robinsons Galleria Cinema" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">Robinsons Galleria</h3>
+                <h2 class="cinema-card-name">Robinsons Galleria</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>Ortigas Avenue, Quezon City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -270,12 +270,12 @@
             <!-- 4. Newport Mall -->
             <article class="cinema-card" data-id="newport" data-city="Pasay" data-formats="regular directors-club">
               <div class="cinema-card-media">
-                <img src="images/newport-cinema.png" alt="Newport Mall Cinema" class="cinema-card-img" />
+                <img src="images/newport-cinema.jpg" alt="Newport Mall Cinema" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">Newport Mall</h3>
+                <h2 class="cinema-card-name">Newport Mall</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>Newport Blvd, Pasay City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -291,12 +291,12 @@
             <!-- 5. Uptown Mall -->
             <article class="cinema-card" data-id="uptown" data-city="Taguig" data-formats="regular screenx">
               <div class="cinema-card-media">
-                <img src="images/uptown-cinema.png" alt="Uptown Mall Cinema" class="cinema-card-img" />
+                <img src="images/uptown-cinema.jpg" alt="Uptown Mall Cinema" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">Uptown Mall</h3>
+                <h2 class="cinema-card-name">Uptown Mall</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>9th Ave, Taguig City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -312,12 +312,12 @@
             <!-- 6. SM City North Edsa -->
             <article class="cinema-card" data-id="north-edsa" data-city="Quezon City" data-formats="regular imax">
               <div class="cinema-card-media">
-                <img src="images/sm-north-cinema.png" alt="SM City North Edsa Cinema" class="cinema-card-img" />
+                <img src="images/sm-north-cinema.jpg" alt="SM City North Edsa Cinema" class="cinema-card-img" />
               </div>
               <div class="cinema-card-body">
-                <h3 class="cinema-card-name">SM City North Edsa</h3>
+                <h2 class="cinema-card-name">SM City North Edsa</h2>
                 <p class="cinema-card-address">
-                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  <img alt="Location" src="images/pin.png" class="cinema-pin-icon" />
                   <span>North Avenue, Quezon City</span>
                 </p>
                 <div class="cinema-card-tags">
@@ -348,7 +348,7 @@
       <div class="cinema-back-bar">
         <div class="cinema-back-container">
           <button type="button" class="cinema-back-btn" id="cinemaBackBtn">
-            <img src="images/back-cinema.png" />
+            <img alt="Back" src="images/back-cinema.png" />
             <span>Back to All Cinemas</span>
           </button>
         </div>
@@ -461,7 +461,7 @@
       </div>
 
       <nav class="footer-col">
-        <h4>Categories</h4>
+        <h3>Categories</h3>
         <ul>
           <li><a href="index.html">Movies</a></li>
           <li><a href="cinema.html">Cinema</a></li>
@@ -470,7 +470,7 @@
       </nav>
 
       <nav class="footer-col">
-        <h4>Customer Care</h4>
+        <h3>Customer Care</h3>
         <ul>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
@@ -500,15 +500,15 @@
     </div>
   </div>
 
-  <script src="cinema-data.js"></script>
-  <script src="script.js"></script>
+  <script src="cinema-data.js" defer></script>
+  <script src="script.js" defer></script>
   <!-- AUTH MODAL -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-card">
       <!-- Top bar -->
       <header class="auth-topbar">
         <a class="auth-topbar-brand" href="index.html">
-          <img src="images/logo.png" />
+          <img alt="TigerTix logo" src="images/logo.png" />
           <span>TIGER<span class="tix">TIX</span></span>
         </a>
         <button class="auth-close-btn" id="authCloseBtn" type="button">
@@ -674,7 +674,7 @@
     </div>
   </div>
 
-  <script src="auth-modal.js"></script>
+  <script src="auth-modal.js" defer></script>
 </body>
 
 </html>

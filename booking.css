@@ -176,7 +176,7 @@
   border-radius: 50%;
   background: transparent;
   border: 1.5px solid rgba(255, 255, 255, 0.16);
-  color: #71717a;
+  color: #8e8e98;
   font-size: 0.76rem;
   font-weight: 700;
   display: flex;
@@ -272,7 +272,7 @@
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #71717a;
+  color: #8e8e98;
   pointer-events: none;
 }
 
@@ -297,7 +297,7 @@
 }
 
 .bk-cinema-search::placeholder {
-  color: #52525b;
+  color: #8e8e98;
 }
 
 /* City Pills */
@@ -357,7 +357,7 @@
 
 .bk-cinema-count {
   font-size: 0.74rem;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 1rem;
 }
 
@@ -1451,7 +1451,7 @@
 }
 
 .bk-form-input::placeholder {
-  color: #4a4a58;
+  color: #8e8e98;
 }
 
 /* --- Wallet Payment ---  */
@@ -1699,7 +1699,7 @@
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 0.3rem;
   text-transform: uppercase;
 }
@@ -1874,7 +1874,7 @@
 .bk-pass-engine-tag {
   font-family: "Montserrat", sans-serif;
   font-size: 0.62rem;
-  color: #71717a;
+  color: #8e8e98;
   line-height: 1.35;
 }
 
@@ -2040,7 +2040,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #71717a;
+  color: #8e8e98;
   margin-bottom: 0.1rem;
 }
 
@@ -2381,7 +2381,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #71717a;
+  color: #8e8e98;
   display: flex;
   align-items: center;
   justify-content: center;

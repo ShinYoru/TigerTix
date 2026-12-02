@@ -14,9 +14,9 @@
 </head>
 
 <body>
-  <!-- ================= HEADER ================= -->
+  <!-- HEADER -->
   <header class="site-header">
-    <!-- Hamburger menu button placed on the left side beside logo -->
+    <!-- Hamburger menu -->
     <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button">
       <img src="images/hamburger.png" alt="Menu" />
     </button>
@@ -58,7 +58,7 @@
       <!-- GUEST STATE -->
       <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
-      <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
+      <!-- SIGNED-IN STATE -->
       <div class="nav-user-area" id="navUserArea">
         <div class="nav-avatar">
           <img src="images/profile-icon.png" />
@@ -75,7 +75,7 @@
     </div>
   </header>
 
-  <!-- ===== MOBILE SEARCH BAR ===== -->
+  <!-- MOBILE SEARCH BAR -->
   <div class="mob-search-bar" id="mobSearchBar">
     <img src="images/magnifying.png" />
     <input type="text" id="mobSearchInput" placeholder="Search movies..." />
@@ -85,7 +85,7 @@
     <div class="mob-search-results" id="mobSearchResults"></div>
   </div>
 
-  <!-- ===== MOBILE DRAWER ===== -->
+  <!-- MOBILE DRAWER -->
   <div class="mob-drawer" id="mobDrawer">
     <div class="mob-drawer-header">
       <a href="index.html" class="mob-drawer-brand">
@@ -113,7 +113,7 @@
   </div>
 
   <main>
-    <!-- ================= CINEMA DIRECTORY VIEW (Search & Grid) ================= -->
+    <!-- CINEMA DIRECTORY VIEW -->
     <div id="cinemaDirectoryView">
       <section class="cinema-search-section">
         <div class="cinema-search-container">
@@ -133,7 +133,7 @@
               </button>
             </div>
 
-            <!-- City Filter Pills -->
+            <!-- City Filter  -->
             <div class="cinema-filter-row">
               <span class="cinema-filter-label">CITY</span>
               <div class="cinema-filter-pills" id="cityFilterPills">
@@ -162,7 +162,7 @@
               </select>
             </div>
 
-            <!-- Experience Filter Pills -->
+            <!-- Experience Filter -->
             <div class="cinema-filter-row">
               <span class="cinema-filter-label">EXPERIENCE</span>
               <div class="cinema-filter-pills" id="expFilterPills">
@@ -342,7 +342,7 @@
       </section>
     </div>
 
-    <!-- ================= CINEMA DETAIL VIEW (Selected Cinema Showtimes) ================= -->
+    <!-- CINEMA DETAIL VIEW -->
     <div id="cinemaDetailView" hidden>
       <!-- Back to All Cinemas Breadcrumb Bar -->
       <div class="cinema-back-bar">
@@ -375,11 +375,11 @@
         </div>
       </section>
 
-      <!-- ================= SHOWTIMES SECTION ================= -->
+      <!-- SHOWTIMES SECTION -->
       <section class="cinema-showtimes">
         <h2 class="showtimes-heading">Showtimes</h2>
 
-        <!-- Date Selector (Expanded evenly across grid matching reference) -->
+        <!-- Date Selector -->
         <div class="date-picker date-picker--expanded">
           <button type="button" class="date-card is-active" data-date="Today 29">
             <span class="date-label">Today</span>
@@ -411,7 +411,7 @@
           </button>
         </div>
 
-        <!-- Format Filter Capsule Track (Matching Date & Time Experience bar) -->
+        <!-- Format Filter Capsule Track -->
         <div class="cinema-format-track" id="cinemaFormatTrack">
           <button type="button" class="cinema-fmt-btn is-active" data-format="all">
             <span class="cinema-fmt-txt">Experience</span>
@@ -437,7 +437,7 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand">
@@ -483,7 +483,7 @@
     </div>
   </footer>
 
-  <!-- ================= WATCH TRAILER MODAL ================= -->
+  <!-- WATCH TRAILER MODAL -->
   <div class="bk-trailer-modal-overlay" id="bkTrailerModal">
     <div class="bk-trailer-modal-dialog">
       <div class="bk-trailer-video-wrap">
@@ -502,7 +502,7 @@
 
   <script src="cinema-data.js"></script>
   <script src="script.js"></script>
-  <!-- ===== AUTH MODAL ===== -->
+  <!-- AUTH MODAL -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-card">
       <!-- Top bar -->
@@ -670,13 +670,9 @@
             </form>
           </div>
         </div>
-        <!-- /.auth-form-panel -->
       </div>
-      <!-- /.auth-body -->
     </div>
-    <!-- /.auth-card -->
   </div>
-  <!-- /.auth-overlay -->
 
   <script src="auth-modal.js"></script>
 </body>

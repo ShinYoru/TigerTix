@@ -76,7 +76,10 @@ img {
   border-radius: 999px;
   border: 1.5px solid var(--accent);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
   text-align: center;
 }
 
@@ -243,7 +246,8 @@ img {
   border: 1.5px solid transparent;
   background: transparent;
   overflow: hidden;
-  transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s ease,
     background-color 0.25s ease,
     box-shadow 0.25s ease;
@@ -268,7 +272,9 @@ img {
   height: 28px;
   padding: 0;
   flex-shrink: 0;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .search-btn:hover {
@@ -301,7 +307,9 @@ img {
   opacity: 0;
   transform: translateX(-12px);
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.22s ease,
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .search-widget.is-open .search-input {
@@ -333,7 +341,11 @@ img {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.7);
-  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .search-clear:hover {
@@ -364,7 +376,9 @@ img {
   background: #171717;
   border: 1px solid rgba(242, 201, 53, 0.35);
   border-radius: 14px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 16px rgba(242, 201, 53, 0.1);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.8),
+    0 0 16px rgba(242, 201, 53, 0.1);
   padding: 0.6rem;
   z-index: 100;
   overflow: hidden;
@@ -440,7 +454,10 @@ img {
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
   text-align: left;
   color: inherit;
   width: 100%;
@@ -540,7 +557,9 @@ img {
   border-radius: 999px;
   border: 1px solid var(--accent);
   background: transparent;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .search-item:hover .search-item-action {
@@ -683,7 +702,9 @@ img {
 
 .hero-stage.is-dragging .hero-slide {
   transition: none !important;
-  transform: translateX(calc(var(--d, 0) * (var(--slide-w) + var(--gap)) + var(--drag-x, 0px)));
+  transform: translateX(
+    calc(var(--d, 0) * (var(--slide-w) + var(--gap)) + var(--drag-x, 0px))
+  );
 }
 
 /* ================= HERO ARROWS (FLASH ON HOVER) =================
@@ -703,7 +724,11 @@ img {
   opacity: 0;
   pointer-events: none;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
-  transition: color 0.2s ease, transform 0.2s ease, opacity 0.25s ease, filter 0.2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.25s ease,
+    filter 0.2s ease;
 }
 
 /* Positioned directly in the middle of the gap between the center slide and left/right slides */
@@ -726,7 +751,10 @@ img {
 }
 
 .hero-arrow--next {
-  left: min(calc(100% - 1.25rem), calc(50% + (var(--slide-w) / 2) + (var(--gap) / 2)));
+  left: min(
+    calc(100% - 1.25rem),
+    calc(50% + (var(--slide-w) / 2) + (var(--gap) / 2))
+  );
   transform: translate(-50%, -50%);
 }
 
@@ -831,7 +859,8 @@ img {
   opacity: 0.55;
   filter: brightness(0.6);
   cursor: pointer;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+  transition:
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.6s ease,
     filter 0.6s ease;
 }
@@ -867,7 +896,12 @@ img {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%);
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
   pointer-events: none;
 }
 
@@ -944,7 +978,9 @@ img {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.5);
   cursor: pointer;
-  transition: width 0.3s ease, background 0.3s ease;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
 }
 
 .hero-dot:hover {
@@ -994,14 +1030,14 @@ img {
 }
 
 /* Active tab styling (CSS-only tabs) */
-#tab-now:checked~.tabs .tab-now,
-#tab-soon:checked~.tabs .tab-soon {
+#tab-now:checked ~ .tabs .tab-now,
+#tab-soon:checked ~ .tabs .tab-soon {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
-#tab-now:focus-visible~.tabs .tab-now,
-#tab-soon:focus-visible~.tabs .tab-soon {
+#tab-now:focus-visible ~ .tabs .tab-now,
+#tab-soon:focus-visible ~ .tabs .tab-soon {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -1015,8 +1051,8 @@ img {
   margin: 0 auto;
 }
 
-#tab-now:checked~.panel-now,
-#tab-soon:checked~.panel-soon {
+#tab-now:checked ~ .panel-now,
+#tab-soon:checked ~ .panel-soon {
   display: grid;
 }
 
@@ -1024,7 +1060,9 @@ img {
   background: var(--bg-card);
   border-radius: var(--radius);
   padding: 1rem 1rem 1.2rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
   cursor: pointer;
 }
 
@@ -1381,9 +1419,19 @@ img {
      Replace 'images/glorietta-4-cinema.avif' with any new Glorietta 4 photo file.
      ========================================================================= */
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.35) 100%),
-    linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 80%),
-    url('images/glorietta-4-cinema.avif');
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.75) 45%,
+      rgba(0, 0, 0, 0.35) 100%
+    ),
+    linear-gradient(
+      to top,
+      #000000 0%,
+      rgba(0, 0, 0, 0.7) 40%,
+      transparent 80%
+    ),
+    url("images/glorietta-4-cinema.avif");
   background-size: cover;
   background-position: center 55%;
   background-repeat: no-repeat;
@@ -1793,7 +1841,9 @@ img {
   border: 1px solid var(--accent);
   border-radius: 14px;
   padding: 1rem 1.4rem;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 20px rgba(242, 201, 53, 0.15);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(242, 201, 53, 0.15);
   display: flex;
   align-items: center;
   gap: 1.2rem;
@@ -1840,7 +1890,9 @@ img {
   border-radius: 999px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   white-space: nowrap;
 }
 
@@ -1880,7 +1932,12 @@ img {
 /* Hero Section with Gold Radial Glow */
 .exp-hero {
   position: relative;
-  background: radial-gradient(85% 65% at 50% 0%, rgba(242, 201, 53, 0.16) 0%, rgba(20, 18, 12, 0.45) 55%, var(--bg) 100%);
+  background: radial-gradient(
+    85% 65% at 50% 0%,
+    rgba(242, 201, 53, 0.16) 0%,
+    rgba(20, 18, 12, 0.45) 55%,
+    var(--bg) 100%
+  );
   padding: 4.8rem 1.5rem 3.5rem;
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -1942,7 +1999,12 @@ img {
   letter-spacing: 0.01em;
   user-select: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2036,7 +2098,9 @@ img {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   scroll-margin-top: 6rem;
   cursor: pointer;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
 }
 
 .exp-card:last-of-type {
@@ -2060,12 +2124,17 @@ img {
   background: #18181b;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .exp-card:hover .exp-card-img-wrap {
   transform: translateY(-4px) scale(1.015);
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(242, 201, 53, 0.08);
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.75),
+    0 0 25px rgba(242, 201, 53, 0.08);
   border-color: rgba(242, 201, 53, 0.3);
 }
 
@@ -2235,7 +2304,6 @@ img {
 
 /* Responsive Adaptations for Experience Page */
 @media (max-width: 900px) {
-
   .exp-card,
   .exp-card--image-right {
     grid-template-columns: 1fr;
@@ -2482,14 +2550,19 @@ img {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 .cinema-card:hover {
   transform: translateY(-4px);
   border-color: rgba(242, 201, 53, 0.35);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(242, 201, 53, 0.08);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.65),
+    0 0 20px rgba(242, 201, 53, 0.08);
 }
 
 .cinema-card.is-filtered-out {
@@ -2715,7 +2788,9 @@ img {
   background: #18191c;
   border-radius: 22px;
   border: 1.5px solid #282930;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(242, 201, 53, 0.08);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(242, 201, 53, 0.08);
   overflow: hidden;
   transform: scale(0.94);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2753,7 +2828,7 @@ img {
 }
 
 .bk-trailer-title-txt {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
@@ -2766,7 +2841,7 @@ img {
   color: var(--accent);
   border-radius: 9999px;
   padding: 0.38rem 1.35rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -2840,7 +2915,9 @@ img {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
   line-height: 1;
 }
 
@@ -2897,7 +2974,7 @@ img {
 
 .mob-drawer-brand-text {
   font-weight: 800;
-  font-size: 1.0rem;
+  font-size: 1rem;
   letter-spacing: 0.04em;
   color: #ffffff;
 }
@@ -2915,7 +2992,9 @@ img {
   line-height: 1;
   padding: 0.3rem 0.5rem;
   border-radius: 6px;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
   flex-shrink: 0;
 }
 
@@ -3123,7 +3202,6 @@ img {
    RESPONSIVE: show mobile triggers, hide desktop nav on ≤768px
    ============================================================= */
 @media (max-width: 768px) {
-
   /* Show the hamburger on the left beside logo on mobile view only */
   .mob-header-hamburger {
     display: inline-flex !important;

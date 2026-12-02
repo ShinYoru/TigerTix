@@ -4,16 +4,6 @@
    ========================================================== */
 
 /* ---- Page width mirror (same as cinema/landing) ---- */
-:root {
-  --bk-w: 980px;
-  --bk-gutter: 2.2rem;
-  --accent: #f2c935;
-  --bg-dark: #070709;
-  --bg-container: #1b1b22;
-  --bg-container-elevated: #22222a;
-  --border-container: rgba(255, 255, 255, 0.11);
-}
-
 /* =========================================================
    MOVIE HERO BANNER (top of booking page)
    ========================================================= */
@@ -40,9 +30,9 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: calc(var(--bk-w) + var(--bk-gutter) * 2);
+  max-width: calc(980px + 4.4rem);
   margin: 0 auto;
-  padding: 2rem var(--bk-gutter) 2.2rem;
+  padding: 2rem 2.2rem 2.2rem;
 }
 
 .bk-eyebrow {
@@ -51,7 +41,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: #f2c935;
   margin-bottom: 0.9rem;
 }
 
@@ -141,9 +131,9 @@
    BOOKING FLOW SECTION
    ========================================================= */
 .bk-flow-section {
-  max-width: calc(var(--bk-w) + var(--bk-gutter) * 2);
+  max-width: calc(980px + 4.4rem);
   margin: 0 auto;
-  padding: 2.4rem var(--bk-gutter) 10rem;
+  padding: 2.4rem 2.2rem 10rem;
   width: 100%;
 }
 
@@ -165,8 +155,8 @@
   margin: 0 auto 2.8rem;
   width: fit-content;
   max-width: 100%;
-  background: var(--bg-container);
-  border: 1.5px solid var(--border-container);
+  background: #1b1b22;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 9999px;
   padding: 0.75rem 2.4rem;
   overflow-x: auto;
@@ -203,7 +193,7 @@
 
 /* Active Step: bright yellow/gold badge and text */
 .bk-step.is-active .bk-step-num {
-  background: var(--accent);
+  background: #f2c935;
   color: #111111;
   border: none;
   font-weight: 800;
@@ -211,7 +201,7 @@
 }
 
 .bk-step.is-active .bk-step-label {
-  color: var(--accent);
+  color: #f2c935;
   font-weight: 800;
 }
 
@@ -333,7 +323,7 @@
 }
 
 .bk-cinema-search:focus {
-  border-color: var(--accent);
+  border-color: #f2c935;
   box-shadow: 0 0 0 3px rgba(242,201,53,0.14);
 }
 
@@ -364,13 +354,13 @@
 }
 
 .bk-city-pill:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #f2c935;
+  color: #f2c935;
 }
 
 .bk-city-pill.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #f2c935;
+  border-color: #f2c935;
   color: #111111;
   font-weight: 700;
 }
@@ -415,8 +405,8 @@
 }
 
 .bk-cinema-card-inner {
-  background: var(--bg-container);
-  border: 1.5px solid var(--border-container);
+  background: #1b1b22;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 14px;
   padding: 1.25rem 1.35rem 1.15rem;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -432,8 +422,8 @@
 }
 
 .bk-cinema-card.is-selected .bk-cinema-card-inner {
-  border: 1.5px solid var(--accent);
-  background: var(--bg-container);
+  border: 1.5px solid #f2c935;
+  background: #1b1b22;
   box-shadow: none;
 }
 
@@ -468,8 +458,8 @@
 }
 
 .bk-cinema-card.is-selected .bk-cinema-radio-dot {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: #f2c935;
+  background: #f2c935;
 }
 
 .bk-cinema-card.is-selected .bk-cinema-radio-dot::after {
@@ -499,7 +489,7 @@
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: var(--accent);
+  color: #f2c935;
 }
 
 .bk-cinema-formats {
@@ -524,8 +514,8 @@
    STEP 2 — Date & Time (Redesigned matching reference)
    ========================================================= */
 .bk-dt-card-container {
-  background: var(--bg-container);
-  border: 1.5px solid var(--border-container);
+  background: #1b1b22;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 20px;
   padding: 1.8rem 2rem 2rem;
   margin-top: 1.2rem;
@@ -575,7 +565,7 @@
 }
 
 .bk-dt-date-card.is-active {
-  border-color: var(--accent);
+  border-color: #f2c935;
   background: #141417;
 }
 
@@ -586,7 +576,7 @@
 }
 
 .bk-dt-date-card.is-active .bk-dt-day-name {
-  color: var(--accent);
+  color: #f2c935;
 }
 
 .bk-dt-day-val {
@@ -630,7 +620,7 @@
   left: 0;
   width: 0;
   border-radius: 9999px;
-  border: 2px solid var(--accent);
+  border: 2px solid #f2c935;
   background: rgba(242, 201, 53, 0.08);
   box-shadow: 0 0 16px rgba(242, 201, 53, 0.22);
   pointer-events: none;
@@ -690,7 +680,7 @@
 }
 
 .bk-dt-fmt-btn.is-active .bk-dt-fmt-count {
-  background: var(--accent);
+  background: #f2c935;
   color: #111111;
   font-weight: 800;
   transform: scale(1.05);
@@ -765,8 +755,8 @@
 }
 
 .bk-dt-time-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #f2c935;
+  border-color: #f2c935;
   color: #111111;
   font-weight: 800;
 }
@@ -788,8 +778,8 @@
    STEP 3 — Seat Map (Redesigned matching reference)
    ========================================================= */
 .bk-seat-card-container {
-  background: var(--bg-container);
-  border: 1.5px solid var(--border-container);
+  background: #1b1b22;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 20px;
   padding: 2rem 2.2rem 2.2rem;
   margin-top: 1.2rem;
@@ -814,7 +804,7 @@
 .bk-screen-endpoint {
   width: 18px;
   height: 18px;
-  background: var(--accent);
+  background: #f2c935;
   border-radius: 4px;
   flex-shrink: 0;
 }
@@ -822,7 +812,7 @@
 .bk-screen-line {
   flex: 1;
   height: 4.5px;
-  background: var(--accent);
+  background: #f2c935;
   box-shadow: 0 0 12px rgba(242, 201, 53, 0.45);
 }
 
@@ -901,7 +891,7 @@
 
 @media (hover: hover) {
   .bk-seat:hover:not(.reserved) {
-    border-color: var(--accent);
+    border-color: #f2c935;
     background: #1c1c26;
     color: #ffffff;
     transform: translateY(-2px);
@@ -910,8 +900,8 @@
 }
 
 .bk-seat.selected {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #f2c935;
+  border-color: #f2c935;
   color: #111111;
   font-weight: 800;
   box-shadow: 0 0 14px rgba(242, 201, 53, 0.45);
@@ -959,8 +949,8 @@
 }
 
 .bk-legend-box.selected {
-  background: var(--accent);
-  border: 1.5px solid var(--accent);
+  background: #f2c935;
+  border: 1.5px solid #f2c935;
 }
 
 .bk-legend-text {
@@ -971,7 +961,7 @@
 }
 
 .bk-legend-text.is-gold {
-  color: var(--accent);
+  color: #f2c935;
   font-weight: 700;
 }
 
@@ -1002,7 +992,7 @@
 .bk-seat-strip-val.is-gold {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--accent);
+  color: #f2c935;
 }
 
 .bk-seat-strip-price {
@@ -1041,8 +1031,8 @@
 
 .bk-zoom-btn:hover,
 .bk-zoom-btn:active {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #f2c935;
+  color: #f2c935;
 }
 
 .bk-zoom-reset {
@@ -1117,8 +1107,8 @@
    STEP 4 — Booking Summary & Payment (Redesigned matching reference)
    ========================================================= */
 .bk-pay-card-container {
-  background: var(--bg-container);
-  border: 1.5px solid var(--border-container);
+  background: #1b1b22;
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 20px;
   padding: 2.2rem;
   margin-top: 1.2rem;
@@ -1139,7 +1129,7 @@
 .bk-ts-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--accent);
+  color: #f2c935;
   margin-bottom: 0.95rem;
   letter-spacing: -0.01em;
 }
@@ -1178,7 +1168,7 @@
 .bk-ts-change-btn {
   background: none;
   border: none;
-  color: var(--accent);
+  color: #f2c935;
   font-family: "Montserrat", sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
@@ -1227,7 +1217,7 @@
 .bk-ts-total-val {
   font-size: 1.45rem;
   font-weight: 800;
-  color: var(--accent);
+  color: #f2c935;
   letter-spacing: -0.01em;
 }
 
@@ -1259,7 +1249,7 @@
 }
 
 .bk-pay-box.is-active {
-  border-color: var(--accent);
+  border-color: #f2c935;
   box-shadow: 0 0 16px rgba(242, 201, 53, 0.12);
 }
 
@@ -1300,11 +1290,11 @@
 }
 
 .bk-pay-box.is-active .bk-radio-outer {
-  border-color: var(--accent);
+  border-color: #f2c935;
 }
 
 .bk-pay-box.is-active .bk-radio-inner {
-  background: var(--accent);
+  background: #f2c935;
 }
 
 .bk-pay-title {
@@ -1470,7 +1460,7 @@
 }
 
 .bk-form-input:focus {
-  border-color: var(--accent);
+  border-color: #f2c935;
   box-shadow: 0 0 0 3px rgba(242, 201, 53, 0.14);
   background: #181822;
 }
@@ -1959,7 +1949,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: var(--accent);
+  background: #f2c935;
   color: #111116;
   border-radius: 9999px;
   padding: 0.65rem 1.6rem;
@@ -2130,7 +2120,7 @@
 }
 
 .bk-continue-btn {
-  background: var(--accent);
+  background: #f2c935;
   border: none;
   color: #111111;
   box-shadow: 0 4px 16px rgba(242,201,53,0.4);
@@ -2234,8 +2224,8 @@
 
 .bk-trailer-back-btn {
   background: transparent;
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
+  border: 1.5px solid #f2c935;
+  color: #f2c935;
   border-radius: 9999px;
   padding: 0.38rem 1.35rem;
   font-family: 'Montserrat', sans-serif;
@@ -2247,7 +2237,7 @@
 }
 
 .bk-trailer-back-btn:hover {
-  background: var(--accent);
+  background: #f2c935;
   color: #111116;
 }
 
@@ -2274,10 +2264,7 @@
 }
 
 @media (max-width: 600px) {
-  :root {
-    --bk-gutter: 1.1rem;
-  }
-
+  
   .bk-dt-card-container {
     padding: 1.3rem 1.1rem;
     border-radius: 16px;
@@ -2316,7 +2303,7 @@
   }
 
   .bk-cinema-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .bk-movie-title {
@@ -2460,7 +2447,7 @@
 }
 
 .pw-field-wrap .pw-toggle-btn:hover {
-  color: var(--accent, #f2c935);
+  color: #f2c935;
 }
 
 /* Embedded Coming Soon Trailer Section */
@@ -2487,7 +2474,7 @@
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--accent, #f2c935);
+  color: #f2c935;
   background: rgba(242, 201, 53, 0.12);
   border: 1px solid rgba(242, 201, 53, 0.3);
   padding: 0.35rem 0.9rem;
@@ -2499,8 +2486,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent, #f2c935);
-  box-shadow: 0 0 8px var(--accent, #f2c935);
+  background: #f2c935;
+  box-shadow: 0 0 8px #f2c935;
 }
 
 .bk-cs-title {

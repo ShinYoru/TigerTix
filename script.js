@@ -1268,6 +1268,8 @@ document.addEventListener('DOMContentLoaded', function () {
       var active = d === 0;
       slide.style.setProperty("--d", d);
       slide.classList.toggle("is-active", active);
+      slide.classList.toggle("is-prev", d === -1);
+      slide.classList.toggle("is-next", d === 1);
       slide.classList.toggle("is-hidden", Math.abs(d) > 1);
       slide.setAttribute("aria-hidden", active ? "false" : "true");
       Array.prototype.forEach.call(

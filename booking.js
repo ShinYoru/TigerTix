@@ -397,6 +397,7 @@
     // Back button visibility
     if (backBtn) {
       backBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      backBtn.classList.toggle('is-hidden', currentStep === 1);
     }
 
     // Continue / Proceed button label

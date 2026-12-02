@@ -7,6 +7,8 @@
 html {
   scroll-behavior: smooth;
   height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
 }
 
 body {

@@ -1,12 +1,4 @@
-/* ==========================================================
-   TIGERTIX — BOOKING PAGE STYLES
-   booking.css  |  Loaded only on booking.html
-   ========================================================== */
-
-/* ---- Page width mirror (same as cinema/landing) ---- */
-/* =========================================================
-   MOVIE HERO BANNER (top of booking page)
-   ========================================================= */
+/* --- MOVIE HERO BANNER --- */
 .bk-movie-hero {
   position: relative;
   overflow: hidden;
@@ -20,8 +12,18 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.3) 100%),
-    linear-gradient(to top, #0d0b08 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.65) 55%,
+      rgba(0, 0, 0, 0.3) 100%
+    ),
+    linear-gradient(
+      to top,
+      #0d0b08 0%,
+      rgba(0, 0, 0, 0.5) 50%,
+      transparent 100%
+    );
   background-color: #2a221b;
   z-index: 0;
 }
@@ -30,7 +32,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: calc(980px + 4.4rem);
+  max-width: 1050px;
   margin: 0 auto;
   padding: 2rem 2.2rem 2.2rem;
 }
@@ -40,7 +42,6 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: #f2c935;
   margin-bottom: 0.9rem;
 }
@@ -61,9 +62,9 @@
   height: 220px;
   border-radius: 10px;
   overflow: hidden;
-  border: 2px solid rgba(255,255,255,0.1);
+  border: 2px solid rgba(255, 255, 255, 0.1);
   background: #1c1c1c;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
 }
 
 .bk-poster-img img {
@@ -127,11 +128,9 @@
   font-size: 0.8rem;
 }
 
-/* =========================================================
-   BOOKING FLOW SECTION
-   ========================================================= */
+/* --- BOOKING FLOW SECTION ---*/
 .bk-flow-section {
-  max-width: calc(980px + 4.4rem);
+  max-width: 1050px;
   margin: 0 auto;
   padding: 2.4rem 2.2rem 10rem;
   width: 100%;
@@ -144,9 +143,7 @@
   margin-bottom: 1.4rem;
 }
 
-/* =========================================================
-   STEPPER (Capsule Pill Container)
-   ========================================================= */
+/* --- STEPPER --- */
 .bk-stepper {
   display: flex;
   align-items: center;
@@ -163,8 +160,6 @@
   scrollbar-width: none;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
 }
-
-.bk-stepper::-webkit-scrollbar { display: none; }
 
 .bk-step {
   display: flex;
@@ -188,10 +183,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.28s ease-out;
 }
 
-/* Active Step: bright yellow/gold badge and text */
+/* Active Step */
 .bk-step.is-active .bk-step-num {
   background: #f2c935;
   color: #111111;
@@ -205,7 +200,7 @@
   font-weight: 800;
 }
 
-/* Finished / Previous Step: Dark Yellow / Mustard gold (#9e7811) */
+/* Finished / Previous Step */
 .bk-step.is-done .bk-step-num {
   background: #9e7811;
   border: none;
@@ -243,40 +238,14 @@
   color: #9e7811;
 }
 
-/* Pop / Boop Animation on step completion */
-@keyframes stepBoop {
-  0% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.32);
-    box-shadow: 0 0 24px rgba(242, 201, 53, 0.75);
-  }
-  70% {
-    transform: scale(0.92);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.bk-step-num.is-booping {
-  animation: stepBoop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-/* =========================================================
-   PANELS (steps content)
-   ========================================================= */
+/* --- PANELS --- */
 .bk-panel {
   display: none;
-  animation: bkFadeUp 0.3s cubic-bezier(0.16,1,0.3,1);
+  animation: bkFadeUp 0.3s ease-out;
 }
 
-.bk-panel.is-active { display: block; }
-
-@keyframes bkFadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+.bk-panel.is-active {
+  display: block;
 }
 
 .bk-panel-title {
@@ -292,9 +261,7 @@
   margin-bottom: 1.5rem;
 }
 
-/* =========================================================
-   STEP 1 — Cinema Selection
-   ========================================================= */
+/* --- STEP 1 — Cinema Selection --- */
 .bk-cinema-search-wrap {
   position: relative;
   margin-bottom: 1rem;
@@ -312,22 +279,26 @@
 .bk-cinema-search {
   width: 100%;
   background: #18181f;
-  border: 1.5px solid rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
   font-family: "Montserrat", sans-serif;
   font-size: 0.84rem;
   padding: 0.75rem 1rem 0.75rem 2.6rem;
   border-radius: 10px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .bk-cinema-search:focus {
   border-color: #f2c935;
-  box-shadow: 0 0 0 3px rgba(242,201,53,0.14);
+  box-shadow: 0 0 0 3px rgba(242, 201, 53, 0.14);
 }
 
-.bk-cinema-search::placeholder { color: #52525b; }
+.bk-cinema-search::placeholder {
+  color: #52525b;
+}
 
 /* City Pills */
 .bk-city-pills {
@@ -339,7 +310,7 @@
 
 .bk-city-pill {
   background: #1c1c24;
-  border: 1.5px solid rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
   color: #d1d5db;
   font-family: "Montserrat", sans-serif;
   font-size: 0.74rem;
@@ -366,8 +337,8 @@
 }
 
 .city-count {
-  background: rgba(0,0,0,0.25);
-  color: inherit;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
   font-size: 0.6rem;
   font-weight: 800;
   width: 18px;
@@ -380,7 +351,9 @@
   line-height: 1;
 }
 
-.bk-city-pill.is-active .city-count { background: rgba(0,0,0,0.2); }
+.bk-city-pill.is-active .city-count {
+  background: rgba(0, 0, 0, 0.2);
+}
 
 .bk-cinema-count {
   font-size: 0.74rem;
@@ -388,10 +361,10 @@
   margin-bottom: 1rem;
 }
 
-/* Cinema Grid (3 cols) */
+/* Cinema Grid */
 .bk-cinema-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 1rem 1.15rem;
 }
 
@@ -409,7 +382,9 @@
   border: 1.5px solid rgba(255, 255, 255, 0.11);
   border-radius: 14px;
   padding: 1.25rem 1.35rem 1.15rem;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
   min-height: 152px;
   position: relative;
   display: flex;
@@ -467,7 +442,7 @@
   display: block;
   width: 12px;
   height: 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("images/cinema-check.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -483,13 +458,6 @@
   align-items: center;
   gap: 0.45rem;
   line-height: 1.35;
-}
-
-.bk-cinema-addr svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  color: #f2c935;
 }
 
 .bk-cinema-formats {
@@ -510,9 +478,7 @@
   transition: none;
 }
 
-/* =========================================================
-   STEP 2 — Date & Time (Redesigned matching reference)
-   ========================================================= */
+/* ---- STEP 2 — Date & Time --- */
 .bk-dt-card-container {
   background: #1b1b22;
   border: 1.5px solid rgba(255, 255, 255, 0.11);
@@ -540,7 +506,7 @@
 /* Date Grid */
 .bk-dt-date-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 0.95rem;
 }
 
@@ -612,7 +578,7 @@
   box-sizing: border-box;
 }
 
-/* Sliding Yellow Moving Container (Expanded Glider) */
+/* Sliding Yellow Moving Container */
 .bk-dt-fmt-glider {
   position: absolute;
   top: 5px;
@@ -625,7 +591,9 @@
   box-shadow: 0 0 16px rgba(242, 201, 53, 0.22);
   pointer-events: none;
   z-index: 1;
-  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.25, 1), width 0.38s cubic-bezier(0.2, 0.9, 0.25, 1);
+  transition:
+    transform 0.38s ease-out,
+    width 0.38s ease-out;
   will-change: transform, width;
 }
 
@@ -660,7 +628,7 @@
 }
 
 .bk-dt-fmt-label {
-  color: inherit;
+  color: #ffffff;
 }
 
 .bk-dt-fmt-count {
@@ -676,7 +644,10 @@
   justify-content: center;
   flex-shrink: 0;
   line-height: 1;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .bk-dt-fmt-btn.is-active .bk-dt-fmt-count {
@@ -774,9 +745,7 @@
   display: inline-block;
 }
 
-/* =========================================================
-   STEP 3 — Seat Map (Redesigned matching reference)
-   ========================================================= */
+/* STEP 3 — Seat Map */
 .bk-seat-card-container {
   background: #1b1b22;
   border: 1.5px solid rgba(255, 255, 255, 0.11);
@@ -889,14 +858,12 @@
   padding: 0;
 }
 
-@media (hover: hover) {
-  .bk-seat:hover:not(.reserved) {
-    border-color: #f2c935;
-    background: #1c1c26;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(242, 201, 53, 0.2);
-  }
+.bk-seat:hover:not(.reserved) {
+  border-color: #f2c935;
+  background: #1c1c26;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(242, 201, 53, 0.2);
 }
 
 .bk-seat.selected {
@@ -965,7 +932,7 @@
   font-weight: 700;
 }
 
-/* Seat Selection Summary Strip (in-content display) */
+/* Seat Selection Summary Strip */
 .bk-seat-summary-strip {
   background: #0e0e12;
   border: 1px solid #1f1f28;
@@ -1002,7 +969,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Mobile Seat Zoom Controls (hidden on desktop) */
+/* Mobile Seat Zoom Controls */
 .bk-seat-zoom-controls {
   display: none;
   align-items: center;
@@ -1026,7 +993,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
 }
 
 .bk-zoom-btn:hover,
@@ -1044,7 +1014,6 @@
 .bk-seat-map-viewport {
   width: 100%;
   overflow: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .bk-seat-map {
@@ -1103,9 +1072,7 @@
   }
 }
 
-/* =========================================================
-   STEP 4 — Booking Summary & Payment (Redesigned matching reference)
-   ========================================================= */
+/* --- STEP 4 — Booking Summary & Payment --- */
 .bk-pay-card-container {
   background: #1b1b22;
   border: 1.5px solid rgba(255, 255, 255, 0.11);
@@ -1221,7 +1188,7 @@
   letter-spacing: -0.01em;
 }
 
-/* --- Right Column: Payment Method Section --- */
+/* ---Payment Method Section --- */
 .bk-pm-section {
   display: flex;
   flex-direction: column;
@@ -1487,9 +1454,7 @@
   color: #4a4a58;
 }
 
-/* =========================================================
-   Wallet Payment Fields (GCash, Maya, GrabPay)
-   ========================================================= */
+/* --- Wallet Payment ---  */
 .bk-wallet-fields {
   display: flex;
   flex-direction: column;
@@ -1587,9 +1552,7 @@
   }
 }
 
-/* =========================================================
-   STEP 5 — E-Ticket (Redesigned from reference pass)
-   ========================================================= */
+/* --- STEP 5 — E-Ticket --- */
 .bk-confirm-hero {
   text-align: center;
   padding: 0.5rem 0 1.8rem;
@@ -1608,7 +1571,7 @@
 }
 
 .bk-confirm-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 1.65rem;
   font-weight: 800;
   color: #ffffff;
@@ -1678,7 +1641,7 @@
 }
 
 .bk-pass-brand-text {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -1732,7 +1695,7 @@
 
 .bk-pass-label {
   display: block;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1742,7 +1705,7 @@
 }
 
 .bk-pass-ref-val {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   color: #f2c935;
@@ -1758,7 +1721,7 @@
   color: #e4e4e7;
   border-radius: 9999px;
   padding: 0.32rem 0.85rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
@@ -1785,7 +1748,7 @@
 }
 
 .bk-pass-movie-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #ffffff;
@@ -1794,12 +1757,12 @@
 
 .bk-pass-datetime-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 0.8rem;
 }
 
 .bk-pass-val {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
@@ -1841,7 +1804,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #141417; /* Matches outer card background */
+  background: #141417;
   flex-shrink: 0;
 }
 
@@ -1901,7 +1864,7 @@
 }
 
 .bk-pass-scan-hint {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   color: #ffffff;
@@ -1909,7 +1872,7 @@
 }
 
 .bk-pass-engine-tag {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.62rem;
   color: #71717a;
   line-height: 1.35;
@@ -1933,7 +1896,7 @@
   color: #ffffff;
   border-radius: 9999px;
   padding: 0.65rem 1.6rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -1953,7 +1916,7 @@
   color: #111116;
   border-radius: 9999px;
   padding: 0.65rem 1.6rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.85rem;
   font-weight: 800;
   text-decoration: none;
@@ -2034,9 +1997,7 @@
   }
 }
 
-/* =========================================================
-   STICKY BOTTOM BAR — normal & change-mode layers
-   ========================================================= */
+/* --- STICKY BOTTOM BAR --- */
 .bk-bar-normal,
 .bk-bar-change {
   display: flex;
@@ -2050,7 +2011,7 @@
   bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 2.5rem);
+  width: 94%;
   max-width: 900px;
   z-index: 999;
   background: #0d0d12;
@@ -2063,7 +2024,6 @@
   gap: 1rem;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-sizing: border-box;
 }
 
@@ -2110,12 +2070,12 @@
 
 .bk-back-btn {
   background: #1a1a24;
-  border: 1.5px solid rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
   color: #d1d5db;
 }
 
 .bk-back-btn:hover {
-  border-color: rgba(255,255,255,0.3);
+  border-color: rgba(255, 255, 255, 0.3);
   color: #ffffff;
 }
 
@@ -2123,47 +2083,42 @@
   background: #f2c935;
   border: none;
   color: #111111;
-  box-shadow: 0 4px 16px rgba(242,201,53,0.4);
+  box-shadow: 0 4px 16px rgba(242, 201, 53, 0.4);
 }
 
 .bk-continue-btn:hover {
   background: #ffd84d;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(242,201,53,0.5);
+  box-shadow: 0 6px 20px rgba(242, 201, 53, 0.5);
+}
+.bk-bottom-bar.is-done {
+  display: none;
 }
 
-/* Hidden state for bottom bar on step 5 */
-.bk-bottom-bar.is-done { display: none; }
-
-/* =========================================================
-   RESPONSIVE ADJUSTMENTS
-   ========================================================= */
+/* --- ESPONSIVE ADJUSTMENTS --- */
 @media (max-width: 860px) {
   .bk-cinema-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
   .bk-dt-date-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-/* =========================================================
-   WATCH TRAILER MODAL (Responsive YouTube Iframe Player)
-   ========================================================= */
+/* --- WATCH TRAILER MODAL --- */
 .bk-trailer-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
   background: rgba(0, 0, 0, 0.86);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.28s ease-out;
 }
 
 .bk-trailer-modal-overlay.is-open {
@@ -2177,10 +2132,12 @@
   background: #18191c;
   border-radius: 22px;
   border: 1.5px solid #282930;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(242, 201, 53, 0.08);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(242, 201, 53, 0.08);
   overflow: hidden;
   transform: scale(0.94);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s ease-out;
 }
 
 .bk-trailer-modal-overlay.is-open .bk-trailer-modal-dialog {
@@ -2215,7 +2172,7 @@
 }
 
 .bk-trailer-title-txt {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
@@ -2228,7 +2185,7 @@
   color: #f2c935;
   border-radius: 9999px;
   padding: 0.38rem 1.35rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -2264,7 +2221,6 @@
 }
 
 @media (max-width: 600px) {
-  
   .bk-dt-card-container {
     padding: 1.3rem 1.1rem;
     border-radius: 16px;
@@ -2274,24 +2230,13 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
-
-  .bk-dt-format-track::-webkit-scrollbar {
-    display: none;
-  }
-
   .bk-dt-date-grid {
     display: flex;
     overflow-x: auto;
     gap: 0.65rem;
     padding-bottom: 0.25rem;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
-
-  .bk-dt-date-grid::-webkit-scrollbar {
-    display: none;
-  }
-
   .bk-dt-date-card {
     width: auto;
     height: auto;
@@ -2357,7 +2302,7 @@
   }
 
   .bk-bottom-bar {
-    width: calc(100% - 1.5rem);
+    width: 96%;
     bottom: 0.75rem;
     border-radius: 22px;
     padding: 0.9rem 1rem;
@@ -2399,13 +2344,13 @@
     padding: 0.65rem 1.25rem;
   }
 
-  /* Step 1 (Cinema): Back button is hidden via visibility:hidden, so remove it from flow and span Continue full width */
-  .bk-bar-normal:has(#bkBackBtn[style*="hidden"]) #bkBackBtn {
+  /* Step 1 (Cinema) */
+  .bk-bar-normal:has(#bkBackBtn.is-hidden) #bkBackBtn {
     display: none;
   }
 
-  .bk-bar-normal:has(#bkBackBtn[style*="hidden"]) .bk-continue-btn {
-    grid-column: 1 / -1;
+  .bk-bar-normal:has(#bkBackBtn.is-hidden) .bk-continue-btn {
+    grid-column: span 2;
   }
 }
 
@@ -2413,10 +2358,9 @@
   .bk-cinema-grid {
     grid-template-columns: 1fr;
   }
-
 }
 
-/* Password & CVC eye toggle inside input container */
+/* Password & CVC eye toggle */
 .pw-field-wrap {
   position: relative;
   width: 100%;
@@ -2450,7 +2394,7 @@
   color: #f2c935;
 }
 
-/* Embedded Coming Soon Trailer Section */
+/* Embedded Coming Soon Trailer */
 .bk-coming-soon-trailer-section {
   padding: 3.5rem 1.5rem 5rem;
   max-width: 960px;
@@ -2491,7 +2435,7 @@
 }
 
 .bk-cs-title {
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-size: 2rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.015em;
@@ -2511,9 +2455,7 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
 }
 
-/* =========================================================
-   LOGIN REQUIRED MODAL (matches reference photo)
-   ========================================================= */
+/* --- LOGIN REQUIRED MODAL ---  */
 .bk-login-modal-overlay {
   position: fixed;
   inset: 0;
@@ -2525,7 +2467,9 @@
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
   padding: 1.2rem;
 }
 
@@ -2543,7 +2487,7 @@
   padding: 2.2rem 2.2rem 2rem;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
   transform: scale(0.92);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease-out;
   text-align: left;
 }
 
@@ -2576,14 +2520,17 @@
   width: 100%;
   background: #f2c935;
   color: #0d0d11;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   border: none;
   border-radius: 9999px;
   padding: 0.92rem 1.5rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
   display: block;
   text-align: center;
   box-shadow: 0 4px 18px rgba(242, 201, 53, 0.35);
@@ -2599,7 +2546,7 @@
   width: 100%;
   background: transparent;
   color: #f2c935;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   border: 1.5px solid #f2c935;
@@ -2617,15 +2564,12 @@
   border-color: #ffd84d;
 }
 
-/* =========================================================
-   SEAT ALERT MODAL (Matches uploaded design)
-   ========================================================= */
+/* --- SEAT ALERT MODAL --- */
 .bk-seat-alert-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   z-index: 99999;
   display: flex;
   align-items: center;
@@ -2634,7 +2578,9 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.25s ease-out,
+    visibility 0.25s ease-out;
 }
 
 .bk-seat-alert-overlay.is-active {
@@ -2651,9 +2597,11 @@
   max-width: 440px;
   padding: 2.2rem 2.2rem 2.4rem;
   position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 0 1px rgba(255, 255, 255, 0.15);
   transform: scale(0.92) translateY(12px);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s ease-out;
   box-sizing: border-box;
 }
 
@@ -2688,14 +2636,17 @@
   width: 100%;
   background: #f5c518;
   color: #0d0d11;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   border: none;
   border-radius: 9999px;
   padding: 0.92rem 1.5rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
   display: block;
   text-align: center;
   box-shadow: 0 4px 18px rgba(245, 197, 24, 0.3);
@@ -2711,7 +2662,7 @@
   width: 100%;
   background: transparent;
   color: #f5c518;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   border: 1.5px solid #f5c518;
@@ -2729,9 +2680,7 @@
   border-color: #ffd84d;
 }
 
-/* =========================================================
-   PRINT E-TICKET — Isolate & preserve exact original ticket
-   ========================================================= */
+/* --- PRINT E-TICKET ---  */
 @media print {
   @page {
     size: auto;
@@ -2751,11 +2700,9 @@
   body.bk-is-ticket-step,
   body.bk-is-ticket-step .bk-ticket-outer-container,
   body.bk-is-ticket-step .bk-ticket-outer-container * {
-    -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  /* Exclude site navbar, hero, stepper, confirmation banner, actions, footer, and modals */
   body.bk-is-ticket-step > :not(main),
   body.bk-is-ticket-step main > :not(#bkFlowSection),
   body.bk-is-ticket-step #bkFlowSection > :not(#bkPanel5),
@@ -2777,7 +2724,6 @@
     animation: none !important;
   }
 
-  /* Preserve original outer container & ticket card formatting/colors regardless of print width */
   body.bk-is-ticket-step .bk-ticket-outer-container {
     background: #141417 !important;
     border: 1.5px solid #232329 !important;
@@ -2844,9 +2790,7 @@
   }
 }
 
-/* =========================================================
-   PAYMENT COUNTDOWN TIMER BANNER — Step 4 (HCI Affordance)
-   ========================================================= */
+/* --- PAYMENT COUNTDOWN TIMER BANNER — Step 4 --- */
 .bk-pay-timer-banner {
   display: flex;
   align-items: center;
@@ -2856,8 +2800,11 @@
   border-radius: 14px;
   padding: 0.85rem 1.25rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.4);
-  transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .bk-pay-timer-icon-wrap {
@@ -2871,7 +2818,10 @@
   justify-content: center;
   flex-shrink: 0;
   color: #f2c935;
-  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
 }
 
 .bk-pay-timer-icon {
@@ -2906,11 +2856,11 @@
   transition: all 0.35s ease;
 }
 
-/* Warning state: < 2 minutes */
+/* Warning state 2 minutes */
 .bk-pay-timer-banner.is-warning {
   border-color: rgba(251, 191, 36, 0.65);
   background: rgba(36, 28, 10, 0.97);
-  box-shadow: 0 4px 22px rgba(251,191,36,0.2);
+  box-shadow: 0 4px 22px rgba(251, 191, 36, 0.2);
 }
 .bk-pay-timer-banner.is-warning .bk-pay-timer-icon-wrap {
   background: rgba(251, 191, 36, 0.2);
@@ -2923,11 +2873,11 @@
   background: rgba(251, 191, 36, 0.18);
 }
 
-/* Danger / Urgent state: < 1 minute */
+/* urgent state 1 minute */
 .bk-pay-timer-banner.is-danger {
   border-color: rgba(239, 68, 68, 0.72);
   background: rgba(38, 14, 16, 0.97);
-  box-shadow: 0 4px 24px rgba(239,68,68,0.25);
+  box-shadow: 0 4px 24px rgba(239, 68, 68, 0.25);
   animation: bkTimerPulse 1.8s infinite ease-in-out;
 }
 .bk-pay-timer-banner.is-danger .bk-pay-timer-icon-wrap {
@@ -2942,11 +2892,16 @@
 }
 
 @keyframes bkTimerPulse {
-  0%, 100% { box-shadow: 0 4px 18px rgba(239,68,68,0.18); }
-  50%       { box-shadow: 0 4px 30px rgba(239,68,68,0.45); }
+  0%,
+  100% {
+    box-shadow: 0 4px 18px rgba(239, 68, 68, 0.18);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(239, 68, 68, 0.45);
+  }
 }
 
-/* Timeout modal — gold clock icon */
+/* Timeout modal */
 .bk-timeout-icon-wrap {
   background: rgba(242, 201, 53, 0.15) !important;
 }
@@ -2961,15 +2916,19 @@
 }
 
 @media (max-width: 640px) {
-  .bk-pay-timer-banner { padding: 0.72rem 1rem; gap: 0.7rem; }
-  .bk-pay-timer-label  { font-size: 0.82rem; }
-  .bk-pay-timer-display{ font-size: 0.98rem; }
+  .bk-pay-timer-banner {
+    padding: 0.72rem 1rem;
+    gap: 0.7rem;
+  }
+  .bk-pay-timer-label {
+    font-size: 0.82rem;
+  }
+  .bk-pay-timer-display {
+    font-size: 0.98rem;
+  }
 }
 
-
-/* =========================================================
-   ICON IMAGE SIZING (replaces inline SVGs)
-   ========================================================= */
+/* --- ICON IMAGE SIZING --- */
 .bk-step-chevron {
   width: 12px;
   height: 12px;
@@ -3009,7 +2968,7 @@
   flex-shrink: 0;
 }
 
-/* Booking page states & spacing (moved from inline styles) */
+/* Booking page states & spacing */
 .bk-dt-section-title {
   margin-bottom: 0.95rem;
 }

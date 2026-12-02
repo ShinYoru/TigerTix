@@ -1199,37 +1199,44 @@ img {
     border-radius: 20px;
   }
 
-  .hero-title {
-    font-size: 2.1rem;
-  }
-
-  .hero-meta {
-    font-size: 0.65rem;
-  }
-
-  .hero-meta .badge {
-    font-size: 0.55rem;
-  }
-
-  .hero-desc {
-    font-size: 0.62rem;
-  }
-
-  .hero-buttons .btn {
-    font-size: 0.7rem;
-    padding: 0.35rem 1.1rem;
-  }
-
-  .hero-desc {
-    line-height: 1.5;
-    max-height: 4.5em;
-    overflow: hidden;
-  }
-
   .hero-content {
     left: 1.2rem;
     right: 1.2rem;
-    bottom: 3.5rem;
+    bottom: 2.5rem;
+    max-width: none;
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-meta {
+    font-size: 0.78rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-meta .badge {
+    font-size: 0.65rem;
+  }
+
+  .hero-desc {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    max-height: 4.35em;
+    overflow: hidden;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-buttons {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-buttons .btn {
+    font-size: 0.8rem;
+    padding: 0.45rem 1.15rem;
   }
 
   .movies {

@@ -908,25 +908,23 @@ img {
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.6);
-  padding: 0 0.5rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
 }
 
 .hero-dots {
   display: flex;
   align-items: center;
+  gap: 0.4rem;
 }
 
-/* 6px visible dot inside a 24px touch target */
 .hero-dot {
-  box-sizing: content-box;
   width: 6px;
   height: 6px;
-  padding: 9px;
-  background-clip: content-box;
+  padding: 0;
   border: none;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.5);
   cursor: pointer;
   transition:
     width 0.3s ease,
@@ -934,12 +932,12 @@ img {
 }
 
 .hero-dot:hover {
-  background-color: #fff;
+  background: #fff;
 }
 
 .hero-dot.is-active {
   width: 22px;
-  background-color: #f2c935;
+  background: #f2c935;
 }
 
 .hero-dot:focus-visible {

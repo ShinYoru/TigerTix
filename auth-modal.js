@@ -262,8 +262,8 @@
       var eyeOff = btn.querySelector('.eye-off-icon');
 
       if (eyeOn && eyeOff) {
-        eyeOn.style.display = isPassword ? 'none' : '';
-        eyeOff.style.display = isPassword ? '' : 'none';
+        eyeOn.style.display = isPassword ? 'none' : 'block';
+        eyeOff.style.display = isPassword ? 'block' : 'none';
       }
     });
   }

@@ -7,7 +7,8 @@
   <title>Contact Us | TigerTix</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="auth-modal.css">
   <link rel="stylesheet" href="contact.css">
@@ -18,7 +19,7 @@
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <!-- Hamburger menu button placed on the left side beside logo -->
-    <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button" aria-expanded="false">
+    <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button">
       <img src="images/hamburger.png" alt="Menu" />
     </button>
 
@@ -37,12 +38,10 @@
       <!-- Search Component -->
       <div class="search-widget" id="searchWidget">
         <div class="search-pill" id="searchPill">
-          <button class="search-btn" id="searchBtn" type="button" aria-expanded="false"
-            title="Search movies">
+          <button class="search-btn" id="searchBtn" type="button" title="Search movies">
             <img src="images/magnifying.png" class="search-icon" />
           </button>
-          <input type="text" class="search-input" id="searchInput" placeholder="Search movies..."
-           >
+          <input type="text" class="search-input" id="searchInput" placeholder="Search movies...">
           <button class="search-clear" id="searchClear" type="button" title="Clear">
             <img src="images/x-icon.png" alt="Clear" />
           </button>
@@ -62,8 +61,7 @@
       <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
       <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
-      <div class="nav-user-area" id="navUserArea" aria-expanded="false"
-       >
+      <div class="nav-user-area" id="navUserArea">
         <div class="nav-avatar">
           <img src="images/profile-icon.png" />
         </div>
@@ -83,7 +81,8 @@
   <div class="mob-search-bar" id="mobSearchBar">
     <img src="images/magnifying.png" />
     <input type="text" id="mobSearchInput" placeholder="Search movies...">
-    <button class="mob-search-bar-close" id="mobSearchBarClose" type="button"><img src="images/x-icon.png" alt="Close" /></button>
+    <button class="mob-search-bar-close" id="mobSearchBarClose" type="button"><img src="images/x-icon.png"
+        alt="Close" /></button>
     <div class="mob-search-results" id="mobSearchResults"></div>
   </div>
 
@@ -94,12 +93,16 @@
         <img src="images/logo.png" alt="TigerTix logo">
         <span class="mob-drawer-brand-text">TIGER<span>TIX</span></span>
       </a>
-      <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button"><img src="images/x-icon.png" alt="Close" /></button>
+      <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button"><img src="images/x-icon.png"
+          alt="Close" /></button>
     </div>
     <ul class="mob-nav-list">
-      <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
-      <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
-      <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
+      <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <img src="images/chevron-right.png"
+            class="mob-nav-chevron" /></a></li>
+      <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <img src="images/chevron-right.png"
+            class="mob-nav-chevron" /></a></li>
+      <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <img
+            src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
     </ul>
   </div>
 
@@ -108,7 +111,8 @@
     <section class="contact-hero">
       <p class="contact-eyebrow">CUSTOMER CARE</p>
       <h1 class="contact-title">Contact Us</h1>
-      <p class="contact-subtitle">Questions about a booking, payment or cinema? Send us a message and we will get back to you</p>
+      <p class="contact-subtitle">Questions about a booking, payment or cinema? Send us a message and we will get back
+        to you</p>
     </section>
 
     <!-- ================= CONTACT MAIN ================= -->
@@ -126,14 +130,15 @@
             </div>
             <div class="contact-info-text">
               <span class="contact-info-label">Address</span>
-              <span class="contact-info-val">TigerTix Entertainment Inc.<br>España Boulevard, Sampaloc<br>Manila 1008, Philippines</span>
+              <span class="contact-info-val">TigerTix Entertainment Inc.<br>España Boulevard, Sampaloc<br>Manila 1008,
+                Philippines</span>
             </div>
           </div>
 
           <!-- Phone number -->
           <div class="contact-info-item">
             <div class="contact-info-icon">
-              <!-- [MISSING IMAGE: Phone icon (20x20, gold #f2c935) - upload images/phone-icon.png] -->
+              <img src="images/phone-icon.png" alt="Phone" />
             </div>
             <div class="contact-info-text">
               <span class="contact-info-label">Phone number</span>
@@ -144,7 +149,7 @@
           <!-- Email address -->
           <div class="contact-info-item">
             <div class="contact-info-icon">
-              <!-- [MISSING IMAGE: Email icon (20x20, gold #f2c935) - upload images/email-icon.png] -->
+              <img src="images/email-icon.png" alt="Email" />
             </div>
             <div class="contact-info-text">
               <span class="contact-info-label">Email address</span>
@@ -155,12 +160,8 @@
 
         <!-- Google Map iframe -->
         <div class="contact-map-wrapper">
-          <iframe 
-            src="https://maps.google.com/maps?q=14.6098055,120.9895794&z=17&output=embed" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade" 
-            title="TigerTix Location Map"
-           >
+          <iframe src="https://maps.google.com/maps?q=14.6098055,120.9895794&z=17&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="TigerTix Location Map">
           </iframe>
         </div>
 
@@ -235,7 +236,8 @@
 
           <div class="contact-field">
             <label class="contact-label" for="contactMessage">Message</label>
-            <textarea id="contactMessage" class="contact-textarea" placeholder="How can we help? Include your booking reference if you have one." required></textarea>
+            <textarea id="contactMessage" class="contact-textarea"
+              placeholder="How can we help? Include your booking reference if you have one." required></textarea>
             <span class="contact-field-error" id="contactMessageError">Please enter your message</span>
           </div>
 
@@ -297,8 +299,7 @@
   </footer>
 
   <!-- AUTH MODAL -->
-  <div class="auth-overlay" id="authOverlay"
-   >
+  <div class="auth-overlay" id="authOverlay">
     <div class="auth-card">
       <header class="auth-topbar">
         <a class="auth-topbar-brand" href="index.html">
@@ -337,10 +338,8 @@
 
         <div class="auth-form-panel">
           <div class="auth-tabs">
-            <button class="auth-tab active" id="authTabSignup" type="button"
-             >Sign Up</button>
-            <button class="auth-tab" id="authTabLogin" type="button"
-             >Log In</button>
+            <button class="auth-tab active" id="authTabSignup" type="button">Sign Up</button>
+            <button class="auth-tab" id="authTabLogin" type="button">Log In</button>
           </div>
 
           <!-- SIGN UP VIEW -->
@@ -349,8 +348,7 @@
             <form id="authFormSignup" novalidate>
               <div class="auth-field">
                 <label class="auth-label" for="authSignupName">Full name</label>
-                <input class="auth-input" type="text" id="authSignupName" placeholder="Enter your full name"
-                  required>
+                <input class="auth-input" type="text" id="authSignupName" placeholder="Enter your full name" required>
               </div>
 
               <div class="auth-field">
@@ -453,119 +451,6 @@
 
   <script src="auth-modal.js"></script>
   <script src="script.js"></script>
-  <script>
-    // Autofill contact name and email if logged in
-    (function () {
-      if (window.TigerAuth) {
-        var user = window.TigerAuth.getUser();
-        if (user) {
-          var nameInput = document.getElementById('contactName');
-          var emailInput = document.getElementById('contactEmail');
-          if (nameInput && user.name) nameInput.value = user.name;
-          if (emailInput && user.email) emailInput.value = user.email;
-        }
-      }
-
-      var form = document.getElementById('contactForm');
-      var alertBox = document.getElementById('contactSuccessAlert');
-      var nameInput = document.getElementById('contactName');
-      var emailInput = document.getElementById('contactEmail');
-      var msgInput = document.getElementById('contactMessage');
-      var nameError = document.getElementById('contactNameError');
-      var emailError = document.getElementById('contactEmailError');
-      var msgError = document.getElementById('contactMessageError');
-
-      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      function clearError(input, errorEl) {
-        if (input) input.classList.remove('is-invalid');
-        if (errorEl) {
-          errorEl.classList.remove('is-visible');
-          errorEl.textContent = '';
-        }
-      }
-
-      function setError(input, errorEl, msg) {
-        if (input) input.classList.add('is-invalid');
-        if (errorEl) {
-          errorEl.textContent = msg;
-          errorEl.classList.add('is-visible');
-        }
-      }
-
-      if (nameInput) {
-        nameInput.addEventListener('input', function () {
-          if (nameInput.value.trim()) clearError(nameInput, nameError);
-        });
-      }
-
-      if (emailInput) {
-        emailInput.addEventListener('input', function () {
-          var val = emailInput.value.trim();
-          if (!val) {
-            clearError(emailInput, emailError);
-          } else if (emailRegex.test(val)) {
-            clearError(emailInput, emailError);
-          } else {
-            setError(emailInput, emailError, 'Please enter a valid email address');
-          }
-        });
-      }
-
-      if (msgInput) {
-        msgInput.addEventListener('input', function () {
-          if (msgInput.value.trim()) clearError(msgInput, msgError);
-        });
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var name = (nameInput ? nameInput.value : '').trim();
-          var email = (emailInput ? emailInput.value : '').trim();
-          var msg = (msgInput ? msgInput.value : '').trim();
-          var hasError = false;
-
-          if (!name) {
-            setError(nameInput, nameError, 'Please enter your full name');
-            hasError = true;
-          } else {
-            clearError(nameInput, nameError);
-          }
-
-          if (!email) {
-            setError(emailInput, emailError, 'Please enter your email address');
-            hasError = true;
-          } else if (!emailRegex.test(email)) {
-            setError(emailInput, emailError, 'Please enter a valid email address');
-            hasError = true;
-          } else {
-            clearError(emailInput, emailError);
-          }
-
-          if (!msg) {
-            setError(msgInput, msgError, 'Please enter your message');
-            hasError = true;
-          } else {
-            clearError(msgInput, msgError);
-          }
-
-          if (hasError) {
-            var firstInvalid = form.querySelector('.is-invalid');
-            if (firstInvalid) firstInvalid.focus();
-            return;
-          }
-
-          if (alertBox) {
-            alertBox.classList.add('is-visible');
-            alertBox.style.display = 'block';
-            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          form.reset();
-        });
-      }
-    })();
-  </script>
 </body>
 
 </html>

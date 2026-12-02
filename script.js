@@ -1527,3 +1527,111 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+// Contact page form autofill and validation
+(function initContactForm() {
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+
+  var alertBox = document.getElementById("contactSuccessAlert");
+  var nameInput = document.getElementById("contactName");
+  var emailInput = document.getElementById("contactEmail");
+  var msgInput = document.getElementById("contactMessage");
+  var nameError = document.getElementById("contactNameError");
+  var emailError = document.getElementById("contactEmailError");
+  var msgError = document.getElementById("contactMessageError");
+
+  if (window.TigerAuth) {
+    var user = window.TigerAuth.getUser();
+    if (user) {
+      if (nameInput && user.name) nameInput.value = user.name;
+      if (emailInput && user.email) emailInput.value = user.email;
+    }
+  }
+
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearError(input, errorEl) {
+    if (input) input.classList.remove("is-invalid");
+    if (errorEl) {
+      errorEl.classList.remove("is-visible");
+      errorEl.textContent = "";
+    }
+  }
+
+  function setError(input, errorEl, msg) {
+    if (input) input.classList.add("is-invalid");
+    if (errorEl) {
+      errorEl.textContent = msg;
+      errorEl.classList.add("is-visible");
+    }
+  }
+
+  if (nameInput) {
+    nameInput.addEventListener("input", function () {
+      if (nameInput.value.trim()) clearError(nameInput, nameError);
+    });
+  }
+
+  if (emailInput) {
+    emailInput.addEventListener("input", function () {
+      var val = emailInput.value.trim();
+      if (!val || emailRegex.test(val)) {
+        clearError(emailInput, emailError);
+      } else {
+        setError(emailInput, emailError, "Please enter a valid email address");
+      }
+    });
+  }
+
+  if (msgInput) {
+    msgInput.addEventListener("input", function () {
+      if (msgInput.value.trim()) clearError(msgInput, msgError);
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = (nameInput ? nameInput.value : "").trim();
+    var email = (emailInput ? emailInput.value : "").trim();
+    var msg = (msgInput ? msgInput.value : "").trim();
+    var hasError = false;
+
+    if (!name) {
+      setError(nameInput, nameError, "Please enter your full name");
+      hasError = true;
+    } else {
+      clearError(nameInput, nameError);
+    }
+
+    if (!email) {
+      setError(emailInput, emailError, "Please enter your email address");
+      hasError = true;
+    } else if (!emailRegex.test(email)) {
+      setError(emailInput, emailError, "Please enter a valid email address");
+      hasError = true;
+    } else {
+      clearError(emailInput, emailError);
+    }
+
+    if (!msg) {
+      setError(msgInput, msgError, "Please enter your message");
+      hasError = true;
+    } else {
+      clearError(msgInput, msgError);
+    }
+
+    if (hasError) {
+      var firstInvalid = form.querySelector(".is-invalid");
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    if (alertBox) {
+      alertBox.classList.add("is-visible");
+      alertBox.style.display = "block";
+      alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    form.reset();
+  });
+})();

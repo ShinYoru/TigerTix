@@ -1,1315 +1,1813 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Tickets | TigerTix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="booking.css" />
+    <link rel="stylesheet" href="auth-modal.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Tickets | TigerTix</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="booking.css">
-  <link rel="stylesheet" href="auth-modal.css">
-</head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <!-- Hamburger menu -->
+      <button
+        class="mob-icon-btn mob-header-hamburger"
+        id="mobNavToggle"
+        type="button"
+      >
+        <img src="images/hamburger.png" alt="Menu" />
+      </button>
 
-<body>
-
-  <!-- ================= HEADER ================= -->
-  <header class="site-header">
-    <!-- Hamburger menu button placed on the left side beside logo -->
-    <button class="mob-icon-btn mob-header-hamburger" id="mobNavToggle" type="button">
-      <img src="images/hamburger.png" alt="Menu" />
-    </button>
-
-    <a href="index.html" class="brand">
-      <img src="images/logo.png" alt="TigerTix logo" class="brand-logo">
-      <span class="brand-text">TIGER<span>TIX</span></span>
-    </a>
-
-    <nav class="main-nav">
-      <a href="index.html">Movies</a>
-      <a href="cinema.html">Cinema</a>
-      <a href="experience.html">Experience</a>
-    </nav>
-
-    <div class="header-actions">
-      <!-- Search Component -->
-      <div class="search-widget" id="searchWidget">
-        <div class="search-pill" id="searchPill">
-          <button class="search-btn" id="searchBtn" type="button"
-            title="Search movies">
-            <img src="images/magnifying.png" class="search-icon" />
-          </button>
-          <input type="text" class="search-input" id="searchInput" placeholder="Search movies..."
-           >
-          <button class="search-clear" id="searchClear" type="button" title="Clear">
-            <img src="images/x-icon.png" alt="Clear" />
-          </button>
-        </div>
-
-        <!-- Live Search Dropdown -->
-        <div class="search-dropdown" id="searchDropdown" hidden>
-          <div class="search-dropdown-header">
-            <span class="search-dropdown-title">Movies</span>
-            <span class="search-count-badge" id="searchCountBadge">0 found</span>
-          </div>
-          <div class="search-results-list" id="searchResultsList"></div>
-        </div>
-      </div>
-
-      <!-- GUEST STATE -->
-      <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
-
-      <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
-      <div class="nav-user-area" id="navUserArea" aria-expanded="false"
-       >
-        <div class="nav-avatar">
-          <img src="images/profile-icon.png" />
-        </div>
-        <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
-        <div class="nav-dropdown" id="navDropdown">
-          <a href="account-settings.html">Account Details</a>
-          <a href="account-settings.html#bookings">Bookings &amp; Transactions</a>
-          <a href="account-settings.html#password">Change Password</a>
-          <div class="nav-dropdown-divider"></div>
-          <a href="#" class="nav-signout" id="navSignOut">Log Out</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===== MOBILE SEARCH BAR ===== -->
-  <div class="mob-search-bar" id="mobSearchBar">
-    <img src="images/magnifying.png" />
-    <input type="text" id="mobSearchInput" placeholder="Search movies...">
-    <button class="mob-search-bar-close" id="mobSearchBarClose" type="button"><img src="images/x-icon.png" alt="Close" /></button>
-    <div class="mob-search-results" id="mobSearchResults"></div>
-  </div>
-
-  <!-- ===== MOBILE DRAWER ===== -->
-  <div class="mob-drawer" id="mobDrawer">
-    <div class="mob-drawer-header">
-      <a href="index.html" class="mob-drawer-brand">
-        <img src="images/logo.png" alt="TigerTix logo">
-        <span class="mob-drawer-brand-text">TIGER<span>TIX</span></span>
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="TigerTix logo" class="brand-logo" />
+        <span class="brand-text">TIGER<span>TIX</span></span>
       </a>
-      <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button"><img src="images/x-icon.png" alt="Close" /></button>
-    </div>
-    <ul class="mob-nav-list">
-      <li class="mob-nav-item"><a href="index.html" class="mob-nav-link">Movies <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
-      <li class="mob-nav-item"><a href="cinema.html" class="mob-nav-link">Cinema <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
-      <li class="mob-nav-item"><a href="experience.html" class="mob-nav-link">Experience <img src="images/chevron-right.png" class="mob-nav-chevron" /></a></li>
-    </ul>
-  </div>
 
-  <main>
-
-    <!-- ================= MOVIE HERO BANNER ================= -->
-    <section class="bk-movie-hero" id="bkMovieHero">
-      <div class="bk-movie-hero-bg" id="bkMovieBg"></div>
-      <div class="bk-movie-hero-content">
-
-        <span class="bk-eyebrow">Now Showing</span>
-
-        <div class="bk-movie-row">
-          <!-- Poster -->
-          <div class="bk-poster-wrap">
-            <div class="bk-poster-img" id="bkPosterImg">
-              <img id="bkPosterImgTag" src="images/2-valid-ids.jpeg" alt="Movie poster">
-            </div>
-          </div>
-
-          <!-- Info -->
-          <div class="bk-movie-info">
-            <h1 class="bk-movie-title" id="bkMovieTitle">
-              2 Valid IDs <span class="badge">PG</span>
-            </h1>
-            <p class="bk-movie-meta" id="bkMovieMeta">Drama &bull; 1hr 33m &bull; Released October 14 2026</p>
-            <p class="bk-movie-desc" id="bkMovieDesc">
-              Sylvia, a poor farmer, needs two valid IDs to claim money sent for her husband's medical care. But she
-              doesn't have a single one. A quietly gripping drama about faith, identity and humanity.
-            </p>
-            <p class="bk-movie-cast" id="bkMovieCast">
-              <strong>Cast:</strong> Joey Marquez, Pokwang, Zalijan Jaranilla, Meryl Soriano, Joem Bascon
-            </p>
-            <div class="bk-movie-actions">
-              <button class="btn btn-outline btn-sm bk-btn-trailer" id="bkOpenTrailerBtn" type="button">
-                <img src="images/play-icon.png" class="bk-play-icon" />
-                Watch Trailer
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= BOOKING FLOW ================= -->
-    <section class="bk-flow-section" id="bkFlowSection">
-
-      <h2 class="bk-flow-heading">Book Tickets</h2>
-
-      <!-- 5-Step Progress Bar (Capsule Pill) -->
-      <nav class="bk-stepper">
-        <div class="bk-step is-active" data-step="1">
-          <div class="bk-step-num">1</div>
-          <span class="bk-step-label">Cinema</span>
-        </div>
-        <div class="bk-step-arrow" data-after-step="1">
-          <img src="images/chevron-right.png" class="bk-step-chevron" />
-        </div>
-        <div class="bk-step" data-step="2">
-          <div class="bk-step-num">2</div>
-          <span class="bk-step-label">Date &amp; Time</span>
-        </div>
-        <div class="bk-step-arrow" data-after-step="2">
-          <img src="images/chevron-right.png" class="bk-step-chevron" />
-        </div>
-        <div class="bk-step" data-step="3">
-          <div class="bk-step-num">3</div>
-          <span class="bk-step-label">Seats</span>
-        </div>
-        <div class="bk-step-arrow" data-after-step="3">
-          <img src="images/chevron-right.png" class="bk-step-chevron" />
-        </div>
-        <div class="bk-step" data-step="4">
-          <div class="bk-step-num">4</div>
-          <span class="bk-step-label">Payment</span>
-        </div>
-        <div class="bk-step-arrow" data-after-step="4">
-          <img src="images/chevron-right.png" class="bk-step-chevron" />
-        </div>
-        <div class="bk-step" data-step="5">
-          <div class="bk-step-num">5</div>
-          <span class="bk-step-label">E - Ticket</span>
-        </div>
+      <nav class="main-nav">
+        <a href="index.html">Movies</a>
+        <a href="cinema.html">Cinema</a>
+        <a href="experience.html">Experience</a>
       </nav>
 
-      <!-- ============= STEP 1: SELECT CINEMA ============= -->
-      <div class="bk-panel is-active" id="bkPanel1">
-        <h3 class="bk-panel-title">Select a cinema</h3>
-        <p class="bk-panel-sub">Search by name or area, or filter by city.</p>
+      <div class="header-actions">
+        <!-- Search Component -->
+        <div class="search-widget" id="searchWidget">
+          <div class="search-pill" id="searchPill">
+            <button
+              class="search-btn"
+              id="searchBtn"
+              type="button"
+              title="Search movies"
+            >
+              <img src="images/magnifying.png" class="search-icon" />
+            </button>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search movies..."
+            />
+            <button
+              class="search-clear"
+              id="searchClear"
+              type="button"
+              title="Clear"
+            >
+              <img src="images/x-icon.png" alt="Clear" />
+            </button>
+          </div>
 
-        <!-- Search Box -->
-        <div class="bk-cinema-search-wrap">
-          <img src="images/magnifying.png" class="bk-search-ico" />
-          <input type="text" class="bk-cinema-search" id="cinemaSearch" placeholder="Search city, area or location"
-           >
+          <!-- Live Search Dropdown -->
+          <div class="search-dropdown" id="searchDropdown" hidden>
+            <div class="search-dropdown-header">
+              <span class="search-dropdown-title">Movies</span>
+              <span class="search-count-badge" id="searchCountBadge"
+                >0 found</span
+              >
+            </div>
+            <div class="search-results-list" id="searchResultsList"></div>
+          </div>
         </div>
 
-        <!-- City Filter Pills -->
-        <div class="bk-city-pills">
-          <button class="bk-city-pill is-active" data-city="all">All areas <span
-              class="city-count">6</span></button>
-          <button class="bk-city-pill" data-city="Makati">Makati <span
-              class="city-count">1</span></button>
-          <button class="bk-city-pill" data-city="Pasay">Pasay <span
-              class="city-count">2</span></button>
-          <button class="bk-city-pill" data-city="Quezon">Quezon <span
-              class="city-count">2</span></button>
-          <button class="bk-city-pill" data-city="Taguig">Taguig <span
-              class="city-count">1</span></button>
-        </div>
+        <!-- GUEST STATE -->
+        <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
-        <p class="bk-cinema-count" id="cinemaCount">6 cinemas</p>
-
-        <!-- Cinema Grid -->
-        <div class="bk-cinema-grid" id="cinemaGrid">
-
-          <label class="bk-cinema-card is-selected" data-city="Makati" data-cinema="Glorietta 4"
-            data-addr="Ayala Center, Makati City" data-formats="Regular ScreenX Director's Club">
-            <input type="radio" name="cinema" value="Glorietta 4" checked>
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">Glorietta 4</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                Ayala Center, Makati City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-                <span class="bk-fmt-tag">ScreenX</span>
-                <span class="bk-fmt-tag">Director's Club</span>
-              </div>
-            </div>
-          </label>
-
-          <label class="bk-cinema-card" data-city="Pasay" data-cinema="SM Mall of Asia" data-addr="Pasay City"
-            data-formats="Regular IMAX">
-            <input type="radio" name="cinema" value="SM Mall of Asia">
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">SM Mall of Asia</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                Pasay City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-                <span class="bk-fmt-tag">IMAX</span>
-              </div>
-            </div>
-          </label>
-
-          <label class="bk-cinema-card" data-city="Quezon" data-cinema="Robinsons Galleria"
-            data-addr="Ortigas Avenue, Quezon City" data-formats="Regular">
-            <input type="radio" name="cinema" value="Robinsons Galleria">
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">Robinsons Galleria</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                Ortigas Avenue, Quezon City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-              </div>
-            </div>
-          </label>
-
-          <label class="bk-cinema-card" data-city="Pasay" data-cinema="Newport Mall"
-            data-addr="Newport Blvd, Pasay City" data-formats="Regular Director's Club">
-            <input type="radio" name="cinema" value="Newport Mall">
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">Newport Mall</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                Newport Blvd, Pasay City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-                <span class="bk-fmt-tag">Director's Club</span>
-              </div>
-            </div>
-          </label>
-
-          <label class="bk-cinema-card" data-city="Taguig" data-cinema="Uptown Mall" data-addr="9th Ave, Taguig City"
-            data-formats="Regular ScreenX">
-            <input type="radio" name="cinema" value="Uptown Mall">
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">Uptown Mall</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                9th Ave, Taguig City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-                <span class="bk-fmt-tag">ScreenX</span>
-              </div>
-            </div>
-          </label>
-
-          <label class="bk-cinema-card" data-city="Quezon" data-cinema="SM City North EDSA"
-            data-addr="North Avenue, Quezon City" data-formats="Regular IMAX">
-            <input type="radio" name="cinema" value="SM City North EDSA">
-            <div class="bk-cinema-card-inner">
-              <div class="bk-cinema-top">
-                <div class="bk-cinema-name-wrap">
-                  <span class="bk-cinema-name">SM City North EDSA</span>
-                </div>
-                <div class="bk-cinema-radio-dot"></div>
-              </div>
-              <p class="bk-cinema-addr">
-                <img src="images/pin.png" class="cinema-pin-icon" />
-                North Avenue, Quezon City
-              </p>
-              <div class="bk-cinema-formats">
-                <span class="bk-fmt-tag">Regular</span>
-                <span class="bk-fmt-tag">IMAX</span>
-              </div>
-            </div>
-          </label>
-
+        <!-- SIGNED-IN STATE -->
+        <div class="nav-user-area" id="navUserArea" aria-expanded="false">
+          <div class="nav-avatar">
+            <img src="images/profile-icon.png" />
+          </div>
+          <span class="nav-greeting" id="navGreeting">Hi, Tiger!</span>
+          <div class="nav-dropdown" id="navDropdown">
+            <a href="account-settings.html">Account Details</a>
+            <a href="account-settings.html#bookings"
+              >Bookings &amp; Transactions</a
+            >
+            <a href="account-settings.html#password">Change Password</a>
+            <div class="nav-dropdown-divider"></div>
+            <a href="#" class="nav-signout" id="navSignOut">Log Out</a>
+          </div>
         </div>
       </div>
+    </header>
 
-      <!-- ============= STEP 2: DATE & TIME ============= -->
-      <div class="bk-panel" id="bkPanel2">
-        <h3 class="bk-panel-title">Select date and time</h3>
-        <p class="bk-panel-sub">Choose a day, filter by experience if you like, then pick a showtime.</p>
+    <!-- MOBILE SEARCH BAR -->
+    <div class="mob-search-bar" id="mobSearchBar">
+      <img src="images/magnifying.png" />
+      <input type="text" id="mobSearchInput" placeholder="Search movies..." />
+      <button class="mob-search-bar-close" id="mobSearchBarClose" type="button">
+        <img src="images/x-icon.png" alt="Close" />
+      </button>
+      <div class="mob-search-results" id="mobSearchResults"></div>
+    </div>
 
-        <!-- Outer Container Card -->
-        <div class="bk-dt-card-container">
-
-          <!-- Section 1: Date -->
-          <div class="bk-dt-section">
-            <h4 class="bk-dt-section-title">Date</h4>
-            <div class="bk-dt-date-grid" id="bkDateRow">
-              <button type="button" class="bk-dt-date-card is-active" data-date="Today" data-day="29" data-month="Nov"
-                data-day-name="Sun">
-                <span class="bk-dt-day-name">Today</span>
-                <div class="bk-dt-day-val">
-                  <span class="bk-dt-num">29</span>
-                  <span class="bk-dt-month">Nov</span>
-                </div>
-              </button>
-
-              <button type="button" class="bk-dt-date-card" data-date="Tomorrow" data-day="30" data-month="Nov"
-                data-day-name="Mon">
-                <span class="bk-dt-day-name">Tomorrow</span>
-                <div class="bk-dt-day-val">
-                  <span class="bk-dt-num">30</span>
-                  <span class="bk-dt-month">Nov</span>
-                </div>
-              </button>
-
-              <button type="button" class="bk-dt-date-card" data-date="Tue" data-day="1" data-month="Dec"
-                data-day-name="Tue">
-                <span class="bk-dt-day-name">Tue</span>
-                <div class="bk-dt-day-val">
-                  <span class="bk-dt-num">1</span>
-                  <span class="bk-dt-month">Dec</span>
-                </div>
-              </button>
-
-              <button type="button" class="bk-dt-date-card" data-date="Wed" data-day="2" data-month="Dec"
-                data-day-name="Wed">
-                <span class="bk-dt-day-name">Wed</span>
-                <div class="bk-dt-day-val">
-                  <span class="bk-dt-num">2</span>
-                  <span class="bk-dt-month">Dec</span>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Section 2: Format Filter Capsule -->
-          <div class="bk-dt-section">
-            <h4 class="bk-dt-section-title">Experience</h4>
-            <div class="bk-dt-format-track">
-              <div class="bk-dt-fmt-glider" id="bkFmtGlider"></div>
-              <button type="button" class="bk-dt-fmt-btn is-active" data-format="all">
-                <span class="bk-dt-fmt-label">All Experience</span>
-                <span class="bk-dt-fmt-count">4</span>
-              </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="Regular">
-                <span class="bk-dt-fmt-label">Regular</span>
-                <span class="bk-dt-fmt-count">4</span>
-              </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="IMAX">
-                <span class="bk-dt-fmt-label">IMAX</span>
-                <span class="bk-dt-fmt-count">2</span>
-              </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="ScreenX">
-                <span class="bk-dt-fmt-label">ScreenX</span>
-                <span class="bk-dt-fmt-count">4</span>
-              </button>
-              <button type="button" class="bk-dt-fmt-btn" data-format="Director's Club"
-               >
-                <span class="bk-dt-fmt-label">Director's Club</span>
-                <span class="bk-dt-fmt-count">4</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Horizontal Divider -->
-          <div class="bk-dt-divider"></div>
-
-          <!-- Section 3: Showtime -->
-          <div class="bk-dt-section" id="bkTimeSlotsSection">
-            <h4 class="bk-dt-section-title">Showtime</h4>
-            <div id="bkTimeSlotsContainer">
-              <!-- Regular Category -->
-              <div class="bk-dt-showtime-group" data-group-format="Regular">
-                <div class="bk-dt-cat-header">
-                  <span class="bk-dt-cat-name">Regular</span>
-                  <span class="bk-dt-cat-count">4 showtimes</span>
-                </div>
-                <div class="bk-dt-time-row">
-                  <button type="button" class="bk-dt-time-btn" data-format="Regular" data-time="11:30 AM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    11:30 AM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn is-active" data-format="Regular" data-time="12:10 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    12:10 PM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn" data-format="Regular" data-time="2:35 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    2:35 PM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn" data-format="Regular" data-time="5:30 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    5:30 PM
-                  </button>
-                </div>
-              </div>
-
-              <!-- IMAX Category -->
-              <div class="bk-dt-showtime-group" data-group-format="IMAX">
-                <div class="bk-dt-cat-header">
-                  <span class="bk-dt-cat-name">IMAX</span>
-                  <span class="bk-dt-cat-count">2 showtimes</span>
-                </div>
-                <div class="bk-dt-time-row">
-                  <button type="button" class="bk-dt-time-btn" data-format="IMAX" data-time="1:45 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    1:45 PM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn" data-format="IMAX" data-time="6:15 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    6:15 PM
-                  </button>
-                </div>
-              </div>
-
-              <!-- ScreenX Category -->
-              <div class="bk-dt-showtime-group" data-group-format="ScreenX">
-                <div class="bk-dt-cat-header">
-                  <span class="bk-dt-cat-name">ScreenX</span>
-                  <span class="bk-dt-cat-count">2 showtimes</span>
-                </div>
-                <div class="bk-dt-time-row">
-                  <button type="button" class="bk-dt-time-btn" data-format="ScreenX" data-time="7:30 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    7:30 PM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn" data-format="ScreenX" data-time="9:45 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    9:45 PM
-                  </button>
-                </div>
-              </div>
-
-              <!-- Director's Club Category -->
-              <div class="bk-dt-showtime-group" data-group-format="Director's Club">
-                <div class="bk-dt-cat-header">
-                  <span class="bk-dt-cat-name">Director's Club</span>
-                  <span class="bk-dt-cat-count">2 showtimes</span>
-                </div>
-                <div class="bk-dt-time-row">
-                  <button type="button" class="bk-dt-time-btn" data-format="Director's Club" data-time="7:30 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    7:30 PM
-                  </button>
-                  <button type="button" class="bk-dt-time-btn" data-format="Director's Club" data-time="9:45 PM">
-                    <img src="images/check-icon.png" class="bk-time-check-ico" />
-                    9:45 PM
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div> <!-- /.bk-dt-card-container -->
+    <!-- MOBILE DRAWER -->
+    <div class="mob-drawer" id="mobDrawer">
+      <div class="mob-drawer-header">
+        <a href="index.html" class="mob-drawer-brand">
+          <img src="images/logo.png" alt="TigerTix logo" />
+          <span class="mob-drawer-brand-text">TIGER<span>TIX</span></span>
+        </a>
+        <button class="mob-drawer-close-btn" id="mobDrawerClose" type="button">
+          <img src="images/x-icon.png" alt="Close" />
+        </button>
       </div>
+      <ul class="mob-nav-list">
+        <li class="mob-nav-item">
+          <a href="index.html" class="mob-nav-link"
+            >Movies <img src="images/chevron-right.png" class="mob-nav-chevron"
+          /></a>
+        </li>
+        <li class="mob-nav-item">
+          <a href="cinema.html" class="mob-nav-link"
+            >Cinema <img src="images/chevron-right.png" class="mob-nav-chevron"
+          /></a>
+        </li>
+        <li class="mob-nav-item">
+          <a href="experience.html" class="mob-nav-link"
+            >Experience
+            <img src="images/chevron-right.png" class="mob-nav-chevron"
+          /></a>
+        </li>
+      </ul>
+    </div>
 
-      <!-- ============= STEP 3: SEATS ============= -->
-      <div class="bk-panel" id="bkPanel3">
-        <h3 class="bk-panel-title">Select Seats</h3>
-        <p class="bk-panel-sub">Click on available seats to reserve</p>
+    <main>
+      <!-- MOVIE HERO BANNER -->
+      <section class="bk-movie-hero" id="bkMovieHero">
+        <div class="bk-movie-hero-bg" id="bkMovieBg"></div>
+        <div class="bk-movie-hero-content">
+          <span class="bk-eyebrow">Now Showing</span>
 
-        <!-- Outer Seat Card Container -->
-        <div class="bk-seat-card-container">
-
-          <!-- Cinema Screen Indicator -->
-          <div class="bk-screen-container">
-            <div class="bk-screen-bar-wrap">
-              <div class="bk-screen-endpoint"></div>
-              <div class="bk-screen-line"></div>
-              <div class="bk-screen-endpoint"></div>
-            </div>
-            <p class="bk-screen-sub">Cinema screen this way</p>
-          </div>
-
-          <!-- Inner Seats Card -->
-          <div class="bk-seats-inner-card">
-            <!-- Mobile Seat Zoom Controls -->
-            <div class="bk-seat-zoom-controls">
-              <button type="button" class="bk-zoom-btn" id="bkZoomOutBtn" title="Zoom Out">&minus;</button>
-              <button type="button" class="bk-zoom-btn bk-zoom-reset" id="bkZoomResetBtn" title="Reset Position">Reset Position</button>
-              <button type="button" class="bk-zoom-btn" id="bkZoomInBtn" title="Zoom In">+</button>
-            </div>
-
-            <div class="bk-seat-map-viewport" id="bkSeatMapViewport">
-              <div class="bk-seat-map" id="bkSeatMap">
-                <!-- Rows generated by JS -->
+          <div class="bk-movie-row">
+            <!-- Poster -->
+            <div class="bk-poster-wrap">
+              <div class="bk-poster-img" id="bkPosterImg">
+                <img
+                  id="bkPosterImgTag"
+                  src="images/2-valid-ids.jpeg"
+                  alt="Movie poster"
+                />
               </div>
             </div>
 
-            <!-- Legend -->
-            <div class="bk-seat-legend">
-              <div class="bk-legend-item">
-                <span class="bk-legend-box available"></span>
-                <span class="bk-legend-text">Available</span>
-              </div>
-              <div class="bk-legend-item">
-                <span class="bk-legend-box unavailable"></span>
-                <span class="bk-legend-text">Unavailable</span>
-              </div>
-              <div class="bk-legend-item">
-                <span class="bk-legend-box selected"></span>
-                <span class="bk-legend-text is-gold">Selected</span>
+            <!-- Info -->
+            <div class="bk-movie-info">
+              <h1 class="bk-movie-title" id="bkMovieTitle">
+                2 Valid IDs <span class="badge">PG</span>
+              </h1>
+              <p class="bk-movie-meta" id="bkMovieMeta">
+                Drama &bull; 1hr 33m &bull; Released October 14 2026
+              </p>
+              <p class="bk-movie-desc" id="bkMovieDesc">
+                Sylvia, a poor farmer, needs two valid IDs to claim money sent
+                for her husband's medical care. But she doesn't have a single
+                one. A quietly gripping drama about faith, identity and
+                humanity.
+              </p>
+              <p class="bk-movie-cast" id="bkMovieCast">
+                <strong>Cast:</strong> Joey Marquez, Pokwang, Zalijan Jaranilla,
+                Meryl Soriano, Joem Bascon
+              </p>
+              <div class="bk-movie-actions">
+                <button
+                  class="btn btn-outline btn-sm bk-btn-trailer"
+                  id="bkOpenTrailerBtn"
+                  type="button"
+                >
+                  <img src="images/play-icon.png" class="bk-play-icon" />
+                  Watch Trailer
+                </button>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Seat Selection Summary Strip (Clean in-content display) -->
-          <div class="bk-seat-summary-strip">
-            <div class="bk-seat-strip-col">
-              <span class="bk-seat-strip-label">Selected Seats:</span>
-              <span class="bk-seat-strip-val is-gold" id="sumSeats">None</span>
-            </div>
-            <div class="bk-seat-strip-col bk-seat-strip-price-col">
-              <span class="bk-seat-strip-label">Total Price:</span>
-              <span class="bk-seat-strip-price" id="sumTotal">₱0.00</span>
-            </div>
+      <!-- BOOKING FLOW -->
+      <section class="bk-flow-section" id="bkFlowSection">
+        <h2 class="bk-flow-heading">Book Tickets</h2>
+
+        <!-- 5-Step Progress Bar -->
+        <nav class="bk-stepper">
+          <div class="bk-step is-active" data-step="1">
+            <div class="bk-step-num">1</div>
+            <span class="bk-step-label">Cinema</span>
+          </div>
+          <div class="bk-step-arrow" data-after-step="1">
+            <img src="images/chevron-right.png" class="bk-step-chevron" />
+          </div>
+          <div class="bk-step" data-step="2">
+            <div class="bk-step-num">2</div>
+            <span class="bk-step-label">Date &amp; Time</span>
+          </div>
+          <div class="bk-step-arrow" data-after-step="2">
+            <img src="images/chevron-right.png" class="bk-step-chevron" />
+          </div>
+          <div class="bk-step" data-step="3">
+            <div class="bk-step-num">3</div>
+            <span class="bk-step-label">Seats</span>
+          </div>
+          <div class="bk-step-arrow" data-after-step="3">
+            <img src="images/chevron-right.png" class="bk-step-chevron" />
+          </div>
+          <div class="bk-step" data-step="4">
+            <div class="bk-step-num">4</div>
+            <span class="bk-step-label">Payment</span>
+          </div>
+          <div class="bk-step-arrow" data-after-step="4">
+            <img src="images/chevron-right.png" class="bk-step-chevron" />
+          </div>
+          <div class="bk-step" data-step="5">
+            <div class="bk-step-num">5</div>
+            <span class="bk-step-label">E - Ticket</span>
+          </div>
+        </nav>
+
+        <!-- STEP 1: SELECT CINEMA -->
+        <div class="bk-panel is-active" id="bkPanel1">
+          <h3 class="bk-panel-title">Select a cinema</h3>
+          <p class="bk-panel-sub">Search by name or area, or filter by city.</p>
+
+          <!-- Search Box -->
+          <div class="bk-cinema-search-wrap">
+            <img src="images/magnifying.png" class="bk-search-ico" />
+            <input
+              type="text"
+              class="bk-cinema-search"
+              id="cinemaSearch"
+              placeholder="Search city, area or location"
+            />
           </div>
 
-        </div> <!-- /.bk-seat-card-container -->
-      </div>
-
-      <!-- ============= STEP 4: PAYMENT ============= -->
-      <div class="bk-panel" id="bkPanel4">
-        <h3 class="bk-panel-title">Booking summary and payment</h3>
-        <p class="bk-panel-sub">Check your order, then choose how to pay.</p>
-
-        <!-- Payment Countdown Timer Banner (HCI Affordance / Signifier) -->
-        <div class="bk-pay-timer-banner" id="bkPayTimerBanner" aria-live="polite" aria-atomic="true">
-          <div class="bk-pay-timer-icon-wrap">
-            <img src="images/timer-clock.png" class="bk-pay-timer-icon" />
+          <!-- City Filter -->
+          <div class="bk-city-pills">
+            <button class="bk-city-pill is-active" data-city="all">
+              All areas <span class="city-count">6</span>
+            </button>
+            <button class="bk-city-pill" data-city="Makati">
+              Makati <span class="city-count">1</span>
+            </button>
+            <button class="bk-city-pill" data-city="Pasay">
+              Pasay <span class="city-count">2</span>
+            </button>
+            <button class="bk-city-pill" data-city="Quezon">
+              Quezon <span class="city-count">2</span>
+            </button>
+            <button class="bk-city-pill" data-city="Taguig">
+              Taguig <span class="city-count">1</span>
+            </button>
           </div>
-          <div class="bk-pay-timer-content">
-            <span class="bk-pay-timer-label">Time remaining to select payment method:</span>
-            <strong class="bk-pay-timer-display" id="bkPayTimerDisplay">10:00</strong>
+
+          <p class="bk-cinema-count" id="cinemaCount">6 cinemas</p>
+
+          <!-- Cinema Grid -->
+          <div class="bk-cinema-grid" id="cinemaGrid">
+            <label
+              class="bk-cinema-card is-selected"
+              data-city="Makati"
+              data-cinema="Glorietta 4"
+              data-addr="Ayala Center, Makati City"
+              data-formats="Regular ScreenX Director's Club"
+            >
+              <input type="radio" name="cinema" value="Glorietta 4" checked />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">Glorietta 4</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  Ayala Center, Makati City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                  <span class="bk-fmt-tag">ScreenX</span>
+                  <span class="bk-fmt-tag">Director's Club</span>
+                </div>
+              </div>
+            </label>
+
+            <label
+              class="bk-cinema-card"
+              data-city="Pasay"
+              data-cinema="SM Mall of Asia"
+              data-addr="Pasay City"
+              data-formats="Regular IMAX"
+            >
+              <input type="radio" name="cinema" value="SM Mall of Asia" />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">SM Mall of Asia</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  Pasay City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                  <span class="bk-fmt-tag">IMAX</span>
+                </div>
+              </div>
+            </label>
+
+            <label
+              class="bk-cinema-card"
+              data-city="Quezon"
+              data-cinema="Robinsons Galleria"
+              data-addr="Ortigas Avenue, Quezon City"
+              data-formats="Regular"
+            >
+              <input type="radio" name="cinema" value="Robinsons Galleria" />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">Robinsons Galleria</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  Ortigas Avenue, Quezon City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                </div>
+              </div>
+            </label>
+
+            <label
+              class="bk-cinema-card"
+              data-city="Pasay"
+              data-cinema="Newport Mall"
+              data-addr="Newport Blvd, Pasay City"
+              data-formats="Regular Director's Club"
+            >
+              <input type="radio" name="cinema" value="Newport Mall" />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">Newport Mall</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  Newport Blvd, Pasay City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                  <span class="bk-fmt-tag">Director's Club</span>
+                </div>
+              </div>
+            </label>
+
+            <label
+              class="bk-cinema-card"
+              data-city="Taguig"
+              data-cinema="Uptown Mall"
+              data-addr="9th Ave, Taguig City"
+              data-formats="Regular ScreenX"
+            >
+              <input type="radio" name="cinema" value="Uptown Mall" />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">Uptown Mall</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  9th Ave, Taguig City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                  <span class="bk-fmt-tag">ScreenX</span>
+                </div>
+              </div>
+            </label>
+
+            <label
+              class="bk-cinema-card"
+              data-city="Quezon"
+              data-cinema="SM City North EDSA"
+              data-addr="North Avenue, Quezon City"
+              data-formats="Regular IMAX"
+            >
+              <input type="radio" name="cinema" value="SM City North EDSA" />
+              <div class="bk-cinema-card-inner">
+                <div class="bk-cinema-top">
+                  <div class="bk-cinema-name-wrap">
+                    <span class="bk-cinema-name">SM City North EDSA</span>
+                  </div>
+                  <div class="bk-cinema-radio-dot"></div>
+                </div>
+                <p class="bk-cinema-addr">
+                  <img src="images/pin.png" class="cinema-pin-icon" />
+                  North Avenue, Quezon City
+                </p>
+                <div class="bk-cinema-formats">
+                  <span class="bk-fmt-tag">Regular</span>
+                  <span class="bk-fmt-tag">IMAX</span>
+                </div>
+              </div>
+            </label>
           </div>
         </div>
 
-        <!-- Outer Card Container (2-Column Grid) -->
-        <div class="bk-pay-card-container">
+        <!-- STEP 2: DATE & TIME -->
+        <div class="bk-panel" id="bkPanel2">
+          <h3 class="bk-panel-title">Select date and time</h3>
+          <p class="bk-panel-sub">
+            Choose a day, filter by experience if you like, then pick a
+            showtime.
+          </p>
 
-          <!-- Left Column: Ticket Summary -->
-          <div class="bk-ts-card">
-            <h4 class="bk-ts-title">Ticket Summary</h4>
-            <div class="bk-ts-title-divider"></div>
+          <!-- Outer Container Card -->
+          <div class="bk-dt-card-container">
+            <!-- Section 1: Date -->
+            <div class="bk-dt-section">
+              <h4 class="bk-dt-section-title">Date</h4>
+              <div class="bk-dt-date-grid" id="bkDateRow">
+                <button
+                  type="button"
+                  class="bk-dt-date-card is-active"
+                  data-date="Today"
+                  data-day="29"
+                  data-month="Nov"
+                  data-day-name="Sun"
+                >
+                  <span class="bk-dt-day-name">Today</span>
+                  <div class="bk-dt-day-val">
+                    <span class="bk-dt-num">29</span>
+                    <span class="bk-dt-month">Nov</span>
+                  </div>
+                </button>
 
-            <!-- Movie -->
-            <div class="bk-ts-block">
-              <span class="bk-ts-label">MOVIE</span>
-              <div class="bk-ts-val" id="tsMovie">2 Valid IDs</div>
-            </div>
-            <div class="bk-ts-divider"></div>
+                <button
+                  type="button"
+                  class="bk-dt-date-card"
+                  data-date="Tomorrow"
+                  data-day="30"
+                  data-month="Nov"
+                  data-day-name="Mon"
+                >
+                  <span class="bk-dt-day-name">Tomorrow</span>
+                  <div class="bk-dt-day-val">
+                    <span class="bk-dt-num">30</span>
+                    <span class="bk-dt-month">Nov</span>
+                  </div>
+                </button>
 
-            <!-- Cinema -->
-            <div class="bk-ts-block">
-              <div class="bk-ts-row-header">
-                <span class="bk-ts-label">CINEMA</span>
-                <button type="button" class="bk-ts-change-btn" data-goto="1">Change</button>
+                <button
+                  type="button"
+                  class="bk-dt-date-card"
+                  data-date="Tue"
+                  data-day="1"
+                  data-month="Dec"
+                  data-day-name="Tue"
+                >
+                  <span class="bk-dt-day-name">Tue</span>
+                  <div class="bk-dt-day-val">
+                    <span class="bk-dt-num">1</span>
+                    <span class="bk-dt-month">Dec</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  class="bk-dt-date-card"
+                  data-date="Wed"
+                  data-day="2"
+                  data-month="Dec"
+                  data-day-name="Wed"
+                >
+                  <span class="bk-dt-day-name">Wed</span>
+                  <div class="bk-dt-day-val">
+                    <span class="bk-dt-num">2</span>
+                    <span class="bk-dt-month">Dec</span>
+                  </div>
+                </button>
               </div>
-              <div class="bk-ts-val" id="tsCinema">Glorietta 4</div>
-              <div class="bk-ts-sub" id="tsCinemaAddr">Ayala Center, Makati City</div>
             </div>
-            <div class="bk-ts-divider"></div>
 
-            <!-- Date and Time -->
-            <div class="bk-ts-block">
-              <div class="bk-ts-row-header">
-                <span class="bk-ts-label">DATE AND TIME</span>
-                <button type="button" class="bk-ts-change-btn" data-goto="2">Change</button>
+            <!-- Section 2: Format Filter -->
+            <div class="bk-dt-section">
+              <h4 class="bk-dt-section-title">Experience</h4>
+              <div class="bk-dt-format-track">
+                <div class="bk-dt-fmt-glider" id="bkFmtGlider"></div>
+                <button
+                  type="button"
+                  class="bk-dt-fmt-btn is-active"
+                  data-format="all"
+                >
+                  <span class="bk-dt-fmt-label">All Experience</span>
+                  <span class="bk-dt-fmt-count">4</span>
+                </button>
+                <button
+                  type="button"
+                  class="bk-dt-fmt-btn"
+                  data-format="Regular"
+                >
+                  <span class="bk-dt-fmt-label">Regular</span>
+                  <span class="bk-dt-fmt-count">4</span>
+                </button>
+                <button type="button" class="bk-dt-fmt-btn" data-format="IMAX">
+                  <span class="bk-dt-fmt-label">IMAX</span>
+                  <span class="bk-dt-fmt-count">2</span>
+                </button>
+                <button
+                  type="button"
+                  class="bk-dt-fmt-btn"
+                  data-format="ScreenX"
+                >
+                  <span class="bk-dt-fmt-label">ScreenX</span>
+                  <span class="bk-dt-fmt-count">4</span>
+                </button>
+                <button
+                  type="button"
+                  class="bk-dt-fmt-btn"
+                  data-format="Director's Club"
+                >
+                  <span class="bk-dt-fmt-label">Director's Club</span>
+                  <span class="bk-dt-fmt-count">4</span>
+                </button>
               </div>
-              <div class="bk-ts-val" id="tsDateTime">Sun 29 Nov &bull; 7:30 PM</div>
-              <div class="bk-ts-sub" id="tsFormat">Regular &bull; 2D</div>
             </div>
-            <div class="bk-ts-divider"></div>
 
-            <!-- Seats -->
-            <div class="bk-ts-block">
-              <div class="bk-ts-row-header">
-                <span class="bk-ts-label">SEATS</span>
-                <button type="button" class="bk-ts-change-btn" data-goto="3">Change</button>
+            <!-- Divider -->
+            <div class="bk-dt-divider"></div>
+
+            <!-- Section 3: Showtime -->
+            <div class="bk-dt-section" id="bkTimeSlotsSection">
+              <h4 class="bk-dt-section-title">Showtime</h4>
+              <div id="bkTimeSlotsContainer">
+                <!-- Regular Category -->
+                <div class="bk-dt-showtime-group" data-group-format="Regular">
+                  <div class="bk-dt-cat-header">
+                    <span class="bk-dt-cat-name">Regular</span>
+                    <span class="bk-dt-cat-count">4 showtimes</span>
+                  </div>
+                  <div class="bk-dt-time-row">
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="Regular"
+                      data-time="11:30 AM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      11:30 AM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn is-active"
+                      data-format="Regular"
+                      data-time="12:10 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      12:10 PM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="Regular"
+                      data-time="2:35 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      2:35 PM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="Regular"
+                      data-time="5:30 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      5:30 PM
+                    </button>
+                  </div>
+                </div>
+
+                <!-- IMAX Category -->
+                <div class="bk-dt-showtime-group" data-group-format="IMAX">
+                  <div class="bk-dt-cat-header">
+                    <span class="bk-dt-cat-name">IMAX</span>
+                    <span class="bk-dt-cat-count">2 showtimes</span>
+                  </div>
+                  <div class="bk-dt-time-row">
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="IMAX"
+                      data-time="1:45 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      1:45 PM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="IMAX"
+                      data-time="6:15 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      6:15 PM
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ScreenX Category -->
+                <div class="bk-dt-showtime-group" data-group-format="ScreenX">
+                  <div class="bk-dt-cat-header">
+                    <span class="bk-dt-cat-name">ScreenX</span>
+                    <span class="bk-dt-cat-count">2 showtimes</span>
+                  </div>
+                  <div class="bk-dt-time-row">
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="ScreenX"
+                      data-time="7:30 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      7:30 PM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="ScreenX"
+                      data-time="9:45 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      9:45 PM
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Director's Club Category -->
+                <div
+                  class="bk-dt-showtime-group"
+                  data-group-format="Director's Club"
+                >
+                  <div class="bk-dt-cat-header">
+                    <span class="bk-dt-cat-name">Director's Club</span>
+                    <span class="bk-dt-cat-count">2 showtimes</span>
+                  </div>
+                  <div class="bk-dt-time-row">
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="Director's Club"
+                      data-time="7:30 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      7:30 PM
+                    </button>
+                    <button
+                      type="button"
+                      class="bk-dt-time-btn"
+                      data-format="Director's Club"
+                      data-time="9:45 PM"
+                    >
+                      <img
+                        src="images/check-icon.png"
+                        class="bk-time-check-ico"
+                      />
+                      9:45 PM
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="bk-ts-val" id="tsSeats">None selected</div>
-              <div class="bk-ts-sub" id="tsSeatCalc">0 tickets x ₱350.00</div>
-            </div>
-            <div class="bk-ts-divider"></div>
-
-            <!-- Total -->
-            <div class="bk-ts-total-row">
-              <span class="bk-ts-total-label">Total</span>
-              <span class="bk-ts-total-val" id="tsTotal">₱0.00</span>
             </div>
           </div>
-
-          <!-- Right Column: Payment Method -->
-          <div class="bk-pm-section">
-            <h4 class="bk-pm-title">Payment Method</h4>
-
-            <!-- Option 1: Credit or debit card -->
-            <div class="bk-pay-box is-active" data-method="card">
-              <div class="bk-pay-header">
-                <div class="bk-pay-header-left">
-                  <div class="bk-radio-outer">
-                    <div class="bk-radio-inner"></div>
-                  </div>
-                  <span class="bk-pay-title">Credit or debit card</span>
-                </div>
-                <div class="bk-card-logos">
-                  <!-- PayPal -->
-                  <span class="bk-brand-badge paypal">
-                  <img src="images/paypal-logo.webp" />
-                  </span>
-                  <!-- Mastercard -->
-                  <span class="bk-brand-badge mastercard">
-                   <img src="images/mastercard-logo.webp" />
-                  </span>
-                  <!-- VISA -->
-                  <span class="bk-brand-badge visa">
-                    <img src="images/visa-logo.webp" />
-                  </span>
-                </div>
-              </div>
-
-              <!-- Card Input Fields -->
-              <div class="bk-pay-fields">
-                <div class="bk-pay-field">
-                  <label class="bk-field-label" for="cardNum">Card Number</label>
-                  <input type="text" class="bk-form-input" id="cardNum" placeholder="1234 1234 1234 1234" maxlength="19"
-                   >
-                  <div class="bk-field-error" id="cardNumError"></div>
-                </div>
-
-                <div class="bk-pay-row-2">
-                  <div class="bk-pay-field">
-                    <label class="bk-field-label" for="cardExp">Expiration Date</label>
-                    <input type="text" class="bk-form-input" id="cardExp" placeholder="MM/YY" maxlength="5"
-                     >
-                    <div class="bk-field-error" id="cardExpError"></div>
-                  </div>
-                  <div class="bk-pay-field">
-                    <label class="bk-field-label" for="cardCvc">CVV / CVC</label>
-                    <div class="pw-field-wrap">
-                      <input class="bk-form-input" type="password" id="cardCvc" placeholder="123" maxlength="3"
-                       >
-                      <button type="button" class="pw-toggle-btn">
-                        <img src="images/eye.png" alt="Show password" class="eye-icon" />
-                        <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" />
-                      </button>
-                    </div>
-                    <div class="bk-field-error" id="cardCvcError"></div>
-                  </div>
-                </div>
-
-                <div class="bk-pay-field">
-                  <label class="bk-field-label" for="cardName">Name on card</label>
-                  <input type="text" class="bk-form-input" id="cardName" placeholder="First and Last Name"
-                   >
-                  <div class="bk-field-error" id="cardNameError"></div>
-                </div>
-
-                <div class="bk-pay-field">
-                  <label class="bk-field-label" for="payEmail">Email</label>
-                  <input type="email" class="bk-form-input" id="payEmail" placeholder="Your email">
-                  <div class="bk-field-error" id="payEmailError"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Option 2: GCash -->
-            <div class="bk-pay-box" data-method="gcash" data-label="GCash">
-              <div class="bk-pay-header">
-                <div class="bk-pay-header-left">
-                  <div class="bk-radio-outer">
-                    <div class="bk-radio-inner"></div>
-                  </div>
-                  <span class="bk-pay-title">Gcash</span>
-                </div>
-                <div class="bk-card-logos">
-                  <span class="bk-brand-badge gcash-badge">
-                    <img src="images/gcash-logo.png" alt="GCash" />
-                  </span>
-                </div>
-              </div>
-              <div class="bk-pay-fields bk-wallet-fields">
-                <div class="bk-wallet-amount-row">
-                  <span class="bk-wallet-amount-label">Amount to approve</span>
-                  <span class="bk-wallet-amount-val" id="gcashAmountVal">&#8369;350.00</span>
-                </div>
-                <div class="bk-wallet-steps">
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">1</span>
-                    <span class="bk-wallet-step-txt">Proceed to GCash, where you will be redirected to its official
-                      website to complete your payment.</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">2</span>
-                    <span class="bk-wallet-step-txt">Authorize the <span id="gcashStepAmt">&#8369;350.00</span> payment
-                      via GCash</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">3</span>
-                    <span class="bk-wallet-step-txt">You will be redirected back to this page, and your e-ticket will be
-                      sent to your registered email address.</span>
-                  </div>
-                </div>
-                <div class="bk-wallet-security">
-                  <img src="images/lock-icon.png" class="bk-lock-icon" />
-                  <span>You will sign in through GCash’s official website, where your credentials will remain secure and
-                    confidential.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Option 3: Maya -->
-            <div class="bk-pay-box" data-method="maya" data-label="Maya">
-              <div class="bk-pay-header">
-                <div class="bk-pay-header-left">
-                  <div class="bk-radio-outer">
-                    <div class="bk-radio-inner"></div>
-                  </div>
-                  <span class="bk-pay-title">Maya</span>
-                </div>
-                <div class="bk-card-logos">
-                  <span class="bk-brand-badge maya-badge">
-                    <img src="images/maya-logo.webp" alt="Maya" />
-                  </span>
-                </div>
-              </div>
-              <div class="bk-pay-fields bk-wallet-fields">
-                <div class="bk-wallet-amount-row">
-                  <span class="bk-wallet-amount-label">Amount to approve</span>
-                  <span class="bk-wallet-amount-val" id="mayaAmountVal">&#8369;350.00</span>
-                </div>
-                <div class="bk-wallet-steps">
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">1</span>
-                    <span class="bk-wallet-step-txt">Proceed to Maya, where you will be redirected to its official
-                      website to complete your payment.</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">2</span>
-                    <span class="bk-wallet-step-txt">Authorize the <span id="mayaStepAmt">&#8369;350.00</span> payment
-                      via Maya</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">3</span>
-                    <span class="bk-wallet-step-txt">You will be redirected back to this page, and your e-ticket will be
-                      sent to your registered email address.</span>
-                  </div>
-                </div>
-                <div class="bk-wallet-security">
-                  <img src="images/lock-icon.png" class="bk-lock-icon" />
-                  <span>You will sign in through Maya’s official website, where your credentials will remain secure and
-                    confidential.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Option 4: GrabPay -->
-            <div class="bk-pay-box" data-method="grabpay" data-label="GrabPay">
-              <div class="bk-pay-header">
-                <div class="bk-pay-header-left">
-                  <div class="bk-radio-outer">
-                    <div class="bk-radio-inner"></div>
-                  </div>
-                  <span class="bk-pay-title">GrabPay</span>
-                </div>
-                <div class="bk-card-logos">
-                  <span class="bk-brand-badge grabpay-badge">
-                    <img src="images/grabpay-logo.png" alt="GrabPay" />
-                  </span>
-                </div>
-              </div>
-              <div class="bk-pay-fields bk-wallet-fields">
-                <div class="bk-wallet-amount-row">
-                  <span class="bk-wallet-amount-label">Amount to approve</span>
-                  <span class="bk-wallet-amount-val" id="grabpayAmountVal">&#8369;350.00</span>
-                </div>
-                <div class="bk-wallet-steps">
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">1</span>
-                    <span class="bk-wallet-step-txt">Proceed to GrabPay, where you will be redirected to its official
-                      website to complete your payment.</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">2</span>
-                    <span class="bk-wallet-step-txt">Authorize the <span id="grabpayStepAmt">&#8369;350.00</span>
-                      payment
-                      via GrabPay</span>
-                  </div>
-                  <div class="bk-wallet-step">
-                    <span class="bk-wallet-step-num">3</span>
-                    <span class="bk-wallet-step-txt">You will be redirected back to this page, and your e-ticket will be
-                      sent to your registered email address.</span>
-                  </div>
-                </div>
-                <div class="bk-wallet-security">
-                  <img src="images/lock-icon.png" class="bk-lock-icon" />
-                  <span>You will sign in through GrabPay's official website, where your credentials will remain secure
-                    and
-                    confidential.</span>
-                </div>
-              </div>
-            </div>
-
-          </div> <!-- /.bk-pm-section -->
-
-        </div> <!-- /.bk-pay-card-container -->
-      </div>
-
-      <!-- ============= STEP 5: E-TICKET ============= -->
-      <div class="bk-panel" id="bkPanel5">
-        <div class="bk-confirm-hero">
-          <div class="bk-success-icon">
-            <img src="images/confirmed-icon.png" alt="Reservation Confirmed" />
-          </div>
-          <h3 class="bk-confirm-title">Reservation Confirmed!</h3>
-          <p class="bk-confirm-sub">Your movie seats have been confirmed. An e-ticket voucher has been sent to your
-            registered email.</p>
+          <!-- /.bk-dt-card-container -->
         </div>
 
-        <!-- Outer Dark Card Wrapper -->
-        <div class="bk-ticket-outer-container">
-          <!-- The Voucher Pass -->
-          <div class="bk-pass-ticket">
-            <!-- Left Pass Portion -->
-            <div class="bk-pass-left">
-              <div class="bk-pass-top-row">
-                <div class="bk-pass-brand">
-                  <img src="images/logo.png" alt="TigerTix" class="bk-pass-logo-img">
-                  <span class="bk-pass-brand-text"><span class="brand-t-white">TIGER</span><span
-                      class="brand-t-gold">TIX</span></span>
-                </div>
-                <div class="bk-pass-paid-badge">
-                  <img src="images/check-icon-paid.png" alt="Paid" class="bk-pass-paid-icon">
-                  PAID
-                </div>
+        <!-- STEP 3: SEATS -->
+        <div class="bk-panel" id="bkPanel3">
+          <h3 class="bk-panel-title">Select Seats</h3>
+          <p class="bk-panel-sub">Click on available seats to reserve</p>
+
+          <!-- Outer Seat Card Container -->
+          <div class="bk-seat-card-container">
+            <!-- Cinema Screen Indicator -->
+            <div class="bk-screen-container">
+              <div class="bk-screen-bar-wrap">
+                <div class="bk-screen-endpoint"></div>
+                <div class="bk-screen-line"></div>
+                <div class="bk-screen-endpoint"></div>
               </div>
+              <p class="bk-screen-sub">Cinema screen this way</p>
+            </div>
 
-              <div class="bk-pass-divider"></div>
-
-              <div class="bk-pass-ref-row">
-                <div class="bk-pass-ref-col">
-                  <span class="bk-pass-label">REFERENCE CODE</span>
-                  <span class="bk-pass-ref-val" id="eTicketRef">TIX-00001</span>
-                </div>
-                <button type="button" class="bk-pass-copy-btn" id="bkCopyRefBtn">
-                  <img src="images/copy-icon.png" alt="Copy" class="bk-pass-copy-icon">
-                  <span id="bkCopyBtnTxt">Copy</span>
+            <!-- Inner Seats Card -->
+            <div class="bk-seats-inner-card">
+              <!-- Mobile Seat Zoom Controls -->
+              <div class="bk-seat-zoom-controls">
+                <button
+                  type="button"
+                  class="bk-zoom-btn"
+                  id="bkZoomOutBtn"
+                  title="Zoom Out"
+                >
+                  &minus;
+                </button>
+                <button
+                  type="button"
+                  class="bk-zoom-btn bk-zoom-reset"
+                  id="bkZoomResetBtn"
+                  title="Reset Position"
+                >
+                  Reset Position
+                </button>
+                <button
+                  type="button"
+                  class="bk-zoom-btn"
+                  id="bkZoomInBtn"
+                  title="Zoom In"
+                >
+                  +
                 </button>
               </div>
 
-              <div class="bk-pass-divider"></div>
+              <div class="bk-seat-map-viewport" id="bkSeatMapViewport">
+                <div class="bk-seat-map" id="bkSeatMap"></div>
+              </div>
 
-              <div class="bk-pass-info-body">
-                <div class="bk-pass-movie-block">
-                  <span class="bk-pass-label">MOVIE</span>
-                  <span class="bk-pass-movie-title" id="etTitle">Toy Story 5</span>
+              <!-- Legend -->
+              <div class="bk-seat-legend">
+                <div class="bk-legend-item">
+                  <span class="bk-legend-box available"></span>
+                  <span class="bk-legend-text">Available</span>
                 </div>
-
-                <div class="bk-pass-datetime-grid">
-                  <div class="bk-pass-dt-col">
-                    <span class="bk-pass-label">DATE</span>
-                    <span class="bk-pass-val" id="etDate">Sun 29 Nov</span>
-                  </div>
-                  <div class="bk-pass-dt-col">
-                    <span class="bk-pass-label">TIME</span>
-                    <span class="bk-pass-val" id="etTime">7:30 PM</span>
-                  </div>
-                  <div class="bk-pass-dt-col">
-                    <span class="bk-pass-label">SEATS</span>
-                    <span class="bk-pass-val bk-pass-val-gold" id="etSeats">-</span>
-                  </div>
+                <div class="bk-legend-item">
+                  <span class="bk-legend-box unavailable"></span>
+                  <span class="bk-legend-text">Unavailable</span>
                 </div>
-
-                <div class="bk-pass-location-row">
-                  <div class="bk-pass-loc-col">
-                    <span class="bk-pass-label">CINEMA</span>
-                    <span class="bk-pass-val" id="etCinema">Glorietta 4</span>
-                    <span class="bk-pass-sub" id="etCinemaNum">Cinema 1</span>
-                    <span class="bk-pass-sub" id="etAddr">Ayala Center, Makati City</span>
-                  </div>
-                  <div class="bk-pass-loc-col">
-                    <span class="bk-pass-label">FORMAT</span>
-                    <span class="bk-pass-val" id="etFormat">Regular &bull; 2D</span>
-                    <span class="bk-pass-sub" id="etOrderSub">Order #1234 &bull; &#8369;350.00 paid</span>
-                  </div>
+                <div class="bk-legend-item">
+                  <span class="bk-legend-box selected"></span>
+                  <span class="bk-legend-text is-gold">Selected</span>
                 </div>
               </div>
             </div>
 
-            <!-- Vertical Perforated Stub Line -->
-            <div class="bk-pass-stub-divider">
-              <div class="bk-stub-notch top"></div>
-              <div class="bk-stub-dashed-line"></div>
-              <div class="bk-stub-notch bottom"></div>
-            </div>
-
-            <!-- Right QR Stub Portion -->
-            <div class="bk-pass-right">
-              <!-- QR Code (properly centered & styled) -->
-              <div class="bk-pass-qr-box">
-                <img src="images/qr-code.png" class="bk-pass-qr-img" alt="Ticket QR Code" />
+            <!-- Seat Selection Summary Strip -->
+            <div class="bk-seat-summary-strip">
+              <div class="bk-seat-strip-col">
+                <span class="bk-seat-strip-label">Selected Seats:</span>
+                <span class="bk-seat-strip-val is-gold" id="sumSeats"
+                  >None</span
+                >
               </div>
-              <p class="bk-pass-scan-hint">Scan at the cinema turnstile</p>
-              <p class="bk-pass-engine-tag">Issued by TIGERTIX Ticketing Engine</p>
+              <div class="bk-seat-strip-col bk-seat-strip-price-col">
+                <span class="bk-seat-strip-label">Total Price:</span>
+                <span class="bk-seat-strip-price" id="sumTotal">₱0.00</span>
+              </div>
+            </div>
+          </div>
+          <!-- /.bk-seat-card-container -->
+        </div>
+
+        <!-- STEP 4: PAYMENT -->
+        <div class="bk-panel" id="bkPanel4">
+          <h3 class="bk-panel-title">Booking summary and payment</h3>
+          <p class="bk-panel-sub">Check your order, then choose how to pay.</p>
+
+          <!-- Payment Countdown Timer Banner -->
+          <div
+            class="bk-pay-timer-banner"
+            id="bkPayTimerBanner"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div class="bk-pay-timer-icon-wrap">
+              <img src="images/timer-clock.png" class="bk-pay-timer-icon" />
+            </div>
+            <div class="bk-pay-timer-content">
+              <span class="bk-pay-timer-label"
+                >Time remaining to select payment method:</span
+              >
+              <strong class="bk-pay-timer-display" id="bkPayTimerDisplay"
+                >10:00</strong
+              >
             </div>
           </div>
 
-          <!-- Bottom Action Buttons -->
-          <div class="bk-pass-actions">
-            <button type="button" class="bk-btn-print" id="bkPrintTicketBtn">
-              <img src="images/print-icon.png" alt="Print" class="bk-btn-action-icon">
-              Print E - Ticket
+          <!-- Outer Card Container -->
+          <div class="bk-pay-card-container">
+            <!-- Ticket Summary -->
+            <div class="bk-ts-card">
+              <h4 class="bk-ts-title">Ticket Summary</h4>
+              <div class="bk-ts-title-divider"></div>
+
+              <!-- Movie -->
+              <div class="bk-ts-block">
+                <span class="bk-ts-label">MOVIE</span>
+                <div class="bk-ts-val" id="tsMovie">2 Valid IDs</div>
+              </div>
+              <div class="bk-ts-divider"></div>
+
+              <!-- Cinema -->
+              <div class="bk-ts-block">
+                <div class="bk-ts-row-header">
+                  <span class="bk-ts-label">CINEMA</span>
+                  <button type="button" class="bk-ts-change-btn" data-goto="1">
+                    Change
+                  </button>
+                </div>
+                <div class="bk-ts-val" id="tsCinema">Glorietta 4</div>
+                <div class="bk-ts-sub" id="tsCinemaAddr">
+                  Ayala Center, Makati City
+                </div>
+              </div>
+              <div class="bk-ts-divider"></div>
+
+              <!-- Date and Time -->
+              <div class="bk-ts-block">
+                <div class="bk-ts-row-header">
+                  <span class="bk-ts-label">DATE AND TIME</span>
+                  <button type="button" class="bk-ts-change-btn" data-goto="2">
+                    Change
+                  </button>
+                </div>
+                <div class="bk-ts-val" id="tsDateTime">
+                  Sun 29 Nov &bull; 7:30 PM
+                </div>
+                <div class="bk-ts-sub" id="tsFormat">Regular &bull; 2D</div>
+              </div>
+              <div class="bk-ts-divider"></div>
+
+              <!-- Seats -->
+              <div class="bk-ts-block">
+                <div class="bk-ts-row-header">
+                  <span class="bk-ts-label">SEATS</span>
+                  <button type="button" class="bk-ts-change-btn" data-goto="3">
+                    Change
+                  </button>
+                </div>
+                <div class="bk-ts-val" id="tsSeats">None selected</div>
+                <div class="bk-ts-sub" id="tsSeatCalc">0 tickets x ₱350.00</div>
+              </div>
+              <div class="bk-ts-divider"></div>
+
+              <!-- Total -->
+              <div class="bk-ts-total-row">
+                <span class="bk-ts-total-label">Total</span>
+                <span class="bk-ts-total-val" id="tsTotal">₱0.00</span>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="bk-pm-section">
+              <h4 class="bk-pm-title">Payment Method</h4>
+
+              <!-- Credit or debit card -->
+              <div class="bk-pay-box is-active" data-method="card">
+                <div class="bk-pay-header">
+                  <div class="bk-pay-header-left">
+                    <div class="bk-radio-outer">
+                      <div class="bk-radio-inner"></div>
+                    </div>
+                    <span class="bk-pay-title">Credit or debit card</span>
+                  </div>
+                  <div class="bk-card-logos">
+                    <!-- PayPal -->
+                    <span class="bk-brand-badge paypal">
+                      <img src="images/paypal-logo.webp" />
+                    </span>
+                    <!-- Mastercard -->
+                    <span class="bk-brand-badge mastercard">
+                      <img src="images/mastercard-logo.webp" />
+                    </span>
+                    <!-- VISA -->
+                    <span class="bk-brand-badge visa">
+                      <img src="images/visa-logo.webp" />
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Card Input  -->
+                <div class="bk-pay-fields">
+                  <div class="bk-pay-field">
+                    <label class="bk-field-label" for="cardNum"
+                      >Card Number</label
+                    >
+                    <input
+                      type="text"
+                      class="bk-form-input"
+                      id="cardNum"
+                      placeholder="1234 1234 1234 1234"
+                      maxlength="19"
+                    />
+                    <div class="bk-field-error" id="cardNumError"></div>
+                  </div>
+
+                  <div class="bk-pay-row-2">
+                    <div class="bk-pay-field">
+                      <label class="bk-field-label" for="cardExp"
+                        >Expiration Date</label
+                      >
+                      <input
+                        type="text"
+                        class="bk-form-input"
+                        id="cardExp"
+                        placeholder="MM/YY"
+                        maxlength="5"
+                      />
+                      <div class="bk-field-error" id="cardExpError"></div>
+                    </div>
+                    <div class="bk-pay-field">
+                      <label class="bk-field-label" for="cardCvc"
+                        >CVV / CVC</label
+                      >
+                      <div class="pw-field-wrap">
+                        <input
+                          class="bk-form-input"
+                          type="password"
+                          id="cardCvc"
+                          placeholder="123"
+                          maxlength="3"
+                        />
+                        <button type="button" class="pw-toggle-btn">
+                          <img
+                            src="images/eye.png"
+                            alt="Show password"
+                            class="eye-icon"
+                          />
+                          <img
+                            src="images/eye-off.png"
+                            alt="Hide password"
+                            class="eye-off-icon"
+                          />
+                        </button>
+                      </div>
+                      <div class="bk-field-error" id="cardCvcError"></div>
+                    </div>
+                  </div>
+
+                  <div class="bk-pay-field">
+                    <label class="bk-field-label" for="cardName"
+                      >Name on card</label
+                    >
+                    <input
+                      type="text"
+                      class="bk-form-input"
+                      id="cardName"
+                      placeholder="First and Last Name"
+                    />
+                    <div class="bk-field-error" id="cardNameError"></div>
+                  </div>
+
+                  <div class="bk-pay-field">
+                    <label class="bk-field-label" for="payEmail">Email</label>
+                    <input
+                      type="email"
+                      class="bk-form-input"
+                      id="payEmail"
+                      placeholder="Your email"
+                    />
+                    <div class="bk-field-error" id="payEmailError"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GCash -->
+              <div class="bk-pay-box" data-method="gcash" data-label="GCash">
+                <div class="bk-pay-header">
+                  <div class="bk-pay-header-left">
+                    <div class="bk-radio-outer">
+                      <div class="bk-radio-inner"></div>
+                    </div>
+                    <span class="bk-pay-title">Gcash</span>
+                  </div>
+                  <div class="bk-card-logos">
+                    <span class="bk-brand-badge gcash-badge">
+                      <img src="images/gcash-logo.png" alt="GCash" />
+                    </span>
+                  </div>
+                </div>
+                <div class="bk-pay-fields bk-wallet-fields">
+                  <div class="bk-wallet-amount-row">
+                    <span class="bk-wallet-amount-label"
+                      >Amount to approve</span
+                    >
+                    <span class="bk-wallet-amount-val" id="gcashAmountVal"
+                      >&#8369;350.00</span
+                    >
+                  </div>
+                  <div class="bk-wallet-steps">
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">1</span>
+                      <span class="bk-wallet-step-txt"
+                        >Proceed to GCash, where you will be redirected to its
+                        official website to complete your payment.</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">2</span>
+                      <span class="bk-wallet-step-txt"
+                        >Authorize the
+                        <span id="gcashStepAmt">&#8369;350.00</span> payment via
+                        GCash</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">3</span>
+                      <span class="bk-wallet-step-txt"
+                        >You will be redirected back to this page, and your
+                        e-ticket will be sent to your registered email
+                        address.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="bk-wallet-security">
+                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <span
+                      >You will sign in through GCash’s official website, where
+                      your credentials will remain secure and
+                      confidential.</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Maya -->
+              <div class="bk-pay-box" data-method="maya" data-label="Maya">
+                <div class="bk-pay-header">
+                  <div class="bk-pay-header-left">
+                    <div class="bk-radio-outer">
+                      <div class="bk-radio-inner"></div>
+                    </div>
+                    <span class="bk-pay-title">Maya</span>
+                  </div>
+                  <div class="bk-card-logos">
+                    <span class="bk-brand-badge maya-badge">
+                      <img src="images/maya-logo.webp" alt="Maya" />
+                    </span>
+                  </div>
+                </div>
+                <div class="bk-pay-fields bk-wallet-fields">
+                  <div class="bk-wallet-amount-row">
+                    <span class="bk-wallet-amount-label"
+                      >Amount to approve</span
+                    >
+                    <span class="bk-wallet-amount-val" id="mayaAmountVal"
+                      >&#8369;350.00</span
+                    >
+                  </div>
+                  <div class="bk-wallet-steps">
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">1</span>
+                      <span class="bk-wallet-step-txt"
+                        >Proceed to Maya, where you will be redirected to its
+                        official website to complete your payment.</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">2</span>
+                      <span class="bk-wallet-step-txt"
+                        >Authorize the
+                        <span id="mayaStepAmt">&#8369;350.00</span> payment via
+                        Maya</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">3</span>
+                      <span class="bk-wallet-step-txt"
+                        >You will be redirected back to this page, and your
+                        e-ticket will be sent to your registered email
+                        address.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="bk-wallet-security">
+                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <span
+                      >You will sign in through Maya’s official website, where
+                      your credentials will remain secure and
+                      confidential.</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- GrabPay -->
+              <div
+                class="bk-pay-box"
+                data-method="grabpay"
+                data-label="GrabPay"
+              >
+                <div class="bk-pay-header">
+                  <div class="bk-pay-header-left">
+                    <div class="bk-radio-outer">
+                      <div class="bk-radio-inner"></div>
+                    </div>
+                    <span class="bk-pay-title">GrabPay</span>
+                  </div>
+                  <div class="bk-card-logos">
+                    <span class="bk-brand-badge grabpay-badge">
+                      <img src="images/grabpay-logo.png" alt="GrabPay" />
+                    </span>
+                  </div>
+                </div>
+                <div class="bk-pay-fields bk-wallet-fields">
+                  <div class="bk-wallet-amount-row">
+                    <span class="bk-wallet-amount-label"
+                      >Amount to approve</span
+                    >
+                    <span class="bk-wallet-amount-val" id="grabpayAmountVal"
+                      >&#8369;350.00</span
+                    >
+                  </div>
+                  <div class="bk-wallet-steps">
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">1</span>
+                      <span class="bk-wallet-step-txt"
+                        >Proceed to GrabPay, where you will be redirected to its
+                        official website to complete your payment.</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">2</span>
+                      <span class="bk-wallet-step-txt"
+                        >Authorize the
+                        <span id="grabpayStepAmt">&#8369;350.00</span> payment
+                        via GrabPay</span
+                      >
+                    </div>
+                    <div class="bk-wallet-step">
+                      <span class="bk-wallet-step-num">3</span>
+                      <span class="bk-wallet-step-txt"
+                        >You will be redirected back to this page, and your
+                        e-ticket will be sent to your registered email
+                        address.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="bk-wallet-security">
+                    <img src="images/lock-icon.png" class="bk-lock-icon" />
+                    <span
+                      >You will sign in through GrabPay's official website,
+                      where your credentials will remain secure and
+                      confidential.</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: E-TICKET -->
+        <div class="bk-panel" id="bkPanel5">
+          <div class="bk-confirm-hero">
+            <div class="bk-success-icon">
+              <img
+                src="images/confirmed-icon.png"
+                alt="Reservation Confirmed"
+              />
+            </div>
+            <h3 class="bk-confirm-title">Reservation Confirmed!</h3>
+            <p class="bk-confirm-sub">
+              Your movie seats have been confirmed. An e-ticket voucher has been
+              sent to your registered email.
+            </p>
+          </div>
+
+          <div class="bk-ticket-outer-container">
+            <div class="bk-pass-ticket">
+              <div class="bk-pass-left">
+                <div class="bk-pass-top-row">
+                  <div class="bk-pass-brand">
+                    <img
+                      src="images/logo.png"
+                      alt="TigerTix"
+                      class="bk-pass-logo-img"
+                    />
+                    <span class="bk-pass-brand-text"
+                      ><span class="brand-t-white">TIGER</span
+                      ><span class="brand-t-gold">TIX</span></span
+                    >
+                  </div>
+                  <div class="bk-pass-paid-badge">
+                    <img
+                      src="images/check-icon-paid.png"
+                      alt="Paid"
+                      class="bk-pass-paid-icon"
+                    />
+                    PAID
+                  </div>
+                </div>
+
+                <div class="bk-pass-divider"></div>
+
+                <div class="bk-pass-ref-row">
+                  <div class="bk-pass-ref-col">
+                    <span class="bk-pass-label">REFERENCE CODE</span>
+                    <span class="bk-pass-ref-val" id="eTicketRef"
+                      >TIX-00001</span
+                    >
+                  </div>
+                  <button
+                    type="button"
+                    class="bk-pass-copy-btn"
+                    id="bkCopyRefBtn"
+                  >
+                    <img
+                      src="images/copy-icon.png"
+                      alt="Copy"
+                      class="bk-pass-copy-icon"
+                    />
+                    <span id="bkCopyBtnTxt">Copy</span>
+                  </button>
+                </div>
+
+                <div class="bk-pass-divider"></div>
+
+                <div class="bk-pass-info-body">
+                  <div class="bk-pass-movie-block">
+                    <span class="bk-pass-label">MOVIE</span>
+                    <span class="bk-pass-movie-title" id="etTitle"
+                      >Toy Story 5</span
+                    >
+                  </div>
+
+                  <div class="bk-pass-datetime-grid">
+                    <div class="bk-pass-dt-col">
+                      <span class="bk-pass-label">DATE</span>
+                      <span class="bk-pass-val" id="etDate">Sun 29 Nov</span>
+                    </div>
+                    <div class="bk-pass-dt-col">
+                      <span class="bk-pass-label">TIME</span>
+                      <span class="bk-pass-val" id="etTime">7:30 PM</span>
+                    </div>
+                    <div class="bk-pass-dt-col">
+                      <span class="bk-pass-label">SEATS</span>
+                      <span class="bk-pass-val bk-pass-val-gold" id="etSeats"
+                        >-</span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="bk-pass-location-row">
+                    <div class="bk-pass-loc-col">
+                      <span class="bk-pass-label">CINEMA</span>
+                      <span class="bk-pass-val" id="etCinema">Glorietta 4</span>
+                      <span class="bk-pass-sub" id="etCinemaNum">Cinema 1</span>
+                      <span class="bk-pass-sub" id="etAddr"
+                        >Ayala Center, Makati City</span
+                      >
+                    </div>
+                    <div class="bk-pass-loc-col">
+                      <span class="bk-pass-label">FORMAT</span>
+                      <span class="bk-pass-val" id="etFormat"
+                        >Regular &bull; 2D</span
+                      >
+                      <span class="bk-pass-sub" id="etOrderSub"
+                        >Order #1234 &bull; &#8369;350.00 paid</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vertical Perforated Stub Line -->
+              <div class="bk-pass-stub-divider">
+                <div class="bk-stub-notch top"></div>
+                <div class="bk-stub-dashed-line"></div>
+                <div class="bk-stub-notch bottom"></div>
+              </div>
+
+              <!-- Right QR Stub Portion -->
+              <div class="bk-pass-right">
+                <!-- QR Code -->
+                <div class="bk-pass-qr-box">
+                  <img
+                    src="images/qr-code.png"
+                    class="bk-pass-qr-img"
+                    alt="Ticket QR Code"
+                  />
+                </div>
+                <p class="bk-pass-scan-hint">Scan at the cinema turnstile</p>
+                <p class="bk-pass-engine-tag">
+                  Issued by TIGERTIX Ticketing Engine
+                </p>
+              </div>
+            </div>
+
+            <!-- Bottom Action Buttons -->
+            <div class="bk-pass-actions">
+              <button type="button" class="bk-btn-print" id="bkPrintTicketBtn">
+                <img
+                  src="images/print-icon.png"
+                  alt="Print"
+                  class="bk-btn-action-icon"
+                />
+                Print E - Ticket
+              </button>
+              <a href="index.html" class="bk-btn-return-home">
+                Return to Home
+                <img
+                  src="images/arrow-back.png"
+                  alt="Return"
+                  class="bk-btn-action-icon"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- STICKY BOTTOM BAR -->
+        <div class="bk-bottom-bar" id="bkBottomBar">
+          <!-- Normal nav mode -->
+          <div class="bk-bar-normal" id="bkBarNormal">
+            <button class="bk-nav-btn bk-back-btn" id="bkBackBtn">
+              <img
+                src="images/back-white-nav.png"
+                alt="Back"
+                class="bk-btn-icon"
+              />
+              Back
             </button>
-            <a href="index.html" class="bk-btn-return-home">
-              Return to Home
-              <img src="images/arrow-back.png" alt="Return" class="bk-btn-action-icon">
+
+            <div class="bk-selection-info" id="bkSelectionInfo">
+              <span class="bk-sel-label">YOUR SELECTION</span>
+              <span class="bk-sel-val" id="bkSelVal"
+                >Glorietta 4 &bull; Ayala Center, Makati City</span
+              >
+            </div>
+
+            <button class="bk-nav-btn bk-continue-btn" id="bkContinueBtn">
+              Continue
+              <img
+                src="images/arrow-back.png"
+                alt="Continue"
+                class="bk-btn-icon"
+              />
+            </button>
+          </div>
+
+          <!-- Change mode -->
+          <div class="bk-bar-change" id="bkBarChange">
+            <button class="bk-nav-btn bk-back-btn" id="bkChangeCancelBtn">
+              <img
+                src="images/back-white-nav.png"
+                alt="Back"
+                class="bk-btn-icon"
+              />
+              Back
+            </button>
+
+            <div class="bk-selection-info">
+              <span class="bk-sel-label">CHANGING</span>
+              <span class="bk-sel-val" id="bkChangeSectionName">Cinema</span>
+            </div>
+
+            <button class="bk-nav-btn bk-continue-btn" id="bkChangeDoneBtn">
+              Done
+              <img src="images/check-icon.png" alt="Done" class="bk-btn-icon" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand brand--lg">
+            <img
+              src="images/logo.png"
+              alt="TigerTix logo"
+              class="brand-logo brand-logo--lg"
+            />
+            <span class="brand-text">TIGER<span>TIX</span></span>
+          </a>
+          <p class="connect-label">Let's Connect</p>
+          <div class="socials">
+            <a href="#" class="social-icon">
+              <img src="images/facebook.png" alt="Facebook" />
+            </a>
+            <a href="#" class="social-icon">
+              <img src="images/instagram.png" alt="Instagram" />
+            </a>
+            <a href="#" class="social-icon">
+              <img src="images/twitter.png" alt="X (Twitter)" />
             </a>
           </div>
         </div>
+
+        <nav class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="index.html">Movies</a></li>
+            <li><a href="cinema.html">Cinema</a></li>
+            <li><a href="experience.html">Experience</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <!-- ============= STICKY BOTTOM BAR ============= -->
-      <div class="bk-bottom-bar" id="bkBottomBar">
+      <div class="footer-bottom">
+        <p>Developed by Group 6 2ITG</p>
+        <p>&copy; 2026 TigerTix. All rights reserved.</p>
+      </div>
+    </footer>
 
-        <!-- Normal nav mode -->
-        <div class="bk-bar-normal" id="bkBarNormal">
-          <button class="bk-nav-btn bk-back-btn" id="bkBackBtn">
-            <img src="images/back-white-nav.png" alt="Back" class="bk-btn-icon" />
+    <!-- WATCH TRAILER MODAL -->
+    <div class="bk-trailer-modal-overlay" id="bkTrailerModal">
+      <div class="bk-trailer-modal-dialog">
+        <div class="bk-trailer-video-wrap">
+          <iframe
+            id="bkTrailerIframe"
+            src=""
+            title="Movie Official Trailer"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div class="bk-trailer-modal-footer">
+          <span class="bk-trailer-title-txt" id="bkTrailerModalTitle"
+            >Official Trailer</span
+          >
+          <button
+            class="bk-trailer-back-btn"
+            id="bkTrailerCloseBtn"
+            type="button"
+          >
             Back
           </button>
+        </div>
+      </div>
+    </div>
 
-          <div class="bk-selection-info" id="bkSelectionInfo">
-            <span class="bk-sel-label">YOUR SELECTION</span>
-            <span class="bk-sel-val" id="bkSelVal">Glorietta 4 &bull; Ayala Center, Makati City</span>
+    <script src="cinema-data.js"></script>
+    <script src="booking.js"></script>
+
+    <!-- AUTH MODAL -->
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-card">
+        <!-- Top bar -->
+        <header class="auth-topbar">
+          <a class="auth-topbar-brand" href="index.html">
+            <img src="images/logo.png" />
+            <span>TIGER<span class="tix">TIX</span></span>
+          </a>
+          <button class="auth-close-btn" id="authCloseBtn" type="button">
+            &times;
+          </button>
+        </header>
+
+        <!-- Body -->
+        <div class="auth-body">
+          <!-- Left promo panel -->
+          <div class="auth-promo">
+            <div class="auth-film-left" id="authFilmLeft"></div>
+            <div class="auth-film-right" id="authFilmRight"></div>
+
+            <p class="auth-promo-eyebrow">Welcome to TigerTix</p>
+            <h2 class="auth-promo-title" id="authDialogTitle">
+              Your seat is<br />waiting.
+            </h2>
+            <p class="auth-promo-desc">
+              Log in or sign up to reserve seats and get your e-ticket via
+              email.
+            </p>
+
+            <div class="auth-ticket">
+              <div class="auth-ticket-header">
+                <span class="auth-ticket-title">TIGERTIX PASS</span>
+                <span class="auth-ticket-admit">ADMIT ONE</span>
+              </div>
+              <div class="auth-ticket-row">
+                <span class="auth-ticket-label">Movie</span>
+                <div class="auth-ticket-bar w70"></div>
+              </div>
+              <div class="auth-ticket-row">
+                <span class="auth-ticket-label">Cinema</span>
+                <div class="auth-ticket-bar w55"></div>
+              </div>
+              <div class="auth-ticket-row">
+                <span class="auth-ticket-label">Seat</span>
+                <div class="auth-ticket-bar w35"></div>
+              </div>
+            </div>
           </div>
 
-          <button class="bk-nav-btn bk-continue-btn" id="bkContinueBtn">
-            Continue
-            <img src="images/arrow-back.png" alt="Continue" class="bk-btn-icon">
+          <!-- Right form panel -->
+          <div class="auth-form-panel">
+            <!-- Tab switcher -->
+            <div class="auth-tabs">
+              <button class="auth-tab active" id="authTabSignup" type="button">
+                Sign Up
+              </button>
+              <button class="auth-tab" id="authTabLogin" type="button">
+                Log In
+              </button>
+            </div>
+
+            <!-- SIGN UP VIEW -->
+            <div class="auth-view active" id="authViewSignup">
+              <h3 class="auth-view-title">Create your account</h3>
+              <form id="authFormSignup" novalidate>
+                <div class="auth-field">
+                  <label class="auth-label" for="authSignupName"
+                    >Full name</label
+                  >
+                  <input
+                    class="auth-input"
+                    type="text"
+                    id="authSignupName"
+                    placeholder="Enter your full name"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field">
+                  <label class="auth-label" for="authSignupEmail"
+                    >Email Address</label
+                  >
+                  <input
+                    class="auth-input"
+                    type="email"
+                    id="authSignupEmail"
+                    placeholder="Enter your email address"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field">
+                  <label class="auth-label" for="authSignupPwd">Password</label>
+                  <div class="pw-field-wrap">
+                    <input
+                      class="auth-input"
+                      type="password"
+                      id="authSignupPwd"
+                      placeholder="At least 8 characters"
+                      required
+                    />
+                    <button type="button" class="pw-toggle-btn">
+                      <img
+                        src="images/eye.png"
+                        alt="Show password"
+                        class="eye-icon"
+                      />
+                      <img
+                        src="images/eye-off.png"
+                        alt="Hide password"
+                        class="eye-off-icon"
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-pwd-rules">
+                  <p class="auth-pwd-rules-title">
+                    Your password must include at least:
+                  </p>
+                  <div class="auth-pwd-rule" id="authRuleLen">
+                    <span class="auth-rule-dot"></span>
+                    8 characters
+                  </div>
+                  <div class="auth-pwd-rule" id="authRuleUpper">
+                    <span class="auth-rule-dot"></span>
+                    1 uppercase letter (A–Z)
+                  </div>
+                  <div class="auth-pwd-rule" id="authRuleNum">
+                    <span class="auth-rule-dot"></span>
+                    1 number (0–9)
+                  </div>
+                  <div class="auth-pwd-rule" id="authRuleSpecial">
+                    <span class="auth-rule-dot"></span>
+                    1 special character (!@#$%^&amp;*)
+                  </div>
+                </div>
+
+                <div class="auth-field">
+                  <label class="auth-label" for="authSignupConfirm"
+                    >Confirm password</label
+                  >
+                  <div class="pw-field-wrap">
+                    <input
+                      class="auth-input"
+                      type="password"
+                      id="authSignupConfirm"
+                      placeholder="Re-enter your password"
+                      required
+                    />
+                    <button type="button" class="pw-toggle-btn">
+                      <img
+                        src="images/eye.png"
+                        alt="Show password"
+                        class="eye-icon"
+                      />
+                      <img
+                        src="images/eye-off.png"
+                        alt="Hide password"
+                        class="eye-off-icon"
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                <button class="auth-submit" type="submit">Sign Up</button>
+
+                <p class="auth-switch-prompt">
+                  Already have an account?
+                  <button type="button" id="authToLogin">Log In</button>
+                </p>
+              </form>
+            </div>
+
+            <!-- LOG IN VIEW -->
+            <div class="auth-view" id="authViewLogin">
+              <h3 class="auth-view-title">Welcome back</h3>
+              <form id="authFormLogin" novalidate>
+                <div class="auth-field">
+                  <label class="auth-label" for="authLoginEmail"
+                    >Email Address</label
+                  >
+                  <input
+                    class="auth-input"
+                    type="email"
+                    id="authLoginEmail"
+                    placeholder="Enter your email address"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field">
+                  <label class="auth-label" for="authLoginPwd">Password</label>
+                  <div class="pw-field-wrap">
+                    <input
+                      class="auth-input"
+                      type="password"
+                      id="authLoginPwd"
+                      placeholder="Enter your password"
+                      required
+                    />
+                    <button type="button" class="pw-toggle-btn">
+                      <img
+                        src="images/eye.png"
+                        alt="Show password"
+                        class="eye-icon"
+                      />
+                      <img
+                        src="images/eye-off.png"
+                        alt="Hide password"
+                        class="eye-off-icon"
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-options-row">
+                  <label class="auth-remember">
+                    <input type="checkbox" id="authLoginRemember" />
+                    Remember me
+                  </label>
+                </div>
+
+                <button class="auth-submit" type="submit">Log in</button>
+
+                <p class="auth-switch-prompt">
+                  New to TigerTix?
+                  <button type="button" id="authToSignup">Sign Up</button>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN REQUIRED ALERT MODAL -->
+    <div class="bk-login-modal-overlay" id="bkLoginModal">
+      <div class="bk-login-modal-card">
+        <h3 class="bk-login-modal-title" id="bkLoginModalTitle">
+          Log in to continue
+        </h3>
+        <p class="bk-login-modal-desc" id="bkLoginModalDesc">
+          Your selection is saved. Log in or create an account to pay and
+          receive your e-ticket.
+        </p>
+        <div class="bk-login-modal-actions">
+          <button
+            type="button"
+            class="bk-login-btn-primary"
+            id="bkLoginModalLoginBtn"
+          >
+            Log In
+          </button>
+          <button
+            type="button"
+            class="bk-login-btn-outline"
+            id="bkLoginModalSignupBtn"
+          >
+            Create account
           </button>
         </div>
+      </div>
+    </div>
 
-        <!-- Change mode — replaces normal nav inside same pill -->
-        <div class="bk-bar-change" id="bkBarChange">
-          <button class="bk-nav-btn bk-back-btn" id="bkChangeCancelBtn">
-            <img src="images/back-white-nav.png" alt="Back" class="bk-btn-icon" />
-            Back
+    <!-- SEAT ALERT MODAL -->
+    <div class="bk-seat-alert-overlay" id="bkSeatAlertModal">
+      <div class="bk-seat-alert-card">
+        <h3 class="bk-seat-alert-title" id="bkSeatAlertTitle">Choose a seat</h3>
+        <p class="bk-seat-alert-desc" id="bkSeatAlertDesc">
+          Please choose a seat from the seat map to continue with your booking.
+        </p>
+        <div class="bk-seat-alert-actions">
+          <button
+            type="button"
+            class="bk-seat-alert-btn-primary"
+            id="bkSeatAlertChooseBtn"
+          >
+            Choose a seat
           </button>
-
-          <div class="bk-selection-info">
-            <span class="bk-sel-label">CHANGING</span>
-            <span class="bk-sel-val" id="bkChangeSectionName">Cinema</span>
-          </div>
-
-          <button class="bk-nav-btn bk-continue-btn" id="bkChangeDoneBtn">
-            Done
-            <img src="images/check-icon.png" alt="Done" class="bk-btn-icon">
+          <button
+            type="button"
+            class="bk-seat-alert-btn-outline"
+            id="bkSeatAlertChangeTimeBtn"
+          >
+            Change showtime
           </button>
         </div>
-
       </div>
+    </div>
 
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="footer-top">
-
-      <div class="footer-brand">
-        <a href="index.html" class="brand brand--lg">
-          <img src="images/logo.png" alt="TigerTix logo" class="brand-logo brand-logo--lg">
-          <span class="brand-text">TIGER<span>TIX</span></span>
-        </a>
-        <p class="connect-label">Let's Connect</p>
-        <div class="socials">
-          <a href="#" class="social-icon">
-            <img src="images/facebook.png" alt="Facebook" />
-          </a>
-          <a href="#" class="social-icon">
-            <img src="images/instagram.png" alt="Instagram" />
-          </a>
-          <a href="#" class="social-icon">
-            <img src="images/twitter.png" alt="X (Twitter)" />
-          </a>
+    <!-- PAYMENT EXPIRED MODAL -->
+    <div class="bk-seat-alert-overlay" id="bkTimeoutModal">
+      <div class="bk-seat-alert-card bk-timeout-card bk-timeout-expired">
+        <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">
+          Reservation Time Expired
+        </h3>
+        <p class="bk-seat-alert-desc" id="bkTimeoutDesc">
+          Your reservation time has expired. The seats you selected have been
+          released. Please return to the Movies page to start a new booking.
+        </p>
+        <div class="bk-seat-alert-actions">
+          <a
+            href="index.html"
+            class="bk-seat-alert-btn-primary"
+            id="bkTimeoutBackBtn"
+            >Back to Movies</a
+          >
         </div>
       </div>
-
-      <nav class="footer-col">
-        <h4>Categories</h4>
-        <ul>
-          <li><a href="index.html">Movies</a></li>
-          <li><a href="cinema.html">Cinema</a></li>
-          <li><a href="experience.html">Experience</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col">
-        <h4>Customer Care</h4>
-        <ul>
-          <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-      </nav>
-
     </div>
 
-    <div class="footer-bottom">
-      <p>Developed by Group 6 2ITG</p>
-      <p>&copy; 2026 TigerTix. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- ================= WATCH TRAILER MODAL ================= -->
-  <div class="bk-trailer-modal-overlay" id="bkTrailerModal"
-   >
-    <div class="bk-trailer-modal-dialog">
-      <div class="bk-trailer-video-wrap">
-        <iframe id="bkTrailerIframe" src="" title="Movie Official Trailer"
-          allow="autoplay; encrypted-media" allowfullscreen>
-        </iframe>
-      </div>
-      <div class="bk-trailer-modal-footer">
-        <span class="bk-trailer-title-txt" id="bkTrailerModalTitle">Official Trailer</span>
-        <button class="bk-trailer-back-btn" id="bkTrailerCloseBtn" type="button">Back</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="cinema-data.js"></script>
-  <script src="booking.js"></script>
-
-  <!-- ===== AUTH MODAL ===== -->
-  <div class="auth-overlay" id="authOverlay"
-   >
-    <div class="auth-card">
-
-      <!-- Top bar -->
-      <header class="auth-topbar">
-        <a class="auth-topbar-brand" href="index.html">
-          <img src="images/logo.png">
-          <span>TIGER<span class="tix">TIX</span></span>
-        </a>
-        <button class="auth-close-btn" id="authCloseBtn" type="button">&times;</button>
-      </header>
-
-      <!-- Body -->
-      <div class="auth-body">
-
-        <!-- Left promo panel -->
-        <div class="auth-promo">
-          <div class="auth-film-left" id="authFilmLeft"></div>
-          <div class="auth-film-right" id="authFilmRight"></div>
-
-          <p class="auth-promo-eyebrow">Welcome to TigerTix</p>
-          <h2 class="auth-promo-title" id="authDialogTitle">Your seat is<br>waiting.</h2>
-          <p class="auth-promo-desc">Log in or sign up to reserve seats and get your e-ticket via email.</p>
-
-          <div class="auth-ticket">
-            <div class="auth-ticket-header">
-              <span class="auth-ticket-title">TIGERTIX PASS</span>
-              <span class="auth-ticket-admit">ADMIT ONE</span>
-            </div>
-            <div class="auth-ticket-row">
-              <span class="auth-ticket-label">Movie</span>
-              <div class="auth-ticket-bar w70"></div>
-            </div>
-            <div class="auth-ticket-row">
-              <span class="auth-ticket-label">Cinema</span>
-              <div class="auth-ticket-bar w55"></div>
-            </div>
-            <div class="auth-ticket-row">
-              <span class="auth-ticket-label">Seat</span>
-              <div class="auth-ticket-bar w35"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right form panel -->
-        <div class="auth-form-panel">
-
-          <!-- Tab switcher -->
-          <div class="auth-tabs">
-            <button class="auth-tab active" id="authTabSignup" type="button"
-             >Sign Up</button>
-            <button class="auth-tab" id="authTabLogin" type="button"
-             >Log In</button>
-          </div>
-
-          <!-- SIGN UP VIEW -->
-          <div class="auth-view active" id="authViewSignup">
-            <h3 class="auth-view-title">Create your account</h3>
-            <form id="authFormSignup" novalidate>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authSignupName">Full name</label>
-                <input class="auth-input" type="text" id="authSignupName" placeholder="Enter your full name"
-                  required>
-              </div>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authSignupEmail">Email Address</label>
-                <input class="auth-input" type="email" id="authSignupEmail" placeholder="Enter your email address"
-                  required>
-              </div>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authSignupPwd">Password</label>
-                <div class="pw-field-wrap">
-                  <input class="auth-input" type="password" id="authSignupPwd" placeholder="At least 8 characters"
-                    required>
-                  <button type="button" class="pw-toggle-btn">
-                    <img src="images/eye.png" alt="Show password" class="eye-icon" />
-                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" />
-                  </button>
-                </div>
-              </div>
-
-              <div class="auth-pwd-rules">
-                <p class="auth-pwd-rules-title">Your password must include at least:</p>
-                <div class="auth-pwd-rule" id="authRuleLen">
-                  <span class="auth-rule-dot"></span>
-                  8 characters
-                </div>
-                <div class="auth-pwd-rule" id="authRuleUpper">
-                  <span class="auth-rule-dot"></span>
-                  1 uppercase letter (A–Z)
-                </div>
-                <div class="auth-pwd-rule" id="authRuleNum">
-                  <span class="auth-rule-dot"></span>
-                  1 number (0–9)
-                </div>
-                <div class="auth-pwd-rule" id="authRuleSpecial">
-                  <span class="auth-rule-dot"></span>
-                  1 special character (!@#$%^&amp;*)
-                </div>
-              </div>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authSignupConfirm">Confirm password</label>
-                <div class="pw-field-wrap">
-                  <input class="auth-input" type="password" id="authSignupConfirm" placeholder="Re-enter your password"
-                    required>
-                  <button type="button" class="pw-toggle-btn">
-                    <img src="images/eye.png" alt="Show password" class="eye-icon" />
-                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" />
-                  </button>
-                </div>
-              </div>
-
-              <button class="auth-submit" type="submit">Sign Up</button>
-
-              <p class="auth-switch-prompt">Already have an account? <button type="button" id="authToLogin">Log
-                  In</button></p>
-            </form>
-          </div>
-
-          <!-- LOG IN VIEW -->
-          <div class="auth-view" id="authViewLogin">
-            <h3 class="auth-view-title">Welcome back</h3>
-            <form id="authFormLogin" novalidate>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authLoginEmail">Email Address</label>
-                <input class="auth-input" type="email" id="authLoginEmail" placeholder="Enter your email address"
-                  required>
-              </div>
-
-              <div class="auth-field">
-                <label class="auth-label" for="authLoginPwd">Password</label>
-                <div class="pw-field-wrap">
-                  <input class="auth-input" type="password" id="authLoginPwd" placeholder="Enter your password"
-                    required>
-                  <button type="button" class="pw-toggle-btn">
-                    <img src="images/eye.png" alt="Show password" class="eye-icon" />
-                    <img src="images/eye-off.png" alt="Hide password" class="eye-off-icon" />
-                  </button>
-                </div>
-              </div>
-
-              <div class="auth-options-row">
-                <label class="auth-remember">
-                  <input type="checkbox" id="authLoginRemember">
-                  Remember me
-                </label>
-              </div>
-
-              <button class="auth-submit" type="submit">Log in</button>
-
-              <p class="auth-switch-prompt">New to TigerTix? <button type="button" id="authToSignup">Sign Up</button>
-              </p>
-            </form>
-          </div>
-
-        </div><!-- /.auth-form-panel -->
-      </div><!-- /.auth-body -->
-    </div><!-- /.auth-card -->
-  </div><!-- /.auth-overlay -->
-
-  <!-- ================= LOGIN REQUIRED ALERT MODAL ================= -->
-  <div class="bk-login-modal-overlay" id="bkLoginModal"
-   >
-    <div class="bk-login-modal-card">
-
-      <h3 class="bk-login-modal-title" id="bkLoginModalTitle">Log in to continue</h3>
-      <p class="bk-login-modal-desc" id="bkLoginModalDesc">
-        Your selection is saved. Log in or create an account to pay and receive your e-ticket.
-      </p>
-      <div class="bk-login-modal-actions">
-        <button type="button" class="bk-login-btn-primary" id="bkLoginModalLoginBtn">Log In</button>
-        <button type="button" class="bk-login-btn-outline" id="bkLoginModalSignupBtn">Create account</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= SEAT ALERT MODAL ================= -->
-  <div class="bk-seat-alert-overlay" id="bkSeatAlertModal"
-   >
-    <div class="bk-seat-alert-card">
-
-      <h3 class="bk-seat-alert-title" id="bkSeatAlertTitle">Choose a seat</h3>
-      <p class="bk-seat-alert-desc" id="bkSeatAlertDesc">
-        Please choose a seat from the seat map to continue with your booking.
-      </p>
-      <div class="bk-seat-alert-actions">
-        <button type="button" class="bk-seat-alert-btn-primary" id="bkSeatAlertChooseBtn">Choose a seat</button>
-        <button type="button" class="bk-seat-alert-btn-outline" id="bkSeatAlertChangeTimeBtn">Change showtime</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= PAYMENT EXPIRED MODAL ================= -->
-  <div class="bk-seat-alert-overlay" id="bkTimeoutModal"
-   >
-    <div class="bk-seat-alert-card bk-timeout-card bk-timeout-expired">
-      <h3 class="bk-seat-alert-title" id="bkTimeoutTitle">Reservation Time Expired</h3>
-      <p class="bk-seat-alert-desc" id="bkTimeoutDesc">
-        Your reservation time has expired. The seats you selected have been released. Please return to the Movies page to start a new booking.
-      </p>
-      <div class="bk-seat-alert-actions">
-        <a href="index.html" class="bk-seat-alert-btn-primary" id="bkTimeoutBackBtn">Back to Movies</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-  <script src="auth-modal.js"></script>
-</body>
-
+    <script src="script.js"></script>
+    <script src="auth-modal.js"></script>
+  </body>
 </html>

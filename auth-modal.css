@@ -1,7 +1,3 @@
-/* ==========================================================================
-   TIGERTIX AUTH MODAL — Sign In / Sign Up
-   ========================================================================== */
-
 /* Overlay backdrop */
 .auth-overlay {
   position: fixed;
@@ -9,14 +5,15 @@
   z-index: 10000;
   background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
+  transition:
+    opacity 0.28s ease,
+    visibility 0.28s ease;
 }
 
 .auth-overlay.is-open {
@@ -24,22 +21,24 @@
   visibility: visible;
 }
 
-/* Card (landscape, two-column) */
+/* Card */
 .auth-card {
   width: 100%;
   max-width: 1000px;
   height: auto;
   min-height: 580px;
-  max-height: calc(100vh - 3rem);
+  max-height: 92vh;
   background: #0d0d10;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 28px 70px rgba(0,0,0,0.9), 0 0 40px rgba(242,201,53,0.07);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(242, 201, 53, 0.07);
   transform: translateY(18px) scale(0.97);
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  transition: transform 0.3s ease-out;
 }
 
 .auth-overlay.is-open .auth-card {
@@ -53,7 +52,7 @@
   justify-content: space-between;
   padding: 1.1rem 2rem;
   background: #09090c;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   flex-shrink: 0;
 }
 
@@ -82,7 +81,7 @@
 .auth-close-btn {
   background: none;
   border: none;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.55rem;
   line-height: 1;
   font-weight: 400;
@@ -112,13 +111,18 @@
 /* ---- Left: promo panel ---- */
 .auth-promo {
   position: relative;
-  background: radial-gradient(ellipse at 45% 30%, #3c2b0a 0%, #1a1402 55%, #090700 100%);
+  background: radial-gradient(
+    ellipse at 45% 30%,
+    #3c2b0a 0%,
+    #1a1402 55%,
+    #090700 100%
+  );
   padding: 3rem 3rem 3rem 3.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  border-right: 1px solid rgba(255,255,255,0.07);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 /* filmstrip holes */
@@ -136,8 +140,12 @@
   pointer-events: none;
   opacity: 0.42;
 }
-.auth-film-left  { left: 10px; }
-.auth-film-right { right: 10px; }
+.auth-film-left {
+  left: 10px;
+}
+.auth-film-right {
+  right: 10px;
+}
 
 .auth-film-hole {
   width: 14px;
@@ -175,15 +183,17 @@
 /* Mini ticket card */
 .auth-ticket {
   background: #1b1b22;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 1.2rem 1.3rem;
   max-width: 290px;
   transform: rotate(-3deg);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.65);
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  transition: transform 0.3s ease-out;
 }
-.auth-ticket:hover { transform: rotate(0deg) scale(1.02); }
+.auth-ticket:hover {
+  transform: rotate(0deg) scale(1.02);
+}
 
 .auth-ticket-header {
   display: flex;
@@ -229,9 +239,15 @@
   border-radius: 4px;
   background: #2e2e38;
 }
-.auth-ticket-bar.w70 { width: 70%; }
-.auth-ticket-bar.w55 { width: 55%; }
-.auth-ticket-bar.w35 { width: 35%; }
+.auth-ticket-bar.w70 {
+  width: 70%;
+}
+.auth-ticket-bar.w55 {
+  width: 55%;
+}
+.auth-ticket-bar.w35 {
+  width: 35%;
+}
 
 /* ---- Right: form panel ---- */
 .auth-form-panel {
@@ -246,7 +262,7 @@
 .auth-tabs {
   display: flex;
   background: #141418;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   padding: 0.35rem;
   width: 100%;
@@ -260,7 +276,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   color: #71717a;
@@ -270,16 +286,16 @@
   padding: 0.72rem 1.4rem;
   cursor: pointer;
   text-align: center;
-  transition: all 0.25s cubic-bezier(0.16,1,0.3,1);
+  transition: all 0.25s ease-out;
 }
 
 .auth-tab.active {
   background: #f2c935;
   color: #0a0a0d;
-  box-shadow: 0 2px 14px rgba(242,201,53,0.4);
+  box-shadow: 0 2px 14px rgba(242, 201, 53, 0.4);
 }
 
-/* Form view switching (smooth fade+slide) */
+/* Form view switching */
 .auth-view {
   display: none;
   flex-direction: column;
@@ -288,12 +304,18 @@
 
 .auth-view.active {
   display: flex;
-  animation: authViewIn 0.28s cubic-bezier(0.16,1,0.3,1) both;
+  animation: authViewIn 0.28s ease-out both;
 }
 
 @keyframes authViewIn {
-  from { opacity: 0; transform: translateX(14px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .auth-view-title {
@@ -321,22 +343,26 @@
 .auth-input {
   width: 100%;
   background: #15151a;
-  border: 1px solid rgba(255,255,255,0.11);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 999px;
   padding: 0.72rem 1.3rem;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.86rem;
   color: #fff;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   box-sizing: border-box;
 }
 
-.auth-input::placeholder { color: #52525b; }
+.auth-input::placeholder {
+  color: #52525b;
+}
 
 .auth-input:focus {
   border-color: #f2c935;
-  box-shadow: 0 0 0 3px rgba(242,201,53,0.15);
+  box-shadow: 0 0 0 3px rgba(242, 201, 53, 0.15);
   background: #191921;
 }
 
@@ -379,7 +405,9 @@
   transition: color 0.2s ease;
 }
 
-.auth-pwd-rule.met { color: #10b981; }
+.auth-pwd-rule.met {
+  color: #10b981;
+}
 
 .auth-rule-dot {
   width: 15px;
@@ -407,7 +435,7 @@
   background: #10b981;
 }
 
-/* Options row (Log In: Remember me + Forgot password) */
+/* Options row*/
 .auth-options-row {
   display: flex;
   align-items: center;
@@ -437,25 +465,30 @@
   width: 100%;
   background: #f2c935;
   color: #0a0a0d;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   border: none;
   border-radius: 999px;
   padding: 0.85rem 1.5rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 18px rgba(242,201,53,0.35);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(242, 201, 53, 0.35);
   margin-bottom: 1.2rem;
 }
 
 .auth-submit:hover {
   background: #ffd84d;
   transform: translateY(-2px);
-  box-shadow: 0 7px 22px rgba(242,201,53,0.45);
+  box-shadow: 0 7px 22px rgba(242, 201, 53, 0.45);
 }
 
-.auth-submit:active { transform: translateY(0); }
+.auth-submit:active {
+  transform: translateY(0);
+}
 
 /* Switch prompt */
 .auth-switch-prompt {
@@ -467,7 +500,7 @@
 .auth-switch-prompt button {
   background: none;
   border: none;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: inherit;
   font-weight: 700;
   color: #f2c935;
@@ -476,7 +509,9 @@
   transition: opacity 0.2s ease;
 }
 
-.auth-switch-prompt button:hover { opacity: 0.75; }
+.auth-switch-prompt button:hover {
+  opacity: 0.75;
+}
 
 /* Responsive */
 @media (max-width: 860px) {
@@ -491,21 +526,18 @@
   }
 }
 
-/* ==========================================================================
-   TIGERTIX NAVBAR — User profile pill + dropdown  (auth-state styles)
-   ========================================================================== */
+/* --- TIGERTIX NAVBAR — User profile pill + dropdown --- */
 
-/* Profile pill wrapper — hidden until JS reveals it */
 .nav-user-area {
   position: relative;
-  display: none; /* toggled by JS */
+  display: none;
   align-items: center;
   gap: 0.55rem;
   cursor: pointer;
   user-select: none;
 }
 
-/* Yellow avatar circle */
+/* Yellow avatar */
 .nav-avatar {
   width: 34px;
   height: 34px;
@@ -539,18 +571,24 @@
 /* ---- Dropdown panel ---- */
 .nav-dropdown {
   position: absolute;
-  top: calc(100% + 12px);
+  top: 100%;
+  margin-top: 12px;
   right: 0;
   min-width: 190px;
   background: #111114;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(242, 201, 53, 0.06);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.75),
+    0 0 24px rgba(242, 201, 53, 0.06);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px) scale(0.97);
-  transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s cubic-bezier(0.16,1,0.3,1);
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease,
+    transform 0.22s ease-out;
   z-index: 9000;
 }
 
@@ -567,7 +605,9 @@
   font-weight: 600;
   color: #d4d4d8;
   text-decoration: none;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .nav-dropdown a:hover {
@@ -591,9 +631,7 @@
   color: #f87171;
 }
 
-/* ==========================================================================
-   ACCOUNT SETTINGS PAGE
-   ========================================================================== */
+/* --- ACCOUNT SETTINGS PAGE --- */
 
 .acct-page {
   display: flex;
@@ -602,7 +640,7 @@
   margin: 3.5rem auto 7rem;
   padding: 0 2rem 3rem;
   align-items: flex-start;
-  min-height: calc(100vh - 480px);
+  min-height: 40vh;
   box-sizing: border-box;
 }
 
@@ -611,7 +649,7 @@
   width: 260px;
   flex-shrink: 0;
   background: #111114;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 1.8rem 1.2rem 1.4rem;
   display: flex;
@@ -656,7 +694,7 @@
 .acct-sidebar-divider {
   width: 100%;
   height: 1px;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   margin-bottom: 0.8rem;
 }
 
@@ -675,16 +713,18 @@
   color: #d4d4d8;
   border-radius: 10px;
   text-decoration: none;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .acct-sidebar-nav a:hover {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
 }
 
 .acct-sidebar-nav a.is-active {
-  background: rgba(242,201,53,0.12);
+  background: rgba(242, 201, 53, 0.12);
   color: #f2c935;
 }
 
@@ -694,7 +734,7 @@
 }
 
 .acct-sidebar-nav .acct-logout:hover {
-  background: rgba(239,68,68,0.1);
+  background: rgba(239, 68, 68, 0.1);
   color: #f87171;
 }
 
@@ -702,7 +742,7 @@
 .acct-panel {
   flex: 1;
   background: #111114;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 2rem 2.2rem;
 }
@@ -730,22 +770,26 @@
 .acct-input {
   width: 100%;
   background: #18181d;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   padding: 0.72rem 1.3rem;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.88rem;
   color: #fff;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   box-sizing: border-box;
 }
 
-.acct-input::placeholder { color: #52525b; }
+.acct-input::placeholder {
+  color: #52525b;
+}
 
 .acct-input:focus {
   border-color: #f2c935;
-  box-shadow: 0 0 0 3px rgba(242,201,53,0.15);
+  box-shadow: 0 0 0 3px rgba(242, 201, 53, 0.15);
   background: #1e1e25;
 }
 
@@ -764,21 +808,25 @@
 .acct-btn-save {
   background: #f2c935;
   color: #0a0a0d;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   border: none;
   border-radius: 999px;
   padding: 0.78rem 1.8rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-  box-shadow: 0 4px 18px rgba(242,201,53,0.35);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  box-shadow: 0 4px 18px rgba(242, 201, 53, 0.35);
 }
 
 .acct-btn-save:hover:not(:disabled) {
   background: #ffd84d;
   transform: translateY(-2px);
-  box-shadow: 0 7px 22px rgba(242,201,53,0.45);
+  box-shadow: 0 7px 22px rgba(242, 201, 53, 0.45);
 }
 
 .acct-btn-save:disabled {
@@ -789,21 +837,24 @@
 }
 
 .acct-btn-cancel {
-  background: rgba(255,255,255,0.07);
+  background: rgba(255, 255, 255, 0.07);
   color: #d4d4d8;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   padding: 0.78rem 1.8rem;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.acct-btn-cancel:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.acct-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
 
-/* Account Details Read-Only View & Header */
+/* Account Details Read-Only */
 .acct-panel-header-row {
   display: flex;
   align-items: center;
@@ -818,7 +869,7 @@
 .acct-btn-edit-trigger {
   background: transparent;
   color: #f2c935;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   border: 1.5px solid #f2c935;
@@ -867,7 +918,7 @@
   text-align: right;
 }
 
-/* Custom Success Alert Modal (matching reference picture) */
+/* Custom Success Alert Modal */
 .acct-alert-overlay {
   position: fixed;
   inset: 0;
@@ -879,7 +930,9 @@
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
   padding: 1.2rem;
 }
 
@@ -897,7 +950,7 @@
   padding: 2.2rem 2.2rem 2rem;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
   transform: scale(0.92);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s ease-out;
   text-align: left;
 }
 
@@ -924,14 +977,17 @@
   width: 100%;
   background: #f2c935;
   color: #0d0d11;
-  font-family: inherit;
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
-  border: 2px solid #3b82f6; /* Blue outline ring like photo */
+  border: 2px solid #3b82f6;
   border-radius: 9999px;
   padding: 0.9rem 1.5rem;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
   display: block;
   text-align: center;
   outline: none;
@@ -946,7 +1002,7 @@
   transform: scale(0.98);
 }
 
-/* Bookings & Transactions history styling */
+/* Bookings & Transactions history */
 .acct-bookings-header {
   margin-bottom: 1.6rem;
 }
@@ -1002,7 +1058,9 @@
   padding: 1.1rem;
   gap: 1.2rem;
   align-items: center;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .acct-booking-card:hover {
@@ -1094,7 +1152,7 @@
 
 .acct-booking-meta-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
   gap: 0.8rem;
   padding-top: 0.2rem;
 }
@@ -1108,7 +1166,6 @@
 .acct-meta-label {
   font-size: 0.68rem;
   color: #71717a;
-  text-transform: capitalize;
 }
 
 .acct-meta-val {
@@ -1169,8 +1226,12 @@
 }
 
 /* Panel visibility */
-.acct-view { display: none; }
-.acct-view.is-active { display: block; }
+.acct-view {
+  display: none;
+}
+.acct-view.is-active {
+  display: block;
+}
 
 /* Responsive */
 @media (max-width: 680px) {
@@ -1204,14 +1265,9 @@
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 0.45rem;
     width: 100%;
-  }
-  .acct-filter-tabs::-webkit-scrollbar,
-  .acct-booking-tabs::-webkit-scrollbar {
-    display: none;
   }
   .acct-filter-tab {
     flex-shrink: 0;
@@ -1234,7 +1290,7 @@
   }
 }
 
-/* Password eye toggle inside input container for auth modal */
+/* Password eye toggle */
 .pw-field-wrap {
   position: relative;
   width: 100%;
@@ -1277,9 +1333,7 @@
   display: block;
 }
 
-/* =========================================================
-   EXPIRED & PENDING BOOKING BADGES & BUTTONS
-   ========================================================= */
+/* --- EXPIRED & PENDING BOOKING BADGES & BUTTONS ---*/
 .acct-booking-status-badge {
   display: inline-flex;
   align-items: center;
@@ -1317,23 +1371,23 @@
 }
 
 /* Card border tint */
-.acct-booking-card[data-status="expired"] {
+.acct-booking-card.is-expired {
   border-color: rgba(239, 68, 68, 0.18);
   opacity: 0.88;
 }
-.acct-booking-card[data-status="expired"]:hover {
+.acct-booking-card.is-expired:hover {
   border-color: rgba(239, 68, 68, 0.45);
   opacity: 1;
 }
 
-.acct-booking-card[data-status="pending"] {
+.acct-booking-card.is-pending {
   border-color: rgba(251, 191, 36, 0.18);
 }
-.acct-booking-card[data-status="pending"]:hover {
+.acct-booking-card.is-pending:hover {
   border-color: rgba(251, 191, 36, 0.48);
 }
 
-/* Password toggle default hidden state & account-settings rules (moved from inline styles) */
+/* Password toggle default hidden state & account-settings rules*/
 .pw-field-wrap .pw-toggle-btn .eye-off-icon {
   display: none;
 }

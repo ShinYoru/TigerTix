@@ -63,7 +63,7 @@
       <a href="#" class="btn btn-outline btn-sm" id="navSignInBtn">Sign In</a>
 
       <!-- SIGNED-IN STATE (hidden by default; JS reveals it) -->
-      <div class="nav-user-area" id="navUserArea"
+      <div class="nav-user-area" id="navUserArea" aria-expanded="false"
        >
         <div class="nav-avatar">
           <img src="images/profile-icon.png" />
@@ -590,7 +590,7 @@
         <p class="bk-panel-sub">Check your order, then choose how to pay.</p>
 
         <!-- Payment Countdown Timer Banner (HCI Affordance / Signifier) -->
-        <div class="bk-pay-timer-banner" id="bkPayTimerBanner">
+        <div class="bk-pay-timer-banner" id="bkPayTimerBanner" aria-live="polite" aria-atomic="true">
           <div class="bk-pay-timer-icon-wrap">
             <img src="images/timer-clock.png" class="bk-pay-timer-icon" />
           </div>
@@ -990,7 +990,7 @@
         <!-- Normal nav mode -->
         <div class="bk-bar-normal" id="bkBarNormal">
           <button class="bk-nav-btn bk-back-btn" id="bkBackBtn">
-            <img src="images/back-cinema.png" class="bk-btn-icon" />
+            <img src="images/back-white-nav.png" alt="Back" class="bk-btn-icon" />
             Back
           </button>
 
@@ -1008,7 +1008,7 @@
         <!-- Change mode — replaces normal nav inside same pill -->
         <div class="bk-bar-change" id="bkBarChange">
           <button class="bk-nav-btn bk-back-btn" id="bkChangeCancelBtn">
-            <img src="images/back-cinema.png" class="bk-btn-icon" />
+            <img src="images/back-white-nav.png" alt="Back" class="bk-btn-icon" />
             Back
           </button>
 

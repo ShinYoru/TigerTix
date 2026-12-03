@@ -1402,7 +1402,7 @@ img {
       rgba(0, 0, 0, 0.7) 40%,
       transparent 80%
     ),
-    url("images/glorietta-4-cinema.avif");
+    url("/images/glorietta-4-cinema.avif");
   background-size: cover;
   background-position: center 55%;
   background-repeat: no-repeat;

@@ -2,72 +2,19 @@
  * TigerTix Movie Reservation System - script.js
  *
  * Handles:
- *  1. Cinema & Hero Trailer Modals
- *  2. Header Search Pill, Live Dropdown & Grid Filtering
- *  3. Cinema Directory Filtering & Dynamic Showtimes
- *  4. Clickable Movie Cards & Experience Cards
- *  5. Landing Page Hero Carousel (arrows, dots, keyboard, drag/swipe)
- *  6. Contact Page Form Autofill & Validation
+ *  1. Header Search Pill, Live Dropdown & Grid Filtering
+ *  2. Cinema Directory Filtering & Dynamic Showtimes
+ *  3. Clickable Movie Cards
+ *  4. Landing Page Hero Carousel (arrows, dots, keyboard, drag/swipe)
+ *  5. Trailer Modal (hero + cinema showtimes)
+ *  6. Experience Cards & Contact Form
  */
 
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   /* ===================================================================
-     1. CINEMA SHOWTIMES TRAILER MODAL
-     =================================================================== */
-  function initCinemaTrailerModal() {
-    var modal = document.getElementById('bkTrailerModal');
-    var iframe = document.getElementById('bkTrailerIframe');
-    var titleEl = document.getElementById('bkTrailerModalTitle');
-    var closeBtn = document.getElementById('bkTrailerCloseBtn');
-
-    if (!modal || !iframe) 
-      return;
-
-    function openCinemaTrailer(videoId, title) {
-      if (!videoId) 
-        return;
-      if (titleEl) titleEl.textContent = title || 'Official Trailer';
-      iframe.title = title || 'Movie Official Trailer';
-      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCinemaTrailer() {
-      if (!modal.classList.contains('is-open')) 
-        return;
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      iframe.src = '';
-    }
-
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('.cinema-watch-trailer-btn');
-      if (!btn) 
-        return;
-      e.preventDefault();
-      e.stopPropagation();
-      openCinemaTrailer(btn.getAttribute('data-trailer-id'), btn.getAttribute('data-trailer-title'));
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', closeCinemaTrailer);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeCinemaTrailer();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeCinemaTrailer();
-      }
-    });
-  }
-  initCinemaTrailerModal();
-
-  /* ===================================================================
-     2. HEADER SEARCH PILL & MOVIE INDEXING
+     1. HEADER SEARCH PILL & MOVIE INDEXING
      =================================================================== */
   var searchWidget = document.getElementById('searchWidget');
   var searchPill = document.getElementById('searchPill');
@@ -82,8 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var panelNow = document.querySelector('.panel-now');
   var panelSoon = document.querySelector('.panel-soon');
 
-  if (!searchWidget || !searchBtn || !searchInput) 
-    return;
+  if (!searchWidget || !searchBtn || !searchInput) return;
 
   var movies = [];
 
@@ -159,83 +105,60 @@ document.addEventListener('DOMContentLoaded', function () {
     return fullTitle.trim();
   }
 
+  // Read title, badge, meta and poster from a movie card element
+  function readMovieCard(card, titleSelector, metaSelector) {
+    var titleEl = card.querySelector(titleSelector);
+    var metaEl = card.querySelector(metaSelector);
+    var badgeEl = card.querySelector('.badge');
+    var imgEl = card.querySelector('img');
+
+    return {
+      id: 'movie-' + movies.length,
+      title: cleanMovieTitle(titleEl, badgeEl),
+      badge: badgeEl ? badgeEl.textContent.trim() : '',
+      meta: metaEl ? metaEl.textContent.trim() : '',
+      card: card,
+      posterSrc: imgEl ? imgEl.getAttribute('src') : null
+    };
+  }
+
+  function indexTabPanel(panel, tabType, tabId) {
+    if (!panel) return;
+
+    panel.querySelectorAll('.movie-card').forEach(function (card) {
+      var movie = readMovieCard(card, '.movie-title', '.movie-meta');
+      var actionEl = card.querySelector('.btn');
+
+      movie.tabType = tabType;
+      movie.tabId = tabId;
+      movie.actionText = actionEl ? actionEl.textContent.trim() : (tabType === 'now' ? 'Book Now' : 'Remind Me');
+      movie.bookingUrl = actionEl ? actionEl.getAttribute('href') : null;
+      movies.push(movie);
+    });
+  }
+
   function indexMovies() {
     movies = [];
-
-    function extractCard(card, tabType, tabId) {
-      var titleEl = card.querySelector('.movie-title');
-      var metaEl = card.querySelector('.movie-meta');
-      var badgeEl = card.querySelector('.badge');
-      var imgEl = card.querySelector('img');
-      var actionEl = card.querySelector('.btn');
-      var badgeText = badgeEl ? badgeEl.textContent.trim() : '';
-
-      return {
-        id: 'movie-' + movies.length,
-        title: cleanMovieTitle(titleEl, badgeEl),
-        badge: badgeText,
-        meta: metaEl ? metaEl.textContent.trim() : '',
-        tabType: tabType,
-        tabId: tabId,
-        card: card,
-        posterSrc: imgEl ? imgEl.getAttribute('src') : null,
-        actionText: actionEl ? actionEl.textContent.trim() : (tabType === 'now' ? 'Book Now' : 'Remind Me'),
-        bookingUrl: actionEl ? actionEl.getAttribute('href') : null
-      };
-    }
-
-    if (panelNow) {
-      panelNow.querySelectorAll('.movie-card').forEach(function (card) {
-        movies.push(extractCard(card, 'now', 'tab-now'));
-      });
-    }
-
-    if (panelSoon) {
-      panelSoon.querySelectorAll('.movie-card').forEach(function (card) {
-        movies.push(extractCard(card, 'soon', 'tab-soon'));
-      });
-    }
+    indexTabPanel(panelNow, 'now', 'tab-now');
+    indexTabPanel(panelSoon, 'soon', 'tab-soon');
 
     // Index cinema page movie items if present
-    var cinemaList = document.querySelector('.cinema-movies-list');
-    if (cinemaList) {
-      cinemaList.querySelectorAll('.cinema-movie-item').forEach(function (item) {
-        var titleEl = item.querySelector('.cinema-movie-title');
-        var metaEl = item.querySelector('.cinema-movie-meta');
-        var badgeEl = item.querySelector('.badge');
-        var imgEl = item.querySelector('img');
-        var badgeText = badgeEl ? badgeEl.textContent.trim() : '';
+    document.querySelectorAll('.cinema-movies-list .cinema-movie-item').forEach(function (item) {
+      var movie = readMovieCard(item, '.cinema-movie-title', '.cinema-movie-meta');
 
-        movies.push({
-          id: 'movie-' + movies.length,
-          title: cleanMovieTitle(titleEl, badgeEl),
-          badge: badgeText,
-          meta: metaEl ? metaEl.textContent.trim() : '',
-          tabType: 'cinema',
-          tabId: null,
-          card: item,
-          posterSrc: imgEl ? imgEl.getAttribute('src') : null,
-          actionText: 'View Showtimes',
-          bookingUrl: null
-        });
-      });
-    }
+      movie.tabType = 'cinema';
+      movie.tabId = null;
+      movie.actionText = 'View Showtimes';
+      movie.bookingUrl = null;
+      movies.push(movie);
+    });
 
     // Fallback to shared catalog on pages without movie cards
     if (movies.length === 0) {
       FALLBACK_MOVIES.forEach(function (m) {
-        movies.push({
-          id: 'movie-' + movies.length,
-          title: m.title,
-          badge: m.badge,
-          meta: m.meta,
-          tabType: m.tabType,
-          tabId: m.tabId,
-          card: null,
-          posterSrc: m.posterSrc,
-          actionText: m.actionText,
-          bookingUrl: m.bookingUrl
-        });
+        m.id = 'movie-' + movies.length;
+        m.card = null;
+        movies.push(m);
       });
     }
   }
@@ -276,12 +199,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function isMobileViewport() {
-    return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    return window.matchMedia('(max-width: 768px)').matches;
   }
 
   searchBtn.addEventListener('click', function (e) {
     e.stopPropagation();
-    if (isMobileViewport() && window.TigerMobileSearch && typeof window.TigerMobileSearch.toggle === 'function') {
+    if (isMobileViewport() && window.TigerMobileSearch) {
       closeSearch();
       window.TigerMobileSearch.toggle();
       return;
@@ -318,8 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') 
-      return;
+    if (e.key !== 'Escape') return;
     if (!searchDropdown.hasAttribute('hidden')) {
       closeDropdown();
     } else if (searchWidget.classList.contains('is-open')) {
@@ -331,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   function escapeHtml(str) {
-    if (!str) 
+    if (!str)
       return '';
     return String(str)
       .replace(/&/g, '&amp;')
@@ -342,9 +264,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function highlightMatches(text, query) {
-    if (!text) 
+    if (!text)
       return '';
-    if (!query) 
+    if (!query)
       return escapeHtml(text);
 
     var lowerText = text.toLowerCase();
@@ -379,12 +301,14 @@ document.addEventListener('DOMContentLoaded', function () {
     return null;
   }
 
+  // True when the movie title or genre/meta text contains the (lowercase) query
+  function matchesQuery(movie, q) {
+    return movie.title.toLowerCase().indexOf(q) !== -1 || movie.meta.toLowerCase().indexOf(q) !== -1;
+  }
+
   function findFirstMatchingMovie(query) {
     for (var i = 0; i < movies.length; i++) {
-      var m = movies[i];
-      if (m.title.toLowerCase().indexOf(query) !== -1 || m.meta.toLowerCase().indexOf(query) !== -1) {
-        return m;
-      }
+      if (matchesQuery(movies[i], query)) return movies[i];
     }
     return null;
   }
@@ -401,16 +325,16 @@ document.addEventListener('DOMContentLoaded', function () {
     searchClear.classList.add('is-visible');
 
     var matched = movies.filter(function (m) {
-      return m.title.toLowerCase().indexOf(q) !== -1 || m.meta.toLowerCase().indexOf(q) !== -1;
+      return matchesQuery(m, q);
     });
 
     // Prioritize titles that start with the query
     matched.sort(function (a, b) {
       var aStarts = a.title.toLowerCase().indexOf(q) === 0;
       var bStarts = b.title.toLowerCase().indexOf(q) === 0;
-      if (aStarts && !bStarts) 
+      if (aStarts && !bStarts)
         return -1;
-      if (!aStarts && bStarts) 
+      if (!aStarts && bStarts)
         return 1;
       return 0;
     });
@@ -476,17 +400,13 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function filterGridCards(q) {
-    if (!panelNow && !panelSoon) 
-      return;
+    if (!panelNow && !panelSoon) return;
     var nowMatches = 0;
     var soonMatches = 0;
 
     movies.forEach(function (m) {
-      if (!m.card) 
-        return;
-      var matches = m.title.toLowerCase().indexOf(q) !== -1 || m.meta.toLowerCase().indexOf(q) !== -1;
-
-      if (matches) {
+      if (!m.card) return;
+      if (matchesQuery(m, q)) {
         m.card.classList.remove('is-search-hidden');
         if (m.tabType === 'now') nowMatches++;
         else soonMatches++;
@@ -512,8 +432,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function updateGridEmptyState(panel, matchCount, query, currentTabName, otherTabId, otherTabName, otherCount) {
-    if (!panel) 
-      return;
+    if (!panel) return;
     var existing = panel.querySelector('.grid-search-empty');
 
     if (matchCount === 0 && query) {
@@ -578,8 +497,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Enter') {
       e.preventDefault();
       var q = searchInput.value.trim().toLowerCase();
-      if (!q) 
-        return;
+      if (!q) return;
 
       var match = findFirstMatchingMovie(q);
       if (match) selectMovie(match);
@@ -594,8 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   searchResultsList.addEventListener('keydown', function (e) {
     var currentItem = document.activeElement;
-    if (!currentItem || !currentItem.classList.contains('search-item')) 
-      return;
+    if (!currentItem || !currentItem.classList.contains('search-item')) return;
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -628,7 +545,7 @@ document.addEventListener('DOMContentLoaded', function () {
   handleUrlSearch();
 
   /* ===================================================================
-     3. CINEMA DIRECTORY & SHOWTIMES PAGE LOGIC
+     2. CINEMA DIRECTORY & SHOWTIMES PAGE LOGIC
      =================================================================== */
   var dateCards = document.querySelectorAll('.date-card');
   var cinemaFmtBtns = document.querySelectorAll('.cinema-fmt-btn');
@@ -710,8 +627,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function wireFormatButtons(buttons, movieItemsList) {
-    if (!buttons || buttons.length === 0) 
-      return;
+    if (!buttons || buttons.length === 0) return;
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -738,8 +654,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function openCinemaDetail(cinemaId) {
     var data = CINEMA_DATA[cinemaId];
-    if (!data) 
-      return;
+    if (!data) return;
 
     currentSelectedCinema = cinemaId;
 
@@ -767,8 +682,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderCinemaDetailShowtimes(cinemaId) {
     var moviesContainer = document.getElementById('cinemaMoviesList');
     var formatTrack = document.getElementById('cinemaFormatTrack');
-    if (!moviesContainer) 
-      return;
+    if (!moviesContainer) return;
 
     var cinemaKey = (typeof getCinemaKey === 'function') ? getCinemaKey(cinemaId) : cinemaId;
     var cinemaInfo = (typeof TIGERTIX_DATA !== 'undefined' && TIGERTIX_DATA.cinemas) ? TIGERTIX_DATA.cinemas[cinemaKey] : null;
@@ -875,13 +789,16 @@ document.addEventListener('DOMContentLoaded', function () {
       );
     }
 
-    moviesContainer.querySelectorAll('.time-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var movie = btn.getAttribute('data-movie') || 'Movie';
-        var format = btn.getAttribute('data-format') || 'Regular';
-        var time = btn.getAttribute('data-time') || btn.textContent.trim();
-        showBookingToast(movie, format, time);
-      });
+    moviesContainer.querySelectorAll('.time-btn').forEach(wireTimeButton);
+  }
+
+  // Clicking a showtime opens the booking toast
+  function wireTimeButton(btn) {
+    btn.addEventListener('click', function () {
+      var movie = btn.getAttribute('data-movie') || 'Movie';
+      var format = btn.getAttribute('data-format') || 'Regular';
+      var time = btn.getAttribute('data-time') || btn.textContent.trim();
+      showBookingToast(movie, format, time);
     });
   }
 
@@ -1014,8 +931,7 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       var params = new URLSearchParams(window.location.search);
       var expParam = params.get('exp');
-      if (!expParam) 
-        return;
+      if (!expParam) return;
 
       expParam = expParam.toLowerCase().trim();
       if (expParam === "director's club" || expParam === 'directors club' || expParam === 'director-s-club') {
@@ -1103,22 +1019,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 7000);
   }
 
-  timeBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var movie = btn.getAttribute('data-movie') || 'Movie';
-      var format = btn.getAttribute('data-format') || 'Regular';
-      var time = btn.getAttribute('data-time') || btn.textContent.trim();
-      showBookingToast(movie, format, time);
-    });
-  });
+  timeBtns.forEach(wireTimeButton);
 
   /* ===================================================================
-     4. CLICKABLE MOVIE CARDS (NOW SHOWING & COMING SOON)
+     3. CLICKABLE MOVIE CARDS (NOW SHOWING & COMING SOON)
      =================================================================== */
   document.querySelectorAll('.movie-grid .movie-card').forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a') || e.target.closest('button')) 
-        return;
+      if (e.target.closest('a') || e.target.closest('button')) return;
       var link = card.querySelector('a.btn');
       if (link && link.href) link.click();
     });
@@ -1126,21 +1034,19 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /* =====================================================================
-   5. LANDING PAGE HERO CAROUSEL
+   4. LANDING PAGE HERO CAROUSEL
    ===================================================================== */
 (function () {
   'use strict';
 
   var hero = document.querySelector('.hero');
-  if (!hero) 
-    return;
+  if (!hero) return;
 
   var slides = hero.querySelectorAll('.hero-slide');
   var dots = hero.querySelectorAll('.hero-dot');
   var stage = hero.querySelector('.hero-stage');
   var n = slides.length;
-  if (!n) 
-    return;
+  if (!n) return;
 
   var half = Math.floor(n / 2);
   var current = 0;
@@ -1171,11 +1077,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function go(i) {
-    if (isTransitioning) 
-      return;
+    if (isTransitioning) return;
     var next = (i + n) % n;
-    if (next === current) 
-      return;
+    if (next === current) return;
 
     isTransitioning = true;
     current = next;
@@ -1230,16 +1134,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function onDragMove(clientX) {
-    if (!isDragging) 
-      return;
+    if (!isDragging) return;
     dragDiffX = clientX - dragStartX;
     if (Math.abs(dragDiffX) > 6) hasMoved = true;
     stage.style.setProperty('--drag-x', dragDiffX + 'px');
   }
 
   function onDragEnd() {
-    if (!isDragging) 
-      return;
+    if (!isDragging) return;
     isDragging = false;
     stage.classList.remove('is-dragging');
     stage.style.removeProperty('--drag-x');
@@ -1254,14 +1156,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.hero-controls')) {
       return;
     }
-    if (!e.touches || !e.touches.length) 
-      return;
+    if (!e.touches || !e.touches.length) return;
     onDragStart(e.touches[0].clientX);
   }, { passive: true });
 
   stage.addEventListener('touchmove', function (e) {
-    if (!isDragging || !e.touches || !e.touches.length) 
-      return;
+    if (!isDragging || !e.touches || !e.touches.length) return;
     onDragMove(e.touches[0].clientX);
   }, { passive: true });
 
@@ -1287,118 +1187,97 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 /* =====================================================================
-   6. HERO TRAILER MODAL
+   5. TRAILER MODAL (landing page hero + cinema showtimes)
    ===================================================================== */
 (function () {
   'use strict';
 
   var modal = document.getElementById('bkTrailerModal');
+  if (!modal) return;
+
   var closeBtn = document.getElementById('bkTrailerCloseBtn');
   var titleEl = document.getElementById('bkTrailerModalTitle');
   var iframe = document.getElementById('bkTrailerIframe');
-  var trailerBtns = document.querySelectorAll('.hero-trailer-btn');
 
+  // YouTube video id for each movie shown in the hero
   var TRAILERS = {
-    'Toy Story 5': {
-      title: 'Toy Story 5 \u2022 Official Trailer',
-      youtubeId: 'c51ND9Hdbw0'
-    },
-    '2 Valid IDs': {
-      title: '2 Valid IDs \u2022 Official Trailer',
-      youtubeId: 'TbJXOHeBfWw'
-    },
-    'The Odyssey': {
-      title: 'The Odyssey \u2022 Official Trailer',
-      youtubeId: 'Mzw2ttJD2qQ'
-    },
-    'Wicked: For Good': {
-      title: 'Wicked: For Good \u2022 Official Trailer',
-      youtubeId: 'vt98AlBDI9Y'
-    },
-    'Spider-Man: Brand New Day': {
-      title: 'Spider-Man: Brand New Day \u2022 Official Trailer',
-      youtubeId: '62bIsvRcPv0'
-    },
-    Moana: {
-      title: 'Moana \u2022 Official Trailer',
-      youtubeId: 'n7f6hlKsxxo'
-    }
+    'Toy Story 5': 'c51ND9Hdbw0',
+    '2 Valid IDs': 'TbJXOHeBfWw',
+    'The Odyssey': 'Mzw2ttJD2qQ',
+    'Wicked: For Good': 'vt98AlBDI9Y',
+    'Spider-Man: Brand New Day': '62bIsvRcPv0',
+    'Moana': 'n7f6hlKsxxo'
   };
 
-  if (!modal) 
-    return;
+  // Match the movie name ignoring upper/lower case
+  function findTrailerName(movieName) {
+    var target = movieName.trim().toLowerCase();
+    var names = Object.keys(TRAILERS);
 
-  function openModal(movieName) {
-    var info = TRAILERS[movieName];
-    if (!info && movieName) {
-      var targetName = movieName.trim().toLowerCase();
-      var keys = Object.keys(TRAILERS);
-      for (var i = 0; i < keys.length; i++) {
-        if (keys[i].toLowerCase() === targetName) {
-          info = TRAILERS[keys[i]];
-          break;
-        }
-      }
+    for (var i = 0; i < names.length; i++) {
+      if (names[i].toLowerCase() === target) return names[i];
     }
-    info = info || {
-      title: (movieName || 'Movie') + ' \u2022 Official Trailer',
-      youtubeId: ''
-    };
+    return movieName;
+  }
 
-    if (titleEl) titleEl.textContent = info.title;
-    if (iframe && info.youtubeId) {
-      iframe.title = info.title;
-      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(info.youtubeId) + '?autoplay=1&rel=0';
+  function openTrailer(title, youtubeId) {
+    titleEl.textContent = title;
+    if (youtubeId) {
+      iframe.title = title;
+      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(youtubeId) + '?autoplay=1&rel=0';
     }
     modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    document.dispatchEvent(new CustomEvent('tigertix:trailer-open'));
   }
 
-  function closeModal() {
-    if (!modal.classList.contains('is-open')) 
-      return;
+  function closeTrailer() {
+    if (!modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (iframe) iframe.src = '';
-    document.dispatchEvent(new CustomEvent('tigertix:trailer-close'));
+    iframe.src = '';
   }
 
-  trailerBtns.forEach(function (btn) {
+  // Landing page hero "Watch Trailer" buttons
+  document.querySelectorAll('.hero-trailer-btn').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      openModal(btn.getAttribute('data-movie') || 'Movie');
+      var name = findTrailerName(btn.getAttribute('data-movie') || 'Movie');
+      openTrailer(name + ' \u2022 Official Trailer', TRAILERS[name]);
     });
   });
 
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  // Cinema page buttons are created by JS, so listen on the whole document
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cinema-watch-trailer-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var videoId = btn.getAttribute('data-trailer-id');
+    if (videoId) openTrailer(btn.getAttribute('data-trailer-title') || 'Official Trailer', videoId);
+  });
+
+  closeBtn.addEventListener('click', closeTrailer);
   modal.addEventListener('click', function (e) {
-    if (e.target === modal) closeModal();
+    if (e.target === modal) closeTrailer();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
-    }
+    if (e.key === 'Escape') closeTrailer();
   });
 })();
 
 /* =====================================================================
-   7. EXPERIENCE CARDS & CONTACT FORM
+   6. EXPERIENCE CARDS & CONTACT FORM
    ===================================================================== */
 (function initExperienceCards() {
   'use strict';
 
   var cards = document.querySelectorAll('.exp-card');
-  if (!cards.length) 
-    return;
+  if (!cards.length) return;
 
   cards.forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a') || e.target.closest('button')) 
-        return;
+      if (e.target.closest('a') || e.target.closest('button')) return;
       var exp = card.getAttribute('data-exp-type') || card.id;
       if (exp) {
         window.location.href = 'cinema.html?exp=' + encodeURIComponent(exp);
@@ -1411,8 +1290,7 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
   var form = document.getElementById('contactForm');
-  if (!form) 
-    return;
+  if (!form) return;
 
   var alertBox = document.getElementById('contactSuccessAlert');
   var nameInput = document.getElementById('contactName');
@@ -1422,60 +1300,50 @@ document.addEventListener('DOMContentLoaded', function () {
   var emailError = document.getElementById('contactEmailError');
   var msgError = document.getElementById('contactMessageError');
 
-  if (window.TigerAuth) {
-    var user = window.TigerAuth.getUser();
-    if (user) {
-      if (nameInput && user.name) nameInput.value = user.name;
-      if (emailInput && user.email) emailInput.value = user.email;
-    }
-  }
-
   var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // Autofill name and email when the user is logged in
+  var user = window.TigerAuth ? window.TigerAuth.getUser() : null;
+  if (user) {
+    if (user.name) nameInput.value = user.name;
+    if (user.email) emailInput.value = user.email;
+  }
+
   function clearError(input, errorEl) {
-    if (input) input.classList.remove('is-invalid');
-    if (errorEl) {
-      errorEl.classList.remove('is-visible');
-      errorEl.textContent = '';
-    }
+    input.classList.remove('is-invalid');
+    errorEl.classList.remove('is-visible');
+    errorEl.textContent = '';
   }
 
   function setError(input, errorEl, msg) {
-    if (input) input.classList.add('is-invalid');
-    if (errorEl) {
-      errorEl.textContent = msg;
-      errorEl.classList.add('is-visible');
+    input.classList.add('is-invalid');
+    errorEl.textContent = msg;
+    errorEl.classList.add('is-visible');
+  }
+
+  // Clear the error as soon as the user fixes the field
+  nameInput.addEventListener('input', function () {
+    if (nameInput.value.trim()) clearError(nameInput, nameError);
+  });
+
+  msgInput.addEventListener('input', function () {
+    if (msgInput.value.trim()) clearError(msgInput, msgError);
+  });
+
+  emailInput.addEventListener('input', function () {
+    var email = emailInput.value.trim();
+    if (!email || emailRegex.test(email)) {
+      clearError(emailInput, emailError);
+    } else {
+      setError(emailInput, emailError, 'Please enter a valid email address');
     }
-  }
-
-  if (nameInput) {
-    nameInput.addEventListener('input', function () {
-      if (nameInput.value.trim()) clearError(nameInput, nameError);
-    });
-  }
-
-  if (emailInput) {
-    emailInput.addEventListener('input', function () {
-      var val = emailInput.value.trim();
-      if (!val || emailRegex.test(val)) {
-        clearError(emailInput, emailError);
-      } else {
-        setError(emailInput, emailError, 'Please enter a valid email address');
-      }
-    });
-  }
-
-  if (msgInput) {
-    msgInput.addEventListener('input', function () {
-      if (msgInput.value.trim()) clearError(msgInput, msgError);
-    });
-  }
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = (nameInput ? nameInput.value : '').trim();
-    var email = (emailInput ? emailInput.value : '').trim();
-    var msg = (msgInput ? msgInput.value : '').trim();
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+    var msg = msgInput.value.trim();
     var hasError = false;
 
     if (!name) {
@@ -1503,16 +1371,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (hasError) {
-      var firstInvalid = form.querySelector('.is-invalid');
-      if (firstInvalid) firstInvalid.focus();
+      form.querySelector('.is-invalid').focus();
       return;
     }
 
-    if (alertBox) {
-      alertBox.classList.add('is-visible');
-      alertBox.style.display = 'block';
-      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    alertBox.classList.add('is-visible');
+    alertBox.style.display = 'block';
+    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     form.reset();
   });
 })();

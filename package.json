@@ -1,0 +1,20 @@
+{
+  "name": "movie-reservation-system",
+  "version": "1.0.0",
+  "description": "**TigerTix** is a movie reservation website that allows users to browse available movies, select a cinema, choose a showtime, reserve seats, select a payment method, and receive an electronic ticket (e-ticket) through a simplified booking process.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShinYoru/TigerTix.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ShinYoru/TigerTix/issues"
+  },
+  "homepage": "https://github.com/ShinYoru/TigerTix#readme"
+}

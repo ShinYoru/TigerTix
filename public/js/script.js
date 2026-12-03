@@ -346,11 +346,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (matched.length === 0) {
       searchResultsList.innerHTML =
         '<div class="search-empty">' +
-          '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
-            '<circle cx="11" cy="11" r="7"></circle>' +
-            '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
-            '<line x1="8" y1="11" x2="14" y2="11"></line>' +
-          '</svg>' +
+          '<img src="images/magnifying.png" alt="Search" class="search-empty-icon">' +
           '<p class="search-empty-text">No movies found</p>' +
           '<p class="search-empty-sub">No results for "' + escapeHtml(query) + '"</p>' +
         '</div>';
@@ -359,9 +355,7 @@ document.addEventListener('DOMContentLoaded', function () {
       matched.forEach(function (m) {
         var tagClass = m.tabType === 'now' ? 'search-item-tag--now' : 'search-item-tag--soon';
         var tagLabel = m.tabType === 'now' ? 'Now Showing' : 'Coming Soon';
-        var thumbContent = m.posterSrc
-          ? '<img src="' + escapeHtml(m.posterSrc) + '" alt="' + escapeHtml(m.title) + '">'
-          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"></rect><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"></path></svg>';
+        var thumbContent = '<img src="' + escapeHtml(m.posterSrc || 'images/logo.png') + '" alt="' + escapeHtml(m.title) + '">';
 
         html +=
           '<div class="search-item" data-tab-id="' + m.tabId + '" data-movie-id="' + m.id + '" role="option" tabindex="0">' +
@@ -756,7 +750,7 @@ document.addEventListener('DOMContentLoaded', function () {
         trailerBtnHtml =
           '<div class="cinema-movie-actions">' +
             '<button type="button" class="btn btn-outline btn-xs cinema-watch-trailer-btn" data-trailer-id="' + escapeHtml(movieMeta.youtubeId) + '" data-trailer-title="' + escapeHtml(movieTitle + ' \u2022 Official Trailer') + '">' +
-              '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+              '<img src="images/play-icon.png" alt="Play trailer" class="cinema-trailer-icon">' +
               'Watch Trailer' +
             '</button>' +
           '</div>';

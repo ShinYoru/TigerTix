@@ -548,9 +548,13 @@ img {
   color: #d4d4dc;
 }
 
-.search-empty svg {
-  color: #555;
-  margin-bottom: 0.4rem;
+.search-empty-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.4rem;
+  opacity: 0.45;
 }
 
 .search-empty-text {
@@ -2714,6 +2718,13 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+.cinema-trailer-icon {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+  display: block;
 }
 
 /* --- WATCH TRAILER MODAL --- */

@@ -410,21 +410,21 @@
     }
 
     if (continueBtn) {
-      var arrowSvg = ' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+      var arrowIcon = ' <img src="images/arrow-back.png" alt="Continue" class="bk-btn-icon">';
       if (currentStep === 3) {
-        continueBtn.innerHTML = 'Proceed to Payment' + arrowSvg;
+        continueBtn.innerHTML = 'Proceed to Payment' + arrowIcon;
       } else if (currentStep === 4) {
         if (state.payMethod === 'gcash') {
-          continueBtn.innerHTML = 'Continue to GCash' + arrowSvg;
+          continueBtn.innerHTML = 'Continue to GCash' + arrowIcon;
         } else if (state.payMethod === 'maya') {
-          continueBtn.innerHTML = 'Continue to Maya' + arrowSvg;
+          continueBtn.innerHTML = 'Continue to Maya' + arrowIcon;
         } else if (state.payMethod === 'grabpay') {
-          continueBtn.innerHTML = 'Continue to GrabPay' + arrowSvg;
+          continueBtn.innerHTML = 'Continue to GrabPay' + arrowIcon;
         } else {
           continueBtn.innerHTML = 'Pay ' + formatCurrency(calcTotal());
         }
       } else {
-        continueBtn.innerHTML = 'Continue' + arrowSvg;
+        continueBtn.innerHTML = 'Continue' + arrowIcon;
       }
     }
 
@@ -656,9 +656,7 @@
           var isAct = (fmt === chosenFormat && t === chosenTime) ? ' is-active' : '';
           buttonsHtml +=
             '<button type="button" class="bk-dt-time-btn' + isAct + '" data-format="' + escapeHtml(fmt) + '" data-time="' + escapeHtml(t) + '">' +
-              '<svg class="bk-time-check-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-                '<polyline points="20 6 9 17 4 12"></polyline>' +
-              '</svg>' +
+              '<img src="images/check-icon.png" alt="Selected showtime" class="bk-time-check-ico" />' +
               escapeHtml(t) +
             '</button>';
         });
@@ -846,7 +844,7 @@
       btn.setAttribute('aria-pressed', 'false');
     } else {
       if (state.seats.length >= 8) {
-        alert('You can select a maximum of 8 seats per booking.');
+        showSeatAlertModal('max8');
         return;
       }
       state.seats.push(seatId);
@@ -1454,15 +1452,23 @@
     var titleEl = document.getElementById('bkSeatAlertTitle');
     var descEl = document.getElementById('bkSeatAlertDesc');
     var chooseBtn = document.getElementById('bkSeatAlertChooseBtn');
+    var changeTimeBtn = document.getElementById('bkSeatAlertChangeTimeBtn');
 
-    if (seatName) {
+    if (seatName === 'max8') {
+      if (titleEl) titleEl.textContent = 'Maximum Seats Reached';
+      if (descEl) descEl.textContent = 'You can select a maximum of 8 seats per booking. Please deselect a seat before adding another.';
+      if (chooseBtn) chooseBtn.textContent = 'Got it';
+      if (changeTimeBtn) changeTimeBtn.style.display = 'none';
+    } else if (seatName) {
       if (titleEl) titleEl.textContent = 'Seat ' + seatName + ' was just taken';
       if (descEl) descEl.textContent = 'Another customer booked it a moment ago. Your showtime is unchanged \u2014 choose different seats to continue.';
       if (chooseBtn) chooseBtn.textContent = 'Choose new seats';
+      if (changeTimeBtn) changeTimeBtn.style.display = '';
     } else {
       if (titleEl) titleEl.textContent = 'Choose a seat';
       if (descEl) descEl.textContent = 'Please choose a seat from the seat map to continue with your booking.';
       if (chooseBtn) chooseBtn.textContent = 'Choose a seat';
+      if (changeTimeBtn) changeTimeBtn.style.display = '';
     }
 
     if (modal) {

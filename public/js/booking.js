@@ -1366,13 +1366,94 @@
             }
             return;
           }
+
+          var token = window.TigerAuth && window.TigerAuth.getToken ? window.TigerAuth.getToken() : null;
+          if (!token) {
+            if (window.TigerAuth && typeof window.TigerAuth.open === 'function') {
+              window.TigerAuth.open('login');
+            }
+            return;
+          }
+
+          var scrId = (window.TIGERTIX_DATA && window.TIGERTIX_DATA.findScreeningId)
+            ? window.TIGERTIX_DATA.findScreeningId(state.cinema, window._bkMovieKey || DEFAULT_MOVIE, state.format, state.time)
+            : 'SC00001';
+          state.screeningId = scrId;
+
+          continueBtn.disabled = true;
+          fetch('/api/reservations', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify({ screeningId: scrId, seats: state.seats })
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+            .then(function (result) {
+              continueBtn.disabled = false;
+              if (!result.ok) {
+                alert(result.data.error || 'Unable to reserve selected seats.');
+                return;
+              }
+              state.reservationId = result.data.reservationId;
+              goToStep(4);
+            })
+            .catch(function () {
+              continueBtn.disabled = false;
+              alert('Unable to connect to server. Please try again.');
+            });
+          return;
         }
 
         if (currentStep === 4) {
           if (!validateStep4()) 
             return;
-          if (window.stopPaymentTimer) window.stopPaymentTimer();
-          populateEticket();
+
+          var payToken = window.TigerAuth && window.TigerAuth.getToken ? window.TigerAuth.getToken() : null;
+          var methodMap = {
+            card: 'Credit/Debit Card',
+            gcash: 'GCash',
+            maya: 'Maya',
+            grabpay: 'GrabPay'
+          };
+          var payMethod = methodMap[state.payMethod] || 'Credit/Debit Card';
+
+          if (!state.reservationId || !payToken) {
+            if (window.stopPaymentTimer) window.stopPaymentTimer();
+            populateEticket();
+            goToStep(5);
+            return;
+          }
+
+          continueBtn.disabled = true;
+          fetch('/api/reservations/' + encodeURIComponent(state.reservationId) + '/pay', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + payToken
+            },
+            body: JSON.stringify({ method: payMethod })
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+            .then(function (result) {
+              continueBtn.disabled = false;
+              if (!result.ok) {
+                alert(result.data.error || 'Payment failed. Please try again.');
+                return;
+              }
+              if (window.stopPaymentTimer) window.stopPaymentTimer();
+              populateEticket();
+              if (result.data.refCode) {
+                setTextById('eTicketRef', result.data.refCode);
+              }
+              goToStep(5);
+            })
+            .catch(function () {
+              continueBtn.disabled = false;
+              alert('Unable to connect to server. Please try again.');
+            });
+          return;
         }
 
         if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);

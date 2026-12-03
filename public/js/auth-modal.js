@@ -37,6 +37,7 @@
   /* ---- Shared Auth API ---- */
   var TigerAuth = {
     KEY: 'tigertix_user',
+    TOKEN_KEY: 'tigertix_token',
 
     getUser: function () {
       var raw = readStorage(this.KEY);
@@ -48,19 +49,26 @@
       }
     },
 
-    login: function (name, email) {
-      writeStorage(this.KEY, JSON.stringify({ 
-          name: name, email: email, phone: null 
-        }));
-      deleteStorage('tigertix_user_phone');
-      if (email) {
-        deleteStorage('tigertix_user_phone_' + email.toLowerCase().trim());
+    getToken: function () {
+      return readStorage(this.TOKEN_KEY);
+    },
+
+    login: function (name, email, phone, token, id) {
+      writeStorage(this.KEY, JSON.stringify({
+        id: id || null,
+        name: name,
+        email: email,
+        phone: phone || null
+      }));
+      if (token) {
+        writeStorage(this.TOKEN_KEY, token);
       }
       updateNavbar();
     },
 
     logout: function () {
       deleteStorage(this.KEY);
+      deleteStorage(this.TOKEN_KEY);
       deleteStorage('tigertix_user_phone');
       updateNavbar();
     }
@@ -701,21 +709,26 @@
         if (hasError) 
           return;
 
-        var cleanEmail = email.toLowerCase().trim();
-        var displayName = 'Tiger';
-
-        if (cleanEmail) {
-          writeStorage('tigertix_user_bookings_' + cleanEmail, JSON.stringify([]));
-          var existingCustom = readStorage('tigertix_user_name_' + cleanEmail);
-          if (existingCustom) {
-            displayName = existingCustom;
-          } else {
-            writeStorage('tigertix_user_name_' + cleanEmail, 'Tiger');
-          }
-        }
-
-        TigerAuth.login(displayName, email);
-        closeModal();
+        fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, password: pwd })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+          })
+          .then(function (result) {
+            if (!result.ok) {
+              showInputError(emailInput, result.data.error || 'Registration failed.');
+              return;
+            }
+            var u = result.data.user;
+            TigerAuth.login(u.name, u.email, u.phone, result.data.token, u.id);
+            closeModal();
+          })
+          .catch(function () {
+            showInputError(emailInput, 'Unable to connect to server. Please try again.');
+          });
       });
     }
 
@@ -723,7 +736,9 @@
       formLogin.addEventListener('submit', function (e) {
         e.preventDefault();
         var emailInput = document.getElementById('authLoginEmail');
+        var pwdInput = document.getElementById('authLoginPwd');
         var email = (emailInput ? emailInput.value : '').trim();
+        var pwd = pwdInput ? pwdInput.value : '';
 
         if (!email) {
           showInputError(emailInput, 'Email address is required.');
@@ -733,16 +748,31 @@
           showInputError(emailInput, 'Please enter a valid email address (e.g., user@example.com).');
           return;
         }
-
-        var cleanEmail = email.toLowerCase().trim();
-        var customName = readStorage('tigertix_user_name_' + cleanEmail) || '';
-
-        if (cleanEmail && readStorage('tigertix_user_bookings_' + cleanEmail) === null) {
-          writeStorage('tigertix_user_bookings_' + cleanEmail, JSON.stringify([]));
+        if (!pwd && pwdInput) {
+          showInputError(pwdInput, 'Password is required.');
+          return;
         }
 
-        TigerAuth.login(customName || 'Tiger', email);
-        closeModal();
+        fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: pwd })
+        })
+          .then(function (res) {
+            return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+          })
+          .then(function (result) {
+            if (!result.ok) {
+              showInputError(pwdInput || emailInput, result.data.error || 'Invalid email or password.');
+              return;
+            }
+            var u = result.data.user;
+            TigerAuth.login(u.name, u.email, u.phone, result.data.token, u.id);
+            closeModal();
+          })
+          .catch(function () {
+            showInputError(emailInput, 'Unable to connect to server. Please try again.');
+          });
       });
     }
   }
@@ -988,29 +1018,39 @@
         return;
       }
 
-      var cleanEmail = email.toLowerCase().trim();
-      try {
-        if (cleanEmail) {
-          localStorage.setItem('tigertix_user_phone_' + cleanEmail, phone);
-        }
-        localStorage.setItem('tigertix_user_phone', phone);
-      } catch (e) {}
-
-      if (window.TigerAuth && name) {
-        try {
-          if (cleanEmail) {
-            localStorage.setItem('tigertix_user_name_' + cleanEmail, name);
-          }
-          localStorage.setItem('tigertix_user', JSON.stringify({ name: name, email: email, phone: phone || null }));
-          if (window.TigerAuth.updateNavbar) {
-            window.TigerAuth.updateNavbar();
-          }
-        } catch (e) {}
+      var token = window.TigerAuth && window.TigerAuth.getToken && window.TigerAuth.getToken();
+      if (!token) {
+        showAcctError(emailInput, emailErr, 'Please log in again to update your profile.');
+        return;
       }
 
-      fillUserData();
-      setEditMode(false);
-      showSuccessModal();
+      fetch('/api/auth/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ name: name, email: email, phone: phone || null })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            showAcctError(emailInput, emailErr, result.data.error || 'Failed to update profile.');
+            return;
+          }
+          var u = result.data.user;
+          if (window.TigerAuth) {
+            window.TigerAuth.login(u.name, u.email, u.phone, token, u.id);
+          }
+          fillUserData();
+          setEditMode(false);
+          showSuccessModal();
+        })
+        .catch(function () {
+          showAcctError(emailInput, emailErr, 'Unable to connect to server.');
+        });
     });
   }
 
@@ -1128,10 +1168,36 @@
         return;
       }
 
-      pwdForm.reset();
-      resetPwdRules();
-      updatePwdSubmitState();
-      showPwdSuccessModal();
+      var token = window.TigerAuth && window.TigerAuth.getToken && window.TigerAuth.getToken();
+      if (!token) {
+        showAcctError(currentPwdInput, currentPwdErr, 'Please log in again.');
+        return;
+      }
+
+      fetch('/api/auth/password', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ currentPassword: cur, newPassword: npw })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            showAcctError(currentPwdInput, currentPwdErr, result.data.error || 'Failed to update password.');
+            return;
+          }
+          pwdForm.reset();
+          resetPwdRules();
+          updatePwdSubmitState();
+          showPwdSuccessModal();
+        })
+        .catch(function () {
+          showAcctError(currentPwdInput, currentPwdErr, 'Unable to connect to server.');
+        });
     });
   }
 

@@ -229,6 +229,42 @@ function getCinemaKey(cinemaNameOrId) {
 }
 
 if (typeof window !== 'undefined') {
+  TIGERTIX_DATA.backendScreenings = [];
+  TIGERTIX_DATA.findScreeningId = function (cinemaName, movieTitle, formatName, timeStr) {
+    var list = TIGERTIX_DATA.backendScreenings || [];
+    var cLower = String(cinemaName || '').toLowerCase();
+    var mLower = String(movieTitle || '').toLowerCase();
+    var fLower = String(formatName || '').toLowerCase();
+    // Exact match on cinema + movie + format
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (
+        String(s.CIN_NAME || '').toLowerCase() === cLower &&
+        String(s.MOV_TITLE || '').toLowerCase() === mLower &&
+        String(s.EXP_NAME || '').toLowerCase() === fLower
+      ) {
+        return s.SCR_IDNUMBER;
+      }
+    }
+    // Fallback: match by movie title
+    for (var j = 0; j < list.length; j++) {
+      if (String(list[j].MOV_TITLE || '').toLowerCase() === mLower) {
+        return list[j].SCR_IDNUMBER;
+      }
+    }
+    return list.length > 0 ? list[0].SCR_IDNUMBER : 'SC00001';
+  };
+
+  TIGERTIX_DATA.ready = fetch('/api/screenings')
+    .then(function (res) { return res.ok ? res.json() : { screenings: [] }; })
+    .then(function (data) {
+      TIGERTIX_DATA.backendScreenings = data.screenings || [];
+      return TIGERTIX_DATA;
+    })
+    .catch(function () {
+      return TIGERTIX_DATA;
+    });
+
   window.TIGERTIX_DATA = TIGERTIX_DATA;
   window.getCinemaKey = getCinemaKey;
 }

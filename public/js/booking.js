@@ -1627,7 +1627,7 @@
 (function () {
   'use strict';
 
-  var TIMER_DURATION = 300;
+  var TIMER_DURATION = 30;
   var _secondsLeft = TIMER_DURATION;
   var _interval = null;
   var _active = false;
